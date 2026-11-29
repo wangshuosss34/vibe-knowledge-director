@@ -35,7 +35,7 @@ Give it a knowledge topic; it returns a Chinese knowledge short ready to publish
 |---|---|
 | **Topic + one-line brief** | Researches 3–6 facts into `notes/sources.md`, graded A/B/C |
 | **Style** (or "you decide") | Picks one of 47 specs and rebuilds the world, props and three drops for the topic |
-| **Duration + aspect ratio** | Recommended 100–150s horizontal primary; 15–30s vertical derivative; any duration can be specified |
+| **Duration + aspect ratio** | Recommended 2–3 min (120–180s) horizontal primary; 15–30s vertical derivative; any duration can be specified |
 | **BGM** (optional) | Analyzes BPM / beats / drops for storyboard timing; never mixed into the default export |
 
 **Minimum input:** topic, style, duration and aspect ratio. BGM is optional; without it the tool uses a silent beat grid.

@@ -2,6 +2,10 @@
 
 本项目按语义化版本发布；每个版本对应一个 GitHub tag 与 Release。详细验证记录见 [`docs/REPORT.md`](docs/REPORT.md)。
 
+## 未发布
+
+- 横屏主片推荐时长从 100–150 秒调整为 2–3 分钟（120–180 秒），对齐抖音「Vibe 知识大赏」参考片体量；仍支持用户自定时长。
+
 ## 仓库迁移 — 2026-11-29
 
 - GitHub 用户名迁移到 `@wangshuosss34`；`README.md`、`README.en.md`、`docs/REPORT.md` 与两个 Release 说明中的仓库链接已同步。
