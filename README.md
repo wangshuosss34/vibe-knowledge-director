@@ -111,9 +111,11 @@ notes/publish.md         标题 / 简介 / 标签 / 封面帧
 ## 工作流
 
 ```text
-澄清(4问) → 查证 → 创意方案 → 分镜(storyboard.json)
+澄清(4问) → 查证 → 创意方案 → 分镜(storyboard.json) → 你确认
       → 场景(Remotion tsx) → build → preview(看图改) → render → qc
 ```
+
+分镜写完会停一次：agent 把创意方案摘要和分镜表（时间 · 画面 · 字幕 · 卡点）给你看，确认后才写场景；想跳过就说"直接做"。
 
 三层节奏，各管各的：
 
