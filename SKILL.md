@@ -37,7 +37,7 @@ argument-hint: <主题> [风格 key] [BGM 路径] [时长秒数] [输出目录]
 
 ## 环境
 
-Node.js 18+、Python 3.9+（numpy、scipy、matplotlib、pillow）。所有依赖、缓存、渲染中间产物都在项目目录。下文 `python` 指 `new_project.py` 输出的 `PY=` 解释器；Windows 乱码设 `PYTHONIOENCODING=utf-8`。
+Node.js 18+、Python 3.10+（numpy、scipy、matplotlib、pillow）。所有依赖、缓存、渲染中间产物都在项目目录。下文 `python` 指 `new_project.py` 输出的 `PY=` 解释器；Windows 乱码设 `PYTHONIOENCODING=utf-8`。
 
 ## 工作流（命令都在项目根目录）
 

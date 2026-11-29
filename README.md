@@ -1,55 +1,67 @@
-# Vibe Knowledge Director
+<div align="center">
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-111111.svg)](LICENSE)
-[![Remotion](https://img.shields.io/badge/Remotion-4.0.533-0b84ff.svg)](https://www.remotion.dev/)
-[![Node](https://img.shields.io/badge/node-%E2%89%A518-339933.svg)](https://nodejs.org/)
-[![Styles](https://img.shields.io/badge/styles-47-d4af37.svg)](docs/styles.html)
-[![PRs](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#roadmap)
+<h1>Vibe 知识大赏 · 知识视频导演</h1>
 
-**把一个知识主题，做成能直接发布的「Vibe 知识大赏」短片。**  
-47 款风格规格 + 剪映 12 趋势（黑金可直接出片） · BGM 卡点 · 音效只做标点 · 中文字幕 · 横屏主片 + 竖屏衍生 · Remotion 渲染
+<p><strong>给一个主题，做出一支能直接发布的中文知识短片。</strong></p>
 
-![demo](docs/demo.gif)
+<p>47 款视觉风格 · BGM 卡点 · 可选拟音 · 中文字幕烧录 · 横屏主片 + 竖屏衍生 · Remotion 渲染</p>
 
-> 25 秒真实样片《遗忘的形状》：黑金编年 · 场景切在 downbeat · 音效只在数字落地时响。GIF 静音，默认成片也只含音效——发布时在抖音/剪映里加平台音乐。源码见 `examples/blackgold-demo/`。
+<p>
+<a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.1.0-d4af37.svg" alt="version"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-111111.svg" alt="license"></a>
+<a href="https://www.remotion.dev/"><img src="https://img.shields.io/badge/Remotion-4.0.533-0b84ff.svg" alt="Remotion"></a>
+<a href="https://nodejs.org/"><img src="https://img.shields.io/badge/node-%E2%89%A518-339933.svg" alt="Node"></a>
+<a href="docs/styles.html"><img src="https://img.shields.io/badge/styles-47-d4af37.svg" alt="styles"></a>
+</p>
 
-![preview](docs/preview.jpg)
+<p>
+<a href="#看样片">看样片</a> ·
+<a href="#30-秒开始">30 秒开始</a> ·
+<a href="docs/styles.html">风格图鉴</a> ·
+<a href="CHANGELOG.md">更新日志</a> ·
+<a href="README.en.md">English</a>
+</p>
 
-> 不是"黑底 + 一句话 + 小图标"的模板片。每期都要重新设计开场、世界、转场和三个高潮；风格库只提供性格，不替你讲内容。
+</div>
 
-## 适合谁
+![Vibe 知识大赏样片](docs/hero.jpg)
+
+> 25 秒真实样片《遗忘的形状》：黑金编年 · 场景切在 downbeat · 音效只在数字落地时响。默认成片只含音效，发布时在抖音/剪映里加平台音乐。源码见 [`examples/blackgold-demo/`](examples/blackgold-demo/)。
+
+## 它是什么
+
+输入一个知识主题，输出一支能直接发布的中文知识短片：
+
+| 你给 | 它做 |
+|---|---|
+| **主题 + 一句说明** | 查 3–6 个事实点，写进 `notes/sources.md`，标 A/B/C 级 |
+| **风格**（或“你定”） | 从 47 款规格里选一套，按主题重写世界、道具和三个高潮 |
+| **时长 + 画幅** | 横屏 100–150 秒主片；竖屏 15–30 秒衍生 |
+| **BGM**（可选） | 只分析 BPM / 拍点 / drop，用来排分镜；默认不混入成片 |
+
+**最少 4 项就能开工**：主题、风格、时长、画幅；BGM 没有就用静音网格。缺什么，Agent 会按默认值补齐，或最多问你 4 个问题。
+
+它省的是工程和规范，不是判断力：分镜会先给你确认，预览图要逐张看，事实查不到就不写。
+
+### 适合谁
 
 - 做中文知识科普、科学史、商业解释、人物决策类视频的创作者；
 - 希望每期内容不同，但视觉语言统一的个人或小团队；
-- 愿意先看预览图、再改画面的人。
+- 愿意先看分镜和预览图，再改画面的人。
 
-**不适合**：想输入一个主题就自动出片的"一键生成器"用户；不愿查证事实、不愿看图改、不愿为节奏重写场景的人。这个 skill 省的是工程和规范，不是判断力。
+### 不适合谁
 
-## 环境
+- 想输入一个主题就自动出片的“一键生成器”用户；
+- 不愿查证事实、不愿看图改、不愿为节奏重写场景的人；
+- 需要 47 套一键模板的人——目前只有黑金编年带可执行的 `overrides/`。
 
-- Node.js 18+（建议 20 或更高）
-- Python 3.10+
-- ffmpeg（或安装 `imageio-ffmpeg` 由脚本自带）
-- Chrome / Edge（首次渲染用本机浏览器，避免下载 Chromium）
+## 看样片
 
-Remotion 对个人和 3 人及以下公司免费；更大规模商用请先读 [Remotion 许可](https://www.remotion.dev/license)。
+![demo](docs/demo.gif)
 
-## 为什么做它
+![preview](docs/preview.jpg)
 
-市面上已经有三类知识视频工具：一类有 40+ 风格但不管卡点；一类能卡 BGM 但每支片子长得一样；一类方法论很好但工程不可复用。这个项目把三者拆开重组：
-
-| 能力 | 做法 |
-|---|---|
-| **47 款风格规格** | 44 套上游 + 黑金编年 + 形变 / 3D 两款补齐；剪映 12 热门是别名层。澄清时只展示常用的 11 款，用户描述风格时自动找最近的一款 |
-| **真正的卡点** | 分析 BGM 的 BPM / 拍点 / downbeat / drop，场景切在小节线，关键动作落在 drop，转场在拍上"落地" |
-| **BGM 为主，拟音可选** | 音乐负责情绪；拟音只在材质、重量、揭晓、重大转场出声；默认 0–15 个/分钟、任意 10 秒 ≤ 4；0 拟音也合法，`qc_sfx.py` 按 `sfxProfile` 检查 |
-| **字幕承载叙事** | 无旁白；中文 ≤ 22 字/条，按阅读速度停留，**不**跟着拍子走 |
-| **风格图鉴** | 47 张风格卡 + 12 张趋势卡，可搜索、按家族筛选、看规格；`docs/styles.html` 自包含，无外部依赖 |
-| **BGM 只做参考** | 分析用户音乐的 BPM/拍点/drop 来排分镜和动画，**默认不混入成片**；发布时加平台音乐 |
-| **要音乐也能给** | 用户明确要求时，`bgmExport="include"` 或 `build.py --with-bgm`，可用 `--target` 在小节线上裁/循环 BGM |
-| **横 + 竖** | 横屏 100–150 秒主片；竖屏 15–30 秒单点衍生，共用同一套风格与节拍网格 |
-| **事实有来源** | A/B/C 三级事实表；每个数字、年份、引文进 `notes/sources.md` |
-| **逆向爆款** | 给定参考片，量出 BPM、16s 拍网格、卡点率、前摇与音效频谱，并判断是否有独立拟音；卡点分 A/B/C 三档，静默只给 1–3 个锚点 |
+> 不是“黑底 + 一句话 + 小图标”的模板片。每期都要重新设计开场、世界、转场和三个高潮；风格库只提供性格，不替你讲内容。
 
 ## 30 秒开始
 
@@ -59,11 +71,8 @@ python <skill>/scripts/new_project.py ./my-film --style blackgold-chronicle --ve
 cd my-film
 
 # 2. 节奏（二选一）
-python tools/prepare_bgm.py my-track.mp3 --target 120   # 只分析拍点；成片默认不混入
-python tools/silence.py --seconds 120 --bpm 90          # 没有音乐文件时
-
-# 2.5 有爆款参考片：先量它的节奏习惯
-python tools/analyze_reference.py ref.mp4 --bgm ref-track.mp3
+python tools/prepare_bgm.py my-track.mp3 --target 120   # 有参考曲：只分析拍点
+python tools/silence.py --seconds 120 --bpm 90          # 没有：静音网格
 
 # 3. 写 storyboard → 构建 → 预览 → 渲染
 python tools/build.py
@@ -71,13 +80,13 @@ python tools/preview.py --scenes
 python tools/render.py
 ```
 
-然后在 Qoder / Codex / Claude Code 里说：
+然后在 Qoder / Claude Code / Codex 里说：
 
 > 做一期「艾宾浩斯遗忘曲线」的知识视频，黑金编年，横屏 2 分钟。
 
-Agent 会按 `SKILL.md` 走完澄清、查证、方案、分镜、场景、预览、渲染、自检。
+Agent 会按 [`SKILL.md`](SKILL.md) 走完澄清、查证、方案、分镜、场景、预览、渲染、自检；**分镜写完会停一次**，把创意方案和时间表给你确认，确认后才写场景。
 
-你也可以直接按字段写，最少 **4 个必填 + 1 个可选**：
+也可以直接按字段写，最少 4 个必填 + 1 个可选：
 
 ```text
 请使用 Remotion 做一段 [16 秒] 的 [9:16 竖屏] 知识科普视频。
@@ -92,6 +101,23 @@ Agent 会按 `SKILL.md` 走完澄清、查证、方案、分镜、场景、预�
 ```
 
 缺风格、时长、画幅或主题时，Agent 会按默认值或 4 个澄清问题补齐；缺 BGM 不追问，直接用静音网格。
+
+## 工作流
+
+```text
+澄清(4问) → 查证 → 创意方案 → 分镜(storyboard.json) → 你确认
+      → 场景(Remotion tsx) → build → preview(看图改) → render → qc
+```
+
+分镜写完会停一次：Agent 把创意方案摘要和分镜表（时间 · 画面 · 字幕 · 卡点）给你看，确认后才写场景；想跳过就说“直接做”。
+
+三层节奏，各管各的：
+
+1. **字幕**：跟阅读速度，不卡拍。横屏 ≤22 字/条，竖屏 ≤12 字/条。
+2. **画面事件**：A/B/C 三档。标题/揭示/反转/片尾 ≤3 帧；语义点落拍或半拍；过程动画跟内容走。
+3. **呼吸**：转场与留白；drop 前收紧，drop 上硬切。
+
+每场先按 [`references/camera.md`](references/camera.md) 选镜头（微距证据 / 桌面俯拍 / 剖面推进 / 拉远揭晓…），再写组件；字幕按 [`references/copy.md`](references/copy.md) 删字。
 
 ## 它产出什么
 
@@ -108,22 +134,9 @@ storyboard.md            给人看的时间表
 notes/publish.md         标题 / 简介 / 标签 / 封面帧
 ```
 
-## 工作流
+## 风格：47 款 + 剪映 12 趋势
 
-```text
-澄清(4问) → 查证 → 创意方案 → 分镜(storyboard.json) → 你确认
-      → 场景(Remotion tsx) → build → preview(看图改) → render → qc
-```
-
-分镜写完会停一次：agent 把创意方案摘要和分镜表（时间 · 画面 · 字幕 · 卡点）给你看，确认后才写场景；想跳过就说"直接做"。
-
-三层节奏，各管各的：
-
-1. **字幕**：跟阅读速度，不卡拍。
-2. **画面事件**：A/B/C 三档。标题/揭示/反转/片尾 ≤3 帧；语义点落拍或半拍；过程动画跟内容走。
-3. **呼吸**：转场与留白；drop 前收紧，drop 上硬切。
-
-## 常用 11 款风格
+常用 11 款：
 
 | key | 一句话 | 适合 |
 |---|---|---|
@@ -141,9 +154,11 @@ notes/publish.md         标题 / 简介 / 标签 / 封面帧
 
 全部 47 款：`styles/catalog.json` 与 `python tools/recommend_style.py --list`。
 
-## 47 款 + 剪映 12 趋势
+![style wall](docs/style-wall.jpg)
 
-剪映「动画动效」里常见的 12 种说法，作为**别名层**映射到已有规格，不复制 12 套新皮：
+### 47 款怎么来的
+
+44 套上游规格 + 黑金编年 + 形变 / 3D 两款补齐；剪映 12 趋势是**别名层**，映射到已有规格，不复制 12 套新皮：
 
 | 剪映趋势 | key | → 底层 |
 |---|---|---|
@@ -170,7 +185,22 @@ python tools/apply_style.py trend-3d
 
 浏览全部风格：[docs/styles.html](docs/styles.html)（47 张风格卡 + 12 张趋势卡，可搜索 / 筛选 / 点开看规格） · [Markdown 版](docs/styles.md)
 
-![style wall](docs/style-wall.jpg)
+## 为什么做它
+
+市面上已经有三类知识视频工具：一类有 40+ 风格但不管卡点；一类能卡 BGM 但每支片子长得一样；一类方法论很好但工程不可复用。这个项目把三者拆开重组：
+
+| 能力 | 做法 |
+|---|---|
+| **47 款风格规格** | 44 套上游 + 黑金编年 + 形变 / 3D 两款补齐；剪映 12 热门是别名层。澄清时只展示常用的 11 款，用户描述风格时自动找最近的一款 |
+| **真正的卡点** | 分析 BGM 的 BPM / 拍点 / downbeat / drop，场景切在小节线，关键动作落在 drop，转场在拍上“落地” |
+| **BGM 为主，拟音可选** | 音乐负责情绪；拟音只在材质、重量、揭晓、重大转场出声；默认 0–15 个/分钟、任意 10 秒 ≤4；0 拟音也合法，`qc_sfx.py` 按 `sfxProfile` 检查 |
+| **字幕承载叙事** | 无旁白；中文 ≤22 字/条，按阅读速度停留，**不**跟着拍子走 |
+| **风格图鉴** | 47 张风格卡 + 12 张趋势卡，可搜索、按家族筛选、看规格；`docs/styles.html` 自包含，无外部依赖 |
+| **BGM 只做参考** | 分析用户音乐的 BPM/拍点/drop 来排分镜和动画，**默认不混入成片**；发布时加平台音乐 |
+| **要音乐也能给** | 用户明确要求时，`bgmExport="include"` 或 `build.py --with-bgm`，可用 `--target` 在小节线上裁/循环 BGM |
+| **横 + 竖** | 横屏 100–150 秒主片；竖屏 15–30 秒单点衍生，共用同一套风格与节拍网格 |
+| **事实有来源** | A/B/C 三级事实表；每个数字、年份、引文进 `notes/sources.md` |
+| **逆向爆款** | 给定参考片，量出 BPM、16s 拍网格、卡点率、前摇与音效频谱，并判断是否有独立拟音；卡点分 A/B/C 三档，静默只给 1–3 个锚点 |
 
 ## 安装
 
@@ -183,13 +213,24 @@ git clone https://github.com/18862009583/vibe-knowledge-director.git ~/.qoder/sk
 
 **Codex**：放到 `~/.codex/skills/vibe-knowledge-director/`（或项目的 `.agents/skills/`）。
 
-触发词：「做一期 XX 的知识视频」「Vibe 知识大赏」「卡点知识短片」「知识科普视频」。
+触发词：「做一期 XX 的知识视频」「Vibe 知识大赏」「卡点知识短片」「知识科普视频」。装完重启会话。
+
+### 环境
+
+- Node.js 18+（建议 20 或更高）
+- Python 3.10+
+- ffmpeg（或安装 `imageio-ffmpeg` 由脚本自带）
+- Chrome / Edge（首次渲染用本机浏览器，避免下载 Chromium）
+
+Remotion 对个人和 3 人及以下公司免费；更大规模商用请先读 [Remotion 许可](https://www.remotion.dev/license)。
 
 ## 架构
 
 ```
 vibe-knowledge-director/
 ├── SKILL.md                 Agent 的操作手册（入口）
+├── CHANGELOG.md             版本更新日志
+├── README.en.md             英文说明
 ├── references/              查证、方案、叙事、节奏、分镜、镜头、字幕文体、风格、qc、发布
 ├── formats/                 横屏主格式 / 竖屏衍生规格
 ├── styles/                  47 份 STYLE.md + 12 趋势别名 + catalog + house 主题
@@ -212,11 +253,7 @@ vibe-knowledge-director/
 - [andyhuo520/vibe-knowledge](https://github.com/andyhuo520/vibe-knowledge)（MIT）：44 款风格目录与规格。本项目的 `styles/` 基于它重写整理，并新增 house 与 `morph` / `render3d` 两款。上游的 `still.jpg`、样片视频和 style wall 属于作者演示素材，**不在本仓库分发**，只给外链。
 - [xiazhuo123456789/vibe-knowledge-video](https://github.com/xiazhuo123456789/vibe-knowledge-video)（MIT）：方法论启发；未复制其代码或 `docs/original-analysis/`。
 
-差异：本项目的重点是**创作层的导演流程**——风格选择、事实门槛、BGM 为主的可选拟音、横竖双格式，以及把"每期重新设计"写成可执行的约束。逐项借鉴与原创说明见 [docs/REPORT.md](docs/REPORT.md) 与 `NOTICE.md`。
-
-## 许可
-
-代码与文档 MIT。拟音 CC0（Kenney）。字体 OFL（Noto Serif SC / Lora）。**不包含**任何商业音乐；用户提供的 BGM 只在本机做节拍分析，默认不进入成片。风格画廊里的预览卡由本仓库的脚本生成，不使用上游演示图；授权与来源见 `NOTICE.md` 与 `docs/SOURCE_AUDIT.md`。
+差异：本项目的重点是**创作层的导演流程**——风格选择、事实门槛、BGM 为主的可选拟音、横竖双格式，以及把“每期重新设计”写成可执行的约束。逐项借鉴与原创说明见 [docs/REPORT.md](docs/REPORT.md) 与 `NOTICE.md`。
 
 ## 常见问题
 
@@ -230,16 +267,34 @@ vibe-knowledge-director/
 横屏主片之外，`examples/blackgold-vertical/` 是一个 1080×1920 的五场骨架：复制场景、改 `storyboard.json`、`apply_style.py` 同步 theme 的 W/H、`silence.py --seconds 24 --bpm 90`，再 build → preview → render。竖屏字幕按 `meta.maxZh: 12` 检查，安全区见 `formats/vertical-beat.md`。竖屏是可选切条，不是每期必做。
 
 **47 款风格都能直接渲染吗？**  
-47 份是风格规格；目前只有 `blackgold-chronicle` 带可执行的 `overrides/`（`theme.ts` + `chrome.tsx`）。其余风格需要按规格写场景，或先 `apply_style.py` 再改场景。这不是"47 个一键模板"。
+47 份是风格规格；目前只有 `blackgold-chronicle` 带可执行的 `overrides/`（`theme.ts` + `chrome.tsx`）。其余风格需要按规格写场景，或先 `apply_style.py` 再改场景。这不是“47 个一键模板”。
 
 **为什么不提供一个万能场景？**  
 因为每期主题的世界、道具、三个高潮都不同。引擎提供镜头、转场、HUD、字幕和时间线；场景必须重写，否则就会退化成模板片。
 
 ## Roadmap
 
-- [ ] 竖屏独立场景包（可选衍生，不是 v1.0 必做；抖音知识区以横屏 16:9 为主）
+- [x] 竖屏可执行场景包：`examples/blackgold-vertical/`（1080×1920 / 24 秒 / 五场）
+- [x] 英文版 README：`README.en.md`
 - [ ] 更多 house 风格的可执行主题（现有 47 份规格，只有 1 份带 overrides）
 - [ ] 封面帧自动导出 3:4
-- [ ] 英文版 README 与英文字幕轨
+- [ ] 英文字幕轨
 
-如果这个项目帮你省下了一期片子的时间，欢迎 star；有想加的 style 或格式，开 issue。
+## 更新日志
+
+- [CHANGELOG.md](CHANGELOG.md)：按版本记录新增、改动与验证。
+- [GitHub Releases](https://github.com/18862009583/vibe-knowledge-director/releases)：每个版本的变更摘要与升级说明。
+
+当前版本：**v1.1.0**（2026-11-29）——镜头语法、字幕文体、可执行竖屏样片，分镜后默认确认。
+
+## 许可
+
+代码与文档 MIT。拟音 CC0（Kenney）。字体 OFL（Noto Serif SC / Lora）。**不包含**任何商业音乐；用户提供的 BGM 只在本机做节拍分析，默认不进入成片。风格画廊里的预览卡由本仓库的脚本生成，不使用上游演示图；授权与来源见 `NOTICE.md` 与 `docs/SOURCE_AUDIT.md`。
+
+---
+
+<div align="center">
+
+如果这个项目帮你省下了一期片子的时间，欢迎 <a href="https://github.com/18862009583/vibe-knowledge-director">star</a>；有想加的 style 或格式，开 issue。
+
+</div>
