@@ -43,7 +43,7 @@ Node.js 18+、Python 3.9+（numpy、scipy、matplotlib、pillow）。所有依�
 
 ### 1. 澄清（最多 4 问）
 
-读 `references/intake.md`。问：主题、风格、音乐、画幅。展示 11 款风格表；用户描述自己的风格时跑：
+读 `references/intake.md`。问：主题、风格、画幅+时长、音乐。用户最少给 4 项（主题+说明、风格、时长、画幅）；BGM 可选，没有就静音网格。展示 11 款风格表；用户描述自己的风格时跑：
 
 ```bash
 python <skill>/scripts/recommend_style.py "他的描述 关键词"
@@ -113,7 +113,7 @@ python tools/qc.py                     # → out/qc.txt + out/contact_sheet.jpg
 ```
 
 - 打开 contact sheet 逐张看；`debug.mp4` 核对每个动作是否和拍点同帧。
-- 竖屏：按 `formats/vertical-beat.md` 另建 1080×1920 项目，写完 storyboard 后**再跑一次** `apply_style.py`（同步 theme 的 W/H），只保留 5–6 场。
+- 竖屏：按 `formats/vertical-beat.md` 另建 1080×1920 项目，写完 storyboard 后**再跑一次** `apply_style.py`（同步 theme 的 W/H），只保留 5–6 场；可从 `examples/blackgold-vertical/` 复制五场骨架，但中文、数字和锚点必须按新主题重写。
 - 默认导出是**静音成片**（只有音效）：交付时说清"BGM 没混入，发布时在抖音/剪映加平台音乐"；带 BGM 版本用 `meta.bgmExport="include"` 或 `--with-bgm`。**BGM 为主的片子要先用 `--with-bgm` 试听整体情绪**，静音成片只用于检查拟音是否必要。
 - 配乐/混音要用户自己听；交付时说明改 `gain` / `meta.sfxGain` 的位置，以及用 `debug.mp4` 对齐平台音乐。
 
@@ -162,7 +162,8 @@ notes/publish.md    # 3 个标题 + 简介 + 5 标签 + 封面帧号 + 音频策
 | `formats/vertical-beat.md` | 竖屏衍生规格与五场配方 |
 | `styles/` | `catalog.json` + 47 份 `STYLE.md`（含 house）+ `trends.json` |
 | `examples/murphys-law/` | 完整示例（只学写法，不套结构） |
-| `examples/blackgold-demo/` | 25 秒最小样片源码（README 顶部 GIF） |
+| `examples/blackgold-demo/` | 25 秒横屏最小样片源码 |
+| `examples/blackgold-vertical/` | 24 秒竖屏 1080×1920 五场样片源码 |
 | `scripts/` | 建项目、风格、音乐、构建、预览、渲染、qc |
 | `template/` | Remotion 引擎 + 组件库（无现成场景） |
 | `assets/sfx/` | 280 个 CC0 拟音（Kenney） |

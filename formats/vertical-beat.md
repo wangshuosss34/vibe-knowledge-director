@@ -23,13 +23,16 @@ python tools/prepare_bgm.py <同一首曲子> --target 24   # 只卡点；成片
 在 `storyboard.json` 里把画幅改成竖屏，**再跑一次 apply_style** 让主题的 `W/H` 与画幅一致：
 
 ```jsonc
-{ "meta": { "width": 1080, "height": 1920, "topic": "...", "title": "...", "bg": {...} } }
+{ "meta": { "width": 1080, "height": 1920, "maxZh": 12, "sfxProfile": "bgm-led",
+            "topic": "...", "title": "...", "bg": {...} } }
 ```
 
 ```bash
 python tools/apply_style.py blackgold-chronicle   # 会把 theme.ts 的 W/H 改成 1080/1920
 python tools/build.py
 ```
+
+不想从零搭五场时，可复制 `examples/blackgold-vertical/` 的场景与 storyboard 作骨架，但中文、数字、锚点必须按新主题重写。
 
 场景里所有坐标按 1080 宽来写；`H` 现在是 1920，字幕会自动落到 85% 高度（约 1632）。
 
@@ -74,5 +77,5 @@ y=1920  └──────────────┘
 
 - 手机竖屏预览：`python tools/preview.py --scenes`，把图缩到 30% 看；字是否一臂距离可读。
 - 顶部 180px / 底部 220px / 右侧 120px 内没有关键内容。
-- 每条字幕 ≤ 12 字；一屏只有一个主体。
-- 音效同样克制：15–30 秒内 6–12 个足够，转场音效算在内。
+- 每条字幕 ≤ 12 字（`build.py` 按 `meta.maxZh` 检查）；一屏只有一个主体。
+- 音效按 `sfxProfile` 走：24 秒 `bgm-led` 下 0–6 个足够（示例 3 个），任意 10 秒 ≤ 4；转场音效也算在内，不要为每个切点配音。

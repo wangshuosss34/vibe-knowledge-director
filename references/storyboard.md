@@ -12,6 +12,7 @@
             "bgmExport": "silent",        // 默认：参考 BGM 只卡点不混入；"include" = mp4 里带 BGM
             "autoDuck": true,             // 仅 include 时生效：重击自动压低 BGM 3 dB
             "sfxProfile": "bgm-led",      // 音效密度：bgm-led（默认，0–15/min，≤4/10s）/ standard / dense
+            "maxZh": 22,                  // 单条字幕汉字/数字 token 上限；竖屏建议 12
             "bg": { "center": "#0b0a09", "edge": "#020202", "stars": 60, "grain": 0.6 } },  // 或 false：World 自己画底
   "scenes": [ { "id": "…", "type": "…", "in": "pan", "cam": {…}, "props": {…}, "subs": […], "events": […] }, … ]
 }

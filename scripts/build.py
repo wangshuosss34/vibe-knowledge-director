@@ -38,6 +38,7 @@ def main():
         die("没有 analysis/beats.json：先跑 tools/prepare_bgm.py 或 tools/gen_bgm.py")
     sb, b = load_json(ROOT / "storyboard.json"), load_json(ROOT / "analysis" / "beats.json")
     meta, scenes = sb.get("meta", {}), sb["scenes"]
+    max_zh = int(meta.get("maxZh", MAX_ZH))
     policy = meta.get("bgmExport", "silent")
     if policy not in ("silent", "include"):
         die('meta.bgmExport 只能是 "silent" 或 "include"')
@@ -78,8 +79,8 @@ def main():
         shown = s["t1"] - s["t0"]
         if shown < s["need"] - 0.05:
             warns.append(f"字幕「{s['zh']}」只停 {shown:.2f}s，公式要求 ≥ {s['need']:.2f}s")
-        if zh_len(s["zh"]) > MAX_ZH:
-            warns.append(f"字幕「{s['zh']}」{zh_len(s['zh'])} 字，超过 {MAX_ZH} 字")
+        if zh_len(s["zh"]) > max_zh:
+            warns.append(f"字幕「{s['zh']}」{zh_len(s['zh'])} 字，超过 {max_zh} 字")
         if k:
             p = subs_all[k - 1]
             gap = s["t0"] - p["t1"]

@@ -77,6 +77,22 @@ python tools/render.py
 
 Agent 会按 `SKILL.md` 走完澄清、查证、方案、分镜、场景、预览、渲染、自检。
 
+你也可以直接按字段写，最少 **4 个必填 + 1 个可选**：
+
+```text
+请使用 Remotion 做一段 [16 秒] 的 [9:16 竖屏] 知识科普视频。
+【主题】[知识点 + 一句说明]
+【风格】[风格名，或"你定"]
+【时长】[16 秒 / 2 分钟]
+【画幅】[16:9 横屏 / 9:16 竖屏]
+【BGM】[文件路径或歌名；没有就写"无"]
+
+通用标准：字幕干净克制；MG 动画跟节奏；转场和关键动作优先落重拍（不要求每一刀都卡）；
+音效只在关键节点点缀，0 个也合法；成片默认静音，发布时加平台音乐。
+```
+
+缺风格、时长、画幅或主题时，Agent 会按默认值或 4 个澄清问题补齐；缺 BGM 不追问，直接用静音网格。
+
 ## 它产出什么
 
 ```
@@ -179,6 +195,9 @@ vibe-knowledge-director/
 ├── template/                Remotion 引擎 + 组件库（无现成场景）
 ├── assets/sfx/              280 个 CC0 拟音（Kenney）
 └── examples/                完整示例（只学写法，不套结构）
+    ├── blackgold-demo/      25 秒横屏最小样片
+    ├── blackgold-vertical/  24 秒竖屏 1080×1920 五场样片
+    └── murphys-law/         完整横屏示例
 ```
 
 引擎的核心是 `storyboard.json` 单一真相源：`build.py` 把它编译成帧级时间线、转场、混音和字体字形表；场景是纯帧函数，渲染确定可复现。
@@ -204,6 +223,9 @@ vibe-knowledge-director/
 
 **真的可以一个拟音都不加吗？**  
 可以。BGM 已经承担情绪和重音时，0 拟音是合法成片，`qc_sfx.py` 会 PASS。需要加时，只加在材质、重量、揭晓、重大转场上，不铺满。
+
+**竖屏怎么做？**  
+横屏主片之外，`examples/blackgold-vertical/` 是一个 1080×1920 的五场骨架：复制场景、改 `storyboard.json`、`apply_style.py` 同步 theme 的 W/H、`silence.py --seconds 24 --bpm 90`，再 build → preview → render。竖屏字幕按 `meta.maxZh: 12` 检查，安全区见 `formats/vertical-beat.md`。竖屏是可选切条，不是每期必做。
 
 **47 款风格都能直接渲染吗？**  
 47 份是风格规格；目前只有 `blackgold-chronicle` 带可执行的 `overrides/`（`theme.ts` + `chrome.tsx`）。其余风格需要按规格写场景，或先 `apply_style.py` 再改场景。这不是"47 个一键模板"。

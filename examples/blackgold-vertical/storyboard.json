@@ -1,0 +1,236 @@
+{
+  "meta": {
+    "topic": "遗忘曲线",
+    "insight": "遗忘不是失败，是记忆的默认设置；对抗它的是间隔，不是蛮力。",
+    "title": "遗忘的形状",
+    "subtitle": "艾宾浩斯与遗忘曲线",
+    "en": "The Shape of Forgetting",
+    "style": "blackgold-chronicle",
+    "sfxProfile": "bgm-led",
+    "sfxGain": 0,
+    "autoDuck": true,
+    "maxZh": 12,
+    "bg": {
+      "center": "#0b0a09",
+      "edge": "#020202",
+      "stars": 40,
+      "grain": 0.5
+    },
+    "width": 1080,
+    "height": 1920,
+    "bgmExport": "silent"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "Hook",
+      "anchor": 0,
+      "in": "fade",
+      "fadeIn": 0.4,
+      "lead": 0.2,
+      "tail": 0.3,
+      "props": {
+        "year": "1885",
+        "who": "赫尔曼·艾宾浩斯",
+        "seal": "忆",
+        "kicker": "遗忘的形状",
+        "pre": "20 分钟后",
+        "big": "42%",
+        "post": "忘掉了",
+        "note": "这不是失败，是记忆的默认设置"
+      },
+      "subs": [
+        {
+          "zh": "20 分钟，忘掉 42%",
+          "at": 0.2
+        }
+      ],
+      "events": [
+        {
+          "name": "hit",
+          "at": "sub0.in"
+        }
+      ]
+    },
+    {
+      "id": "setup",
+      "type": "Setup",
+      "anchor": 4.0,
+      "in": "cut",
+      "lead": 0.2,
+      "tail": 0.3,
+      "props": {
+        "year": "1885",
+        "who": "赫尔曼·艾宾浩斯",
+        "seal": "忆",
+        "kicker": "自己当被试",
+        "title": "无意义音节",
+        "sub": "他背的不是知识，是卡片",
+        "cards": ["DAX", "BUP", "LIR", "MEP", "TOV"],
+        "note": "记录 20 分钟、1 小时、1 天后还能记住多少"
+      },
+      "subs": [],
+      "events": [
+        {
+          "name": "deal",
+          "at": 0.2
+        }
+      ]
+    },
+    {
+      "id": "curve",
+      "type": "Curve",
+      "anchor": 8.0,
+      "in": "cut",
+      "lead": 0.6,
+      "tail": 0.6,
+      "props": {
+        "year": "1885",
+        "who": "艾宾浩斯的实验",
+        "seal": "忆",
+        "kicker": "保留率",
+        "title": "忘得有多快",
+        "rows": [
+          {
+            "x": 0.25,
+            "v": 58,
+            "label": "20 分钟",
+            "note": "刚背完的六成"
+          },
+          {
+            "x": 0.55,
+            "v": 44,
+            "label": "1 小时",
+            "note": "不到一半"
+          },
+          {
+            "x": 1.0,
+            "v": 33,
+            "label": "1 天",
+            "note": "只剩三分之一"
+          }
+        ],
+        "note": "数据来自艾宾浩斯 1885 年自身实验"
+      },
+      "subs": [
+        {
+          "zh": "1 小时后 44%，1 天后 33%",
+          "at": 0.2
+        }
+      ],
+      "events": [
+        {
+          "name": "p1",
+          "at": 2.2,
+          "sfx": {
+            "type": "wood",
+            "gain": -4
+          }
+        },
+        {
+          "name": "p2",
+          "at": 3.4,
+          "sfx": {
+            "type": "knock",
+            "gain": -5
+          }
+        },
+        {
+          "name": "p3",
+          "at": 4.6
+        }
+      ]
+    },
+    {
+      "id": "reveal",
+      "type": "Reveal",
+      "anchor": 13.333,
+      "in": "flash",
+      "lead": 0.6,
+      "tail": 0.6,
+      "props": {
+        "year": "1885",
+        "who": "艾宾浩斯",
+        "seal": "忆",
+        "kicker": "答案",
+        "neg": "重复",
+        "pos": "间隔",
+        "note": "在快忘的时候，再拉一次",
+        "steps": [
+          {
+            "label": "学",
+            "sub": "0"
+          },
+          {
+            "label": "1 天",
+            "sub": "+1"
+          },
+          {
+            "label": "3 天",
+            "sub": "+2"
+          },
+          {
+            "label": "7 天",
+            "sub": "+4"
+          }
+        ]
+      },
+      "subs": [
+        {
+          "zh": "不是重复，是间隔",
+          "at": 0.2
+        }
+      ],
+      "events": [
+        {
+          "name": "draw",
+          "at": 0.2
+        },
+        {
+          "name": "n1",
+          "at": 1.0
+        },
+        {
+          "name": "n2",
+          "at": 2.2
+        },
+        {
+          "name": "n3",
+          "at": 3.4
+        },
+        {
+          "name": "reveal",
+          "at": "sub0.in",
+          "sfx": {
+            "type": "stamp",
+            "gain": -4
+          },
+          "shake": 4,
+          "flash": 3
+        }
+      ]
+    },
+    {
+      "id": "close",
+      "type": "Close",
+      "anchor": 18.667,
+      "in": "fade",
+      "lead": 0.6,
+      "tail": 0.7,
+      "props": {
+        "big": "间隔重复",
+        "small": "不是记得更久，是忘得更慢",
+        "en": "Spaced Repetition",
+        "footer": "1885 · 艾宾浩斯 · 2026",
+        "seal": "忆"
+      },
+      "subs": [
+        {
+          "zh": "别硬拼，跟它约时间",
+          "at": 0.2
+        }
+      ],
+      "events": []
+    }
+  ]
+}

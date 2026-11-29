@@ -222,12 +222,13 @@ BGM 同一性不是靠 BPM 猜的：用 24 段对数频带（对混音/母带稳
 - 风格计数一致性检查：47 = 46 catalog + house；修正了 `trends.json` 里“45 款原有”的旧计数。
 - 已发布到 GitHub（public，MIT）：<https://github.com/18862009583/vibe-knowledge-director>，共 439 个文件，10 个 topics；README 的 demo GIF、预览图、风格墙均为本地生成。
 - 已创建 `v1.0.0` tag 与 GitHub Release：<https://github.com/18862009583/vibe-knowledge-director/releases/tag/v1.0.0>。
+- 竖屏示例包 `examples/blackgold-vertical/` 已完成并实测：1080×1920 / 30fps / 24s / 5 场 / 4 条字幕 / 3 个拟音；`build.py` 0 警告（10 个卡点事件，偏差 >1 帧 0 个），`qc_sfx.py` PASS（8/min，最密 10 秒 3 个），`typecheck` 通过，`render.py` 出 `final.mp4`（30.3 MB）+ `debug.mp4`（7.9 MB），`qc.py` 七项全 PASS（峰值 −12.94 dBFS）。`build.py` 新增 `meta.maxZh`，竖屏字幕按 ≤12 字强制检查。
 
 **未做 / 需要你确认**：
 
 - 这一轮没有重跑 Remotion 完整渲染（改的是分析、混音、QC 和文档；引擎未动）。
 - 没有真人听感测试；拟音是否“必要”、BGM 是否盖住拟音，需要你戴上耳机听一遍。
-- 竖屏独立场景包未做。抖音知识区以横屏 16:9 长片为主，v1.0 把竖屏降为可选衍生：保留规格与流程，不预置场景包，不阻塞发布。
+- 竖屏独立场景包已在 `examples/blackgold-vertical/` 提供可执行骨架（五场配方、安全区、`maxZh: 12`），但它是**可选衍生**，不是每期必做。抖音知识区仍以横屏 16:9 长片为主；竖屏切条按 `formats/vertical-beat.md` 另建 1080×1920 项目。
 
 ## 9. GitHub 发布记录
 
