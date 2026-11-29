@@ -16,6 +16,7 @@
 
 <p>
 <a href="README.md">中文</a> ·
+<a href="#quick-start">Quick start</a> ·
 <a href="docs/styles.html">Style atlas</a> ·
 <a href="CHANGELOG.md">Changelog</a> ·
 <a href="https://github.com/wangshuosss34/vibe-knowledge-director/releases">Releases</a>
@@ -26,6 +27,8 @@
 ![sample](docs/hero.jpg)
 
 > A 25-second real sample, *The Shape of Forgetting*: black-gold chronicle, scenes cut on downbeats, Foley only when a number lands. The default export contains sound effects only; add platform music when publishing. Source: [`examples/blackgold-demo/`](examples/blackgold-demo/).
+
+> **First time here?** Jump to [Quick start](#quick-start): install the skill once, then give the agent one brief. It creates the project, sets the beat grid and renders the film.
 
 ## What it is
 
@@ -46,28 +49,178 @@ The workflow, docs and subtitles are Chinese-first by design. The Remotion engin
 
 ## Quick start
 
+Once the skill is installed, every episode starts with **one brief**; check the environment on first use. The agent creates the project, analyzes the BGM, researches, writes the storyboard and renders; you only approve the storyboard.
+
+| Who | What |
+|---|---|
+| You | Install the skill, check the environment, give one brief, approve the storyboard |
+| Agent | Create the project, set the beat grid, research, treatment, storyboard, scenes, build / preview / render / QC |
+
+Two things that look like user steps but are not:
+
+| Looks like | Actually |
+|---|---|
+| Create a project | Copies a working directory for this episode (template + styles + tools + outputs); it is not a second install |
+| Set the beat grid | Produces `analysis/beats.json`; with a track it analyzes BPM / beats / drops, without one it writes a silent grid. Neither mixes BGM into the final cut |
+
+This repo is an agent skill: a playbook, a Remotion template and a set of scripts. "Installing" simply means putting the repo where your agent can read skills; the agent then follows `SKILL.md` and calls the scripts.
+
+### 1. Install the skill (once)
+
+Clone the repo into your agent's skills directory:
+
+**Qoder**
+
 ```bash
-# 1. Create a project (first run installs ~600 MB of npm dependencies)
-python <skill>/scripts/new_project.py ./my-film --style blackgold-chronicle --venv
-cd my-film
-
-# 2. Timing (choose one)
-python tools/prepare_bgm.py my-track.mp3 --target 120   # reference track: analyze beats only
-python tools/silence.py --seconds 120 --bpm 90          # no track: silent grid
-
-# 3. Storyboard → build → preview → render
-python tools/build.py
-python tools/preview.py --scenes
-python tools/render.py
+mkdir -p ~/.qoder/skills
+git clone https://github.com/wangshuosss34/vibe-knowledge-director.git \
+  ~/.qoder/skills/vibe-knowledge-director
 ```
 
-Then ask Qoder / Claude Code / Codex:
+**Claude Code**
 
-> Make a knowledge video about the Ebbinghaus forgetting curve, black-gold chronicle style, 2 minutes, 16:9.
+```bash
+mkdir -p ~/.claude/skills
+git clone https://github.com/wangshuosss34/vibe-knowledge-director.git \
+  ~/.claude/skills/vibe-knowledge-director
+```
 
-The agent follows [`SKILL.md`](SKILL.md): clarify, research, treatment, storyboard, scenes, preview, render, QC. **It pauses after the storyboard** and asks you to approve the treatment and timeline before writing scenes.
+**Codex**
+
+```bash
+mkdir -p ~/.codex/skills
+git clone https://github.com/wangshuosss34/vibe-knowledge-director.git \
+  ~/.codex/skills/vibe-knowledge-director
+```
+
+Project-level install: use `.qoder/skills/`, `.claude/skills/` or `.agents/skills/` under your project root. Restart the session afterwards.
+
+Qoder and Codex also support `.agents/skills/`; if those two should share one copy, install to `~/.agents/skills/vibe-knowledge-director`. Claude Code still uses `~/.claude/skills/`.
+
+> Windows: run these in Git Bash (`mkdir -p` and the line continuation are bash syntax, not PowerShell). If you already cloned the repo, move it to that path instead of cloning again.
+
+### 2. Check the environment
+
+| Tool | Version | Used for |
+|---|---|---|
+| Git | Any recent version | Cloning the repo |
+| Node.js | 18+ (20+ recommended) | Remotion and npm dependencies |
+| Python | 3.10+ | Project setup, BGM analysis, timeline build |
+| ffmpeg | Any recent version | MP4 encoding; if missing, install ffmpeg or `pip install imageio-ffmpeg` |
+| Chrome / Edge | Any recent version | Rendering without downloading Chromium |
+
+Remotion is free for individuals and companies of up to 3 people; read the [Remotion license](https://www.remotion.dev/license) for larger commercial use.
+
+If `python` points to Python 2 or 3.9, use `python3` or your 3.10+ interpreter in the commands below.
+
+### 3. Give the agent one brief
+
+Open Qoder / Claude Code / Codex in any working directory (the agent must be able to run terminal commands), then say:
+
+> Use vibe-knowledge-director to make a knowledge video about the Ebbinghaus forgetting curve: black-gold chronicle, 16:9 horizontal, 2 min 30 s; no BGM, use a silent grid.
+
+Or fill in the fields:
+
+```text
+Make a [2 min 30 s] [16:9 horizontal] knowledge video with Remotion.
+Topic: [point + one-line explanation]
+Style: [style name, or "you decide"]
+Duration: [2 min 30 s / 16 s]
+Aspect: [16:9 horizontal / 9:16 vertical]
+BGM: [file path or track name; write "none" if absent]
+```
+
+The agent then does the rest:
+
+1. Creates this episode's project directory: copies the Remotion template, 47 styles and tools, and runs `npm install` (about 600 MB the first time, 5–10 minutes).
+2. Sets the beat grid: analyzes BPM / beats / drops if you provided a track, otherwise writes a silent grid.
+3. Researches 3–6 facts into `notes/sources.md` and writes the treatment to `notes/treatment.md`.
+4. Writes `storyboard.json` + `storyboard.md`.
+5. **Pauses and asks you to approve the treatment and timeline.**
+6. After approval: scenes, build, preview, render, QC.
+
+You do not need to run `new_project.py`, `prepare_bgm.py`, build or render yourself. Subtitle length, beat anchors, Foley and silent-export rules live in [`SKILL.md`](SKILL.md) and do not need repeating. If style, duration, aspect or topic is missing, the agent uses defaults or asks at most 4 questions; a missing BGM is not a question, it just uses the silent grid.
+
+BGM only affects beat analysis and is not mixed into the final cut by default. If you want the track in the final video, say "include this song in the final video".
+
+Trigger phrases: "make a knowledge video about X", "Vibe Knowledge Awards", "beat-synced knowledge short".
+
+### 4. Approve the storyboard, get the film
+
+The agent pauses once after the storyboard and shows you the treatment, timeline and preview frames. After you approve, it renders and delivers:
+
+```text
+<episode project>/out/final.mp4          final cut
+<episode project>/out/contact_sheet.jpg  contact sheet
+<episode project>/out/qc.txt             automated checks
+```
+
+To revise, just say "make the number in scene 3 bigger", "subtitles are too dense" or "switch to glassmorphism"; the agent edits `storyboard.json` or `src/scenes/` and rebuilds. The storyboard approval is the only mandatory stop; say "just do it" to skip it.
+
+## Manual mode (optional)
+
+Only needed if you want to control each step yourself or debug the scripts; the agent does not require you to run these.
+
+### Create a project
+
+```bash
+# adjust the path: Claude Code uses .claude, Codex uses .codex;
+# shared install uses ~/.agents/skills/...; project-level uses .qoder/skills/... or .agents/skills/...
+python ~/.qoder/skills/vibe-knowledge-director/scripts/new_project.py \
+  ./my-film --style blackgold-chronicle --venv
+cd my-film
+```
+
+This is not a second install; it copies a separate working directory for this episode:
+
+- copies the Remotion template, all 47 styles and the tools into `./my-film`;
+- applies the theme from `--style` (black-gold chronicle here);
+- creates a `.venv` if Python packages are missing;
+- runs `npm install` (about 600 MB the first time, a few minutes; the same project does not need it again, but a new project installs again).
+
+`./my-film` is your film project. Run the remaining commands inside it.
+
+> The setup prints a `PY=...` line. If a later command raises `ModuleNotFoundError`, use that path instead of `python`, or activate the project venv (`source .venv/Scripts/activate` on Windows Git Bash, `source .venv/bin/activate` on macOS / Linux).
+>
+> Slow npm: `npm config set registry https://registry.npmmirror.com` and retry.
+>
+> If the first render stalls downloading Chrome, the scripts use your local Chrome / Edge; you can also set `REMOTION_BROWSER_EXECUTABLE`.
+
+### Set the beat grid
+
+This is not a check for whether you supplied a BGM; it produces this episode's beat map, `analysis/beats.json`, which the storyboard uses to align scene cuts and key actions.
+
+```bash
+# with a reference track: put the file in the project root (or use an absolute path); analyze beats only
+python tools/prepare_bgm.py my-track.mp3 --target 150
+
+# without a track: 150-second silent grid
+python tools/silence.py --seconds 150 --bpm 90
+```
+
+`150` is the example duration (2:30). Use `120` for 2:00 or `180` for 3:00. Both paths write `analysis/beats.json`; with a reference track you also get a beat map at `analysis/bgm_map.png`.
+
+### Build and render manually
+
+```bash
+python tools/build.py              # storyboard.json → frame timeline + mix.wav
+python tools/preview.py --scenes   # preview sheets
+python tools/preview.py 340 352 676  # specific frames
+python tools/render.py             # → out/final.mp4 + out/debug.mp4
+python tools/qc.py                 # → out/qc.txt + out/contact_sheet.jpg
+python tools/qc_sfx.py             # Foley density check
+```
+
+Where to change things:
+
+- Copy / timing → `storyboard.json`, then `build.py`
+- Visuals → `src/scenes/`
+- Levels → `gain` / `meta.sfxGain`
+- Style → `python tools/apply_style.py --list`, then e.g. `python tools/apply_style.py 玻璃拟态`
 
 ## What you get
+
+All paths are inside this episode's project directory:
 
 ```
 out/final.mp4            final cut (h264 + aac; SFX only by default)
@@ -89,26 +242,6 @@ notes/publish.md         titles / description / tags / cover frame
 Only `blackgold-chronicle` ships an executable `overrides/` theme today. The other 46 are design specs to implement with the template components. This is not "47 one-click templates".
 
 Browse all styles: [docs/styles.html](docs/styles.html) · [Markdown version](docs/styles.md).
-
-## Install
-
-**Qoder / Claude Code**
-
-```bash
-git clone https://github.com/wangshuosss34/vibe-knowledge-director.git ~/.qoder/skills/vibe-knowledge-director
-# or project-level: .qoder/skills/vibe-knowledge-director/
-```
-
-**Codex:** copy to `~/.codex/skills/vibe-knowledge-director/` (or `.agents/skills/` in a project). Restart the session after installing.
-
-## Requirements
-
-- Node.js 18+ (20+ recommended)
-- Python 3.10+
-- ffmpeg (or `imageio-ffmpeg`, bundled by the scripts)
-- Chrome / Edge for rendering (avoids downloading Chromium)
-
-Remotion is free for individuals and companies of up to 3 people; read the [Remotion license](https://www.remotion.dev/license) for larger commercial use.
 
 ## License and upstream
 

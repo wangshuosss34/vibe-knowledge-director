@@ -37,9 +37,9 @@ argument-hint: <主题> [风格 key] [BGM 路径] [时长秒数] [输出目录]
 
 ## 环境
 
-Node.js 18+、Python 3.10+（numpy、scipy、matplotlib、pillow）。所有依赖、缓存、渲染中间产物都在项目目录。下文 `python` 指 `new_project.py` 输出的 `PY=` 解释器；Windows 乱码设 `PYTHONIOENCODING=utf-8`。
+Node.js 18+、Python 3.10+（numpy、scipy、matplotlib、pillow）。所有依赖、缓存、渲染中间产物都在项目目录。下文 `<skill>` 指本 skill 的安装目录（含 `SKILL.md` 的那一层，例如 `~/.qoder/skills/vibe-knowledge-director`）；`python` 指 `new_project.py` 输出的 `PY=` 解释器；Windows 乱码设 `PYTHONIOENCODING=utf-8`。**建项目、定节奏这些终端步骤由你执行，不要让用户手动跑。**
 
-## 工作流（命令都在项目根目录）
+## 工作流（除建项目外，命令都在项目根目录）
 
 ### 1. 澄清（最多 4 问）
 
@@ -183,6 +183,7 @@ notes/publish.md    # 3 个标题 + 简介 + 5 标签 + 封面帧号 + 音频策
 
 ## 安装
 
-- **Qoder / Claude Code**：把整个目录放到 `~/.qoder/skills/vibe-knowledge-director/`（或项目的 `.qoder/skills/`），重启会话。
+- **Qoder**：把整个目录放到 `~/.qoder/skills/vibe-knowledge-director/`（或项目的 `.qoder/skills/`），重启会话。
+- **Claude Code**：放到 `~/.claude/skills/vibe-knowledge-director/`（或项目的 `.claude/skills/`），重启会话。
 - **Codex**：放到 `~/.codex/skills/vibe-knowledge-director/`（或项目 `.agents/skills/`），按 Codex 的技能目录约定加载。
 - 触发后按 `$ARGUMENTS` 或对话继续；第一次会装 npm 依赖（约 600 MB）。

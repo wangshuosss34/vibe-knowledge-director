@@ -16,7 +16,7 @@
 
 <p>
 <a href="#看样片">看样片</a> ·
-<a href="#30-秒开始">30 秒开始</a> ·
+<a href="#快速开始">快速开始</a> ·
 <a href="docs/styles.html">风格图鉴</a> ·
 <a href="CHANGELOG.md">更新日志</a> ·
 <a href="README.en.md">English</a>
@@ -27,6 +27,8 @@
 ![Vibe 知识大赏样片](docs/hero.jpg)
 
 > 25 秒真实样片《遗忘的形状》：黑金编年 · 场景切在 downbeat · 音效只在数字落地时响。默认成片只含音效，发布时在抖音/剪映里加平台音乐。源码见 [`examples/blackgold-demo/`](examples/blackgold-demo/)。
+
+> **第一次用？** 直接跳到 [快速开始](#快速开始)：安装一次 skill，然后对 Agent 说一句话；建项目、定节奏和渲染都由它完成。
 
 ## 它是什么
 
@@ -70,53 +72,186 @@
 
 > 不是“黑底 + 一句话 + 小图标”的模板片。每期都要重新设计开场、世界、转场和三个高潮；风格库只提供性格，不替你讲内容。
 
-## 30 秒开始
+## 快速开始
+
+装好 skill 后，平时做片只需要**说一句话**；第一次先确认环境。建项目、分析 BGM、查资料、写分镜、渲染都由 Agent 按 `SKILL.md` 自己完成，你只在分镜确认时做决定。
+
+| 谁做 | 做什么 |
+|---|---|
+| 你 | 安装 skill、检查环境、给一句需求、确认分镜 |
+| Agent | 建项目、定拍点、查证、写方案/分镜、写场景、build / preview / render / qc |
+
+两个容易误会的地方：
+
+| 看起来像 | 实际是 |
+|---|---|
+| 建项目 | 为这一期复制一份工作目录（模板 + 风格 + 工具 + 成片输出），不是再安装一次 skill |
+| 定节奏 | 生成 `analysis/beats.json` 拍点表；有 BGM 就分析，没有就静音网格。两种都不把 BGM 混进成片 |
+
+这个仓库本身是一个 Agent skill：里面是操作手册、Remotion 模板和脚本。所谓“安装”，就是把整个仓库放进 Agent 能读取的 skills 目录；做片时由 Agent 按 `SKILL.md` 调用这些脚本。
+
+### 1. 安装 skill（只需一次）
+
+把仓库克隆到你用的 Agent 的 skills 目录，按你用的 Agent 选一个：
+
+**Qoder**
 
 ```bash
-# 1. 建项目（第一次会装 npm 依赖，约 600 MB）
-python <skill>/scripts/new_project.py ./my-film --style blackgold-chronicle --venv
-cd my-film
-
-# 2. 节奏（二选一）
-python tools/prepare_bgm.py my-track.mp3 --target 120   # 有参考曲：只分析拍点
-python tools/silence.py --seconds 120 --bpm 90          # 没有：静音网格
-
-# 3. 写 storyboard → 构建 → 预览 → 渲染
-python tools/build.py
-python tools/preview.py --scenes
-python tools/render.py
+mkdir -p ~/.qoder/skills
+git clone https://github.com/wangshuosss34/vibe-knowledge-director.git \
+  ~/.qoder/skills/vibe-knowledge-director
 ```
 
-然后在 Qoder / Claude Code / Codex 里说：
+**Claude Code**
 
-> 做一期「艾宾浩斯遗忘曲线」的知识视频，黑金编年，横屏 2 分钟。
+```bash
+mkdir -p ~/.claude/skills
+git clone https://github.com/wangshuosss34/vibe-knowledge-director.git \
+  ~/.claude/skills/vibe-knowledge-director
+```
 
-Agent 会按 [`SKILL.md`](SKILL.md) 走完澄清、查证、方案、分镜、场景、预览、渲染、自检；**分镜写完会停一次**，把创意方案和时间表给你确认，确认后才写场景。
+**Codex**
 
-也可以直接按字段写，最少 4 个必填 + 1 个可选：
+```bash
+mkdir -p ~/.codex/skills
+git clone https://github.com/wangshuosss34/vibe-knowledge-director.git \
+  ~/.codex/skills/vibe-knowledge-director
+```
+
+也可以装到项目里：把目标路径换成项目根目录下的 `.qoder/skills/`、`.claude/skills/` 或 `.agents/skills/`。装完重启会话。
+
+Qoder 和 Codex 也支持 `.agents/skills/`；这两个 Agent 想共用一份，就装到 `~/.agents/skills/vibe-knowledge-director`。Claude Code 仍用 `~/.claude/skills/`。
+
+> Windows 请用 Git Bash 执行上面的命令（`mkdir -p` 和续行符是 bash 写法，不能直接贴进 PowerShell）。已经 clone 过本地目录，就直接把它放到上面的路径，不用重复下载。
+
+### 2. 检查环境
+
+| 工具 | 版本 | 用途 |
+|---|---|---|
+| Git | 任意较新版本 | 克隆仓库 |
+| Node.js | 18+（建议 20+） | 跑 Remotion、装 npm 依赖 |
+| Python | 3.10+ | 建项目、分析 BGM、构建时间线 |
+| ffmpeg | 任意较新版本 | 合成 mp4；没有则装系统 ffmpeg 或 `pip install imageio-ffmpeg` |
+| Chrome / Edge | 任意较新版本 | 渲染时截图，避免下载 Chromium |
+
+Remotion 对个人和 3 人及以下公司免费；更大规模商用先读 [Remotion 许可](https://www.remotion.dev/license)。
+
+命令里的 `python` 如果指向 Python 2 或 3.9，换成 `python3` 或你的 3.10+ 解释器。
+
+### 3. 对 Agent 说一句话
+
+在任意工作目录打开 Qoder / Claude Code / Codex（能执行终端命令的 Agent），然后说：
+
+> 用 vibe-knowledge-director 做一期「艾宾浩斯遗忘曲线」的知识视频：黑金编年，横屏 16:9，2 分 30 秒；没有 BGM，用静音网格。
+
+也可以按字段写：
 
 ```text
-请使用 Remotion 做一段 [16 秒] 的 [9:16 竖屏] 知识科普视频。
+请使用 Remotion 做一段 [2 分 30 秒] 的 [16:9 横屏] 知识科普视频。
 【主题】[知识点 + 一句说明]
 【风格】[风格名，或"你定"]
-【时长】[16 秒 / 2 分钟]
+【时长】[2 分 30 秒 / 16 秒]
 【画幅】[16:9 横屏 / 9:16 竖屏]
 【BGM】[文件路径或歌名；没有就写"无"]
-
-通用标准：字幕干净克制；MG 动画跟节奏；转场和关键动作优先落重拍（不要求每一刀都卡）；
-音效只在关键节点点缀，0 个也合法；成片默认静音，发布时加平台音乐。
 ```
 
-缺风格、时长、画幅或主题时，Agent 会按默认值或 4 个澄清问题补齐；缺 BGM 不追问，直接用静音网格。
+这句话说完，Agent 会自己完成：
 
-## 工作流
+1. 建本期项目目录：复制 Remotion 模板、47 款风格和工具，装一次 npm 依赖（第一次约 600 MB，5–10 分钟）；
+2. 定节奏：有 BGM 就分析 BPM / 拍点 / drop，没有就生成静音网格；
+3. 查 3–6 个事实点写 `notes/sources.md`，再写创意方案 `notes/treatment.md`；
+4. 写分镜 `storyboard.json` + `storyboard.md`；
+5. **停下来，把方案和时间表给你确认**；
+6. 你确认后写场景、build、preview、render、qc。
+
+你不需要自己敲 `new_project.py`、`prepare_bgm.py` 或 build / render。字幕、卡点、拟音和静音导出的默认规则都写在 [`SKILL.md`](SKILL.md)，不用每次重复。缺风格、时长、画幅或主题时，Agent 会按默认值或最多 4 个澄清问题补齐；缺 BGM 不追问，直接用静音网格。
+
+BGM 只影响拍点分析，默认不混入成片；要成片里带 BGM，就在需求里明确说「成片里要带这首歌」。
+
+触发词：「做一期 XX 的知识视频」「Vibe 知识大赏」「卡点知识短片」「知识科普视频」。
+
+### 4. 确认分镜，拿成片
+
+Agent 会在分镜后停一次，给你创意方案、时间表和需要看的预览图。确认后它继续渲染，最终交付：
+
+```text
+<本期项目目录>/out/final.mp4          成片
+<本期项目目录>/out/contact_sheet.jpg  全片缩略图
+<本期项目目录>/out/qc.txt             自动检查
+```
+
+想改的时候直接说「第 3 场数字再大一点」「字幕太密」「换成玻璃拟态」，Agent 会改 `storyboard.json` 或 `src/scenes/` 后重跑。分镜确认是唯一强制停点；想跳过就说「直接做」。
+
+## 手动模式（可选）
+
+只有想自己控制每一步、或调试脚本时才需要下面这些命令；Agent 做片时不要求你执行。
+
+### 建项目
+
+```bash
+# 路径按你的安装位置改：
+# Claude Code 把 .qoder 换成 .claude；Codex 换成 .codex；
+# 共用安装用 ~/.agents/skills/...；项目级安装用 .qoder/skills/... 或 .agents/skills/...
+python ~/.qoder/skills/vibe-knowledge-director/scripts/new_project.py \
+  ./my-film --style blackgold-chronicle --venv
+cd my-film
+```
+
+这一步不是“再安装一次 skill”，而是给这一期复制一份独立工作目录：
+
+- 把 Remotion 模板、47 款风格和工具复制到 `./my-film`；
+- 按 `--style` 应用主题（这里是黑金编年）；
+- 缺 Python 包时，在项目里建 `.venv` 并安装；
+- 执行 `npm install`（第一次约 600 MB，几分钟；同一个项目之后不用再装，新项目会再装一次）。
+
+`./my-film` 就是你的片子目录，后面所有命令都在它里面运行。
+
+> 建项目最后会打印 `PY=...`。如果后面报 `ModuleNotFoundError`，把 `python` 换成那行 `PY=` 的路径；也可以先激活项目里的 venv（Windows Git Bash：`source .venv/Scripts/activate`，macOS / Linux：`source .venv/bin/activate`）。
+>
+> npm 慢：`npm config set registry https://registry.npmmirror.com` 后重跑。
+>
+> 第一次渲染卡在下载 Chrome：脚本会自动用本机 Chrome / Edge；也可以设 `REMOTION_BROWSER_EXECUTABLE` 指向浏览器可执行文件。
+
+### 定节奏
+
+这不是“检查有没有 BGM”，而是生成这一期的拍点表 `analysis/beats.json`。Agent 排分镜时用它对齐场景切换和关键动作。
+
+```bash
+# 有参考曲：把文件放到项目根目录（或写绝对路径），只分析 BPM / 拍点 / drop；成片默认不混入
+python tools/prepare_bgm.py my-track.mp3 --target 150
+
+# 没有参考曲：生成 150 秒静音网格
+python tools/silence.py --seconds 150 --bpm 90
+```
+
+`150` 是示例片长（2 分 30 秒）；要 2 分钟写 `120`，3 分钟写 `180`。两种方式都会生成 `analysis/beats.json`；有参考曲时还会生成拍点图 `analysis/bgm_map.png`。
+
+### 手动构建和渲染
+
+```bash
+python tools/build.py              # storyboard.json → 帧级时间线 + mix.wav
+python tools/preview.py --scenes   # 生成预览图
+python tools/preview.py 340 352 676  # 看指定帧
+python tools/render.py             # → out/final.mp4 + out/debug.mp4
+python tools/qc.py                 # → out/qc.txt + out/contact_sheet.jpg
+python tools/qc_sfx.py             # 音效密度检查
+```
+
+改片时改哪里：
+
+- 文案 / 卡点 → `storyboard.json`，再跑 `build.py`
+- 画面 → `src/scenes/`
+- 音量 → `gain` / `meta.sfxGain`
+- 换风格 → 先 `python tools/apply_style.py --list`，再 `python tools/apply_style.py 玻璃拟态`
+
+## 工作流与节奏
 
 ```text
 澄清(4问) → 查证 → 创意方案 → 分镜(storyboard.json) → 你确认
       → 场景(Remotion tsx) → build → preview(看图改) → render → qc
 ```
 
-分镜写完会停一次：Agent 把创意方案摘要和分镜表（时间 · 画面 · 字幕 · 卡点）给你看，确认后才写场景；想跳过就说“直接做”。
+分镜确认是唯一强制停点；想跳过就说“直接做”。
 
 三层节奏，各管各的：
 
@@ -127,6 +262,8 @@ Agent 会按 [`SKILL.md`](SKILL.md) 走完澄清、查证、方案、分镜、�
 每场先按 [`references/camera.md`](references/camera.md) 选镜头（微距证据 / 桌面俯拍 / 剖面推进 / 拉远揭晓…），再写组件；字幕按 [`references/copy.md`](references/copy.md) 删字。
 
 ## 它产出什么
+
+以下文件都在本期项目目录里：
 
 ```
 out/final.mp4            成片（h264 + aac；默认只有音效，BGM 需显式 include）
@@ -184,8 +321,9 @@ notes/publish.md         标题 / 简介 / 标签 / 封面帧
 
 说中文名、`trend-*` 或常见别名都能落地：
 
+在本期项目目录里执行：
+
 ```bash
-cd my-film
 python tools/apply_style.py 玻璃拟态
 python tools/apply_style.py trend-3d
 ```
@@ -209,28 +347,6 @@ python tools/apply_style.py trend-3d
 | **事实有来源** | A/B/C 三级事实表；每个数字、年份、引文进 `notes/sources.md` |
 | **逆向爆款** | 给定参考片，量出 BPM、16s 拍网格、卡点率、前摇与音效频谱，并判断是否有独立拟音；卡点分 A/B/C 三档，静默只给 1–3 个锚点 |
 
-## 安装
-
-**Qoder / Claude Code**
-
-```bash
-git clone https://github.com/wangshuosss34/vibe-knowledge-director.git ~/.qoder/skills/vibe-knowledge-director
-# 或项目级：.qoder/skills/vibe-knowledge-director/
-```
-
-**Codex**：放到 `~/.codex/skills/vibe-knowledge-director/`（或项目的 `.agents/skills/`）。
-
-触发词：「做一期 XX 的知识视频」「Vibe 知识大赏」「卡点知识短片」「知识科普视频」。装完重启会话。
-
-### 环境
-
-- Node.js 18+（建议 20 或更高）
-- Python 3.10+
-- ffmpeg（或安装 `imageio-ffmpeg` 由脚本自带）
-- Chrome / Edge（首次渲染用本机浏览器，避免下载 Chromium）
-
-Remotion 对个人和 3 人及以下公司免费；更大规模商用请先读 [Remotion 许可](https://www.remotion.dev/license)。
-
 ## 架构
 
 ```
@@ -240,7 +356,7 @@ vibe-knowledge-director/
 ├── README.en.md             英文说明
 ├── references/              查证、方案、叙事、节奏、分镜、镜头、字幕文体、风格、qc、发布
 ├── formats/                 横屏主格式 / 竖屏衍生规格
-├── styles/                  47 份 STYLE.md + 12 趋势别名 + catalog + house 主题
+├── styles/                  47 份 STYLE.md（含 house）+ 12 趋势别名 + catalog
 ├── scripts/                 建项目、风格、音乐、构建、预览、渲染、qc
 ├── template/                Remotion 引擎 + 组件库（无现成场景）
 ├── assets/sfx/              280 个 CC0 拟音（Kenney）

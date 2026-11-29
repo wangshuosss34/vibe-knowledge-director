@@ -13,10 +13,15 @@
 ## 跑起来
 
 ```bash
-python <skill>/scripts/new_project.py ./forgetting-vertical --style blackgold-chronicle --venv
+# 先设一次 skill 目录（按你的安装位置改）
+SKILL=~/.qoder/skills/vibe-knowledge-director
+# Claude Code: SKILL=~/.claude/skills/vibe-knowledge-director
+# Codex:       SKILL=~/.codex/skills/vibe-knowledge-director
+
+python "$SKILL/scripts/new_project.py" ./forgetting-vertical --style blackgold-chronicle --venv
 cd forgetting-vertical
-cp <skill>/examples/blackgold-vertical/src/scenes/* src/scenes/
-cp <skill>/examples/blackgold-vertical/storyboard.json ./storyboard.json
+cp "$SKILL"/examples/blackgold-vertical/src/scenes/* src/scenes/
+cp "$SKILL"/examples/blackgold-vertical/storyboard.json ./storyboard.json
 python tools/apply_style.py blackgold-chronicle   # 把 theme.ts 的 W/H 同步成 1080/1920
 python tools/silence.py --seconds 24 --bpm 90     # 没有 BGM 时；有 BGM 用 prepare_bgm.py --target 24
 python tools/build.py
