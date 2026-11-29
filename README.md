@@ -207,7 +207,7 @@ python tools/apply_style.py trend-3d
 **Qoder / Claude Code**
 
 ```bash
-git clone https://github.com/18862009583/vibe-knowledge-director.git ~/.qoder/skills/vibe-knowledge-director
+git clone https://github.com/wangshuosss34/vibe-knowledge-director.git ~/.qoder/skills/vibe-knowledge-director
 # 或项目级：.qoder/skills/vibe-knowledge-director/
 ```
 
@@ -283,7 +283,7 @@ vibe-knowledge-director/
 ## 更新日志
 
 - [CHANGELOG.md](CHANGELOG.md)：按版本记录新增、改动与验证。
-- [GitHub Releases](https://github.com/18862009583/vibe-knowledge-director/releases)：每个版本的变更摘要与升级说明。
+- [GitHub Releases](https://github.com/wangshuosss34/vibe-knowledge-director/releases)：每个版本的变更摘要与升级说明。
 
 当前版本：**v1.1.0**（2026-11-29）——镜头语法、字幕文体、可执行竖屏样片，分镜后默认确认。
 
@@ -295,6 +295,6 @@ vibe-knowledge-director/
 
 <div align="center">
 
-如果这个项目帮你省下了一期片子的时间，欢迎 <a href="https://github.com/18862009583/vibe-knowledge-director">star</a>；有想加的 style 或格式，开 issue。
+如果这个项目帮你省下了一期片子的时间，欢迎 <a href="https://github.com/wangshuosss34/vibe-knowledge-director">star</a>；有想加的 style 或格式，开 issue。
 
 </div>

@@ -220,9 +220,9 @@ BGM 同一性不是靠 BPM 猜的：用 24 段对数频带（对混音/母带稳
 - 在 `projects/engine-baseline` 上跑过 `build.py --with-bgm` + `silence`：时间线写入、`mix.wav` 生成、`qc_sfx.py` PASS/WARN 正常。
 - `qc_sfx.py` 新增 `bgm-led/standard/dense` 三档，读 `meta.sfxProfile`，命令行可覆盖；在 baseline 上实测三种档位输出不同判定。
 - 风格计数一致性检查：47 = 46 catalog + house；修正了 `trends.json` 里“45 款原有”的旧计数。
-- 已发布到 GitHub（public，MIT）：<https://github.com/18862009583/vibe-knowledge-director>；README 的 demo GIF、预览图、风格墙均为本地生成。
-- 已创建 `v1.0.0` tag 与 GitHub Release：<https://github.com/18862009583/vibe-knowledge-director/releases/tag/v1.0.0>。
-- 已创建 `v1.1.0` tag 与 GitHub Release（镜头语法、字幕文体、可执行竖屏样片、分镜确认）：<https://github.com/18862009583/vibe-knowledge-director/releases/tag/v1.1.0>。
+- 已发布到 GitHub（public，MIT）：<https://github.com/wangshuosss34/vibe-knowledge-director>；README 的 demo GIF、预览图、风格墙均为本地生成。
+- 已创建 `v1.0.0` tag 与 GitHub Release：<https://github.com/wangshuosss34/vibe-knowledge-director/releases/tag/v1.0.0>。
+- 已创建 `v1.1.0` tag 与 GitHub Release（镜头语法、字幕文体、可执行竖屏样片、分镜确认）：<https://github.com/wangshuosss34/vibe-knowledge-director/releases/tag/v1.1.0>。
 - 竖屏示例包 `examples/blackgold-vertical/` 已完成并实测：1080×1920 / 30fps / 24s / 5 场 / 4 条字幕 / 3 个拟音；`build.py` 0 警告（10 个卡点事件，偏差 >1 帧 0 个），`qc_sfx.py` PASS（8/min，最密 10 秒 3 个），`typecheck` 通过，`render.py` 出 `final.mp4`（30.3 MB）+ `debug.mp4`（7.9 MB），`qc.py` 七项全 PASS（峰值 −12.94 dBFS）。`build.py` 新增 `meta.maxZh`，竖屏字幕按 ≤12 字强制检查。
 - 补充 `references/camera.md`（12 个镜头模式、场景选镜、转场配对）与 `references/copy.md`（字幕文体、删字、数字纪律）；`SKILL.md` 第 4/5 步与 `qc.md` 已挂接。分镜后默认停一次等用户确认。
 
@@ -234,7 +234,7 @@ BGM 同一性不是靠 BPM 猜的：用 24 段对数频带（对混音/母带稳
 
 ## 9. GitHub 发布记录
 
-**仓库**：<https://github.com/18862009583/vibe-knowledge-director>
+**仓库**：<https://github.com/wangshuosss34/vibe-knowledge-director>
 
 **About**：
 > 把一个知识主题做成可直接发布的《Vibe 知识大赏》中文知识短片：47 款风格、BGM 卡点、可选拟音、中文字幕、Remotion 渲染，支持横屏主片与竖屏衍生。
@@ -242,7 +242,7 @@ BGM 同一性不是靠 BPM 猜的：用 24 段对数频带（对混音/母带稳
 **Topics**（17 个）：
 `claude-code` `qoder` `skill` `remotion` `knowledge-video` `douyin` `video-generation` `storyboard` `motion-graphics` `chinese` `ai-video` `short-video` `knowledge` `typescript` `video` `prompt-engineering` `content-creation`
 
-**版本**：`v1.1.0` tag 已推送；Release 页：<https://github.com/18862009583/vibe-knowledge-director/releases/tag/v1.1.0>。Release 不含视频/音频，只提供 GitHub 自动生成的源码包。`v1.0.0` 保留为首个公开版本。
+**版本**：`v1.1.0` tag 已推送；Release 页：<https://github.com/wangshuosss34/vibe-knowledge-director/releases/tag/v1.1.0>。Release 不含视频/音频，只提供 GitHub 自动生成的源码包。`v1.0.0` 保留为首个公开版本。
 
 **发布后检查**：
 

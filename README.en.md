@@ -18,7 +18,7 @@
 <a href="README.md">中文</a> ·
 <a href="docs/styles.html">Style atlas</a> ·
 <a href="CHANGELOG.md">Changelog</a> ·
-<a href="https://github.com/18862009583/vibe-knowledge-director/releases">Releases</a>
+<a href="https://github.com/wangshuosss34/vibe-knowledge-director/releases">Releases</a>
 </p>
 
 </div>
@@ -93,7 +93,7 @@ Browse all styles: [docs/styles.html](docs/styles.html) · [Markdown version](do
 **Qoder / Claude Code**
 
 ```bash
-git clone https://github.com/18862009583/vibe-knowledge-director.git ~/.qoder/skills/vibe-knowledge-director
+git clone https://github.com/wangshuosss34/vibe-knowledge-director.git ~/.qoder/skills/vibe-knowledge-director
 # or project-level: .qoder/skills/vibe-knowledge-director/
 ```
 
@@ -116,6 +116,6 @@ Code and docs are MIT. Foley is CC0 (Kenney). Fonts are OFL (Noto Serif SC / Lor
 
 <div align="center">
 
-If this saves you an episode's worth of work, a <a href="https://github.com/18862009583/vibe-knowledge-director">star</a> helps. Issues for new styles or formats are welcome.
+If this saves you an episode's worth of work, a <a href="https://github.com/wangshuosss34/vibe-knowledge-director">star</a> helps. Issues for new styles or formats are welcome.
 
 </div>

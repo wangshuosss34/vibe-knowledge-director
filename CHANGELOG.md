@@ -2,6 +2,12 @@
 
 本项目按语义化版本发布；每个版本对应一个 GitHub tag 与 Release。详细验证记录见 [`docs/REPORT.md`](docs/REPORT.md)。
 
+## 仓库迁移 — 2026-11-29
+
+- GitHub 用户名迁移到 `@wangshuosss34`；`README.md`、`README.en.md`、`docs/REPORT.md` 与两个 Release 说明中的仓库链接已同步。
+- 提交身份改为 `wangshuosss34 <wangshuosss34@users.noreply.github.com>`；`LICENSE` 版权署名改为 `Vibe Knowledge Director contributors`。
+- 旧用户名仍存在于历史 commit 与旧 tag 的源码快照中；当前 `main` 与 Release 说明已不再包含旧链接。
+
 ## v1.1.0 — 2026-11-29
 
 **一句话：从“能出片”到“知道为什么这样拍”。**
