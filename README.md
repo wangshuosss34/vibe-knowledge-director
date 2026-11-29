@@ -159,7 +159,7 @@ python tools/apply_style.py trend-3d
 **Qoder / Claude Code**
 
 ```bash
-git clone <this repo> ~/.qoder/skills/vibe-knowledge-director
+git clone https://github.com/18862009583/vibe-knowledge-director.git ~/.qoder/skills/vibe-knowledge-director
 # 或项目级：.qoder/skills/vibe-knowledge-director/
 ```
 
