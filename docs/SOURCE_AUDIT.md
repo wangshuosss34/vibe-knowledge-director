@@ -39,11 +39,11 @@
 
 ## 分发清单
 
-发布前检查：
+发布后核对（仓库已公开）：
 
-- [ ] 仓库无 `node_modules/`、`.cache/`、`out/*.mp4`、`analysis/bgm.wav`
-- [ ] 无用户 BGM 文件
-- [ ] `NOTICE.md` 与各上游 LICENSE 一致
-- [ ] `styles/` 内无上游未授权图片 / 样片
-- [ ] `docs/style-wall.jpg` 是本地生成，不是上游 style wall
-- [ ] 示例 `examples/murphys-law/` 保留 aliang 的 MIT 归属（见其 README）
+- [x] 仓库无 `node_modules/`、`.cache/`、`out/*.mp4`、`analysis/bgm.wav`
+- [x] 无用户 BGM 文件
+- [x] `NOTICE.md` 与各上游 LICENSE 一致
+- [x] `styles/` 内无上游未授权图片 / 样片
+- [x] `docs/style-wall.jpg` 是本地生成，不是上游 style wall
+- [x] 示例 `examples/murphys-law/` 保留 aliang 的 MIT 归属（见其 README）

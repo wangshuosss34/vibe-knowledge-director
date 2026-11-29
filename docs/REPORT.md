@@ -1,7 +1,7 @@
 # 项目说明与上游借鉴报告
 
 > 这份报告回答三个问题：**这个 skill 到底是什么、从三个 GitHub 项目里借鉴了什么、现在能不能发 GitHub。**
-> 结论先说：代码与文档已经收口到可发布的 v1；发布前还差你亲自跑一支真实片子、听一遍混音，以及决定是否现在就建仓库推送。
+> 结论先说：代码与文档已经收口到 v1，并已发布到 GitHub；发布后还差你亲自跑一支真实片子、听一遍混音。
 
 ## 1. 一句话定位
 
@@ -220,32 +220,32 @@ BGM 同一性不是靠 BPM 猜的：用 24 段对数频带（对混音/母带稳
 - 在 `projects/engine-baseline` 上跑过 `build.py --with-bgm` + `silence`：时间线写入、`mix.wav` 生成、`qc_sfx.py` PASS/WARN 正常。
 - `qc_sfx.py` 新增 `bgm-led/standard/dense` 三档，读 `meta.sfxProfile`，命令行可覆盖；在 baseline 上实测三种档位输出不同判定。
 - 风格计数一致性检查：47 = 46 catalog + house；修正了 `trends.json` 里“45 款原有”的旧计数。
+- 已发布到 GitHub（public，MIT）：<https://github.com/18862009583/vibe-knowledge-director>，共 439 个文件，10 个 topics；README 的 demo GIF、预览图、风格墙均为本地生成。
 
 **未做 / 需要你确认**：
 
 - 这一轮没有重跑 Remotion 完整渲染（改的是分析、混音、QC 和文档；引擎未动）。
 - 没有真人听感测试；拟音是否“必要”、BGM 是否盖住拟音，需要你戴上耳机听一遍。
 - 竖屏场景仍复用 house 主题，场景要按 1080×1920 重写（Roadmap 已列）。
-- GitHub 仓库尚未 `git init` / commit / push；需要你明确授权后再做。
 
-## 9. 发 GitHub 前的清单
+## 9. GitHub 发布记录
 
-**建议仓库名**：`vibe-knowledge-director`
+**仓库**：<https://github.com/18862009583/vibe-knowledge-director>
 
-**建议 About**：
+**About**：
 > Turn a knowledge topic into a publishable Vibe-style Chinese knowledge short: 47 visual styles, BGM-locked storyboard, optional Foley, Remotion render.
 
-**建议 Topics**：
+**Topics**：
 `claude-code` `qoder` `skill` `remotion` `knowledge-video` `douyin` `video-generation` `storyboard` `motion-graphics` `chinese`
 
-**发布前检查**：
+**发布后检查**：
 
-- [ ] `README.md` 的演示 GIF / 预览图是本仓库自己生成的，不包含上游演示素材。
-- [ ] `NOTICE.md` 保留 aliang / andyhuo / xiazhuo 的 MIT 声明与“未包含默认 BGM / 演示素材”的边界。
-- [ ] 不提交 `node_modules/`、`.venv/`、`out/`、`analysis/bgm.wav`、`assets/bgm/`、参考视频、参考曲、`docs/original-analysis/`。
+- [x] `README.md` 的演示 GIF / 预览图是本仓库自己生成的，不包含上游演示素材。
+- [x] `NOTICE.md` 保留 aliang / andyhuo / xiazhuo 的 MIT 声明与“未包含默认 BGM / 演示素材”的边界。
+- [x] 未提交 `node_modules/`、`.venv/`、`out/`、`analysis/bgm.wav`、`assets/bgm/`、参考视频、参考曲、`docs/original-analysis/`。
 - [ ] 如果要发 Release 样片：用**只有音效**的版本，或使用已获授权的音乐；不要把用户参考曲、抖音参考片、上游样片打进 Release。
 - [ ] 跑一支真实主题，按 `references/qc.md` 看图改两轮，再决定是否把成片放进 README。
-- [ ] 在 README 顶部放一句“这是 skill，不是一键生成器；每期都要重新设计”。
+- [x] README 已明确“这是 skill，不是一键生成器；每期都要重新设计”。
 
 ## 10. 最后一句
 
