@@ -179,7 +179,7 @@ notes/publish.md    # 3 个标题 + 简介 + 5 标签 + 封面帧号 + 音频策
 | `examples/blackgold-vertical/` | 24 秒竖屏 1080×1920 五场样片源码 |
 | `scripts/` | 建项目、风格、音乐、构建、预览、渲染、qc |
 | `template/` | Remotion 引擎 + 组件库（无现成场景） |
-| `assets/sfx/` | 280 个 CC0 拟音（Kenney） |
+| `assets/sfx/` | 277 条 CC0 拟音 + 3 份许可（Kenney） |
 
 ## 安装
 

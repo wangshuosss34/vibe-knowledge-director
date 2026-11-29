@@ -377,7 +377,7 @@ vibe-knowledge-director/
 ├── styles/                  47 份 STYLE.md（含 house）+ 12 趋势别名 + catalog
 ├── scripts/                 建项目、风格、音乐、构建、预览、渲染、qc
 ├── template/                Remotion 引擎 + 组件库（无现成场景）
-├── assets/sfx/              280 个 CC0 拟音（Kenney）
+├── assets/sfx/              277 条 CC0 拟音 + 3 份许可（Kenney）
 └── examples/                完整示例（只学写法，不套结构）
     ├── blackgold-demo/      25 秒横屏最小样片
     ├── blackgold-vertical/  24 秒竖屏 1080×1920 五场样片

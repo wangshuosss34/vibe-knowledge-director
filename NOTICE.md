@@ -35,7 +35,7 @@
 ## 音效
 
 - Kenney（https://kenney.nl）Impact / Interface / Sci-Fi 音效包，CC0 1.0。
-- 位于 `assets/sfx/`，每个音型多个变体，共 280 个采样。
+- 位于 `assets/sfx/`，每个音型多个变体，共 277 条拟音采样 + 3 份许可文件。
 
 ## 字体
 

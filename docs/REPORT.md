@@ -30,7 +30,7 @@
 | Remotion 引擎、世界镜头、13 种转场、HUD、震屏、组件库 | `template/` | 保留引擎；场景全部由每期重新写，不提供现成场景 |
 | storyboard → 帧级时间线、事件吸附、转场、混音 | `scripts/build.py` `events.py` `mix.py` `layout.py` `transitions.py` | 本地做了修改：静音底轨、`silence` 硬切、BGM 可选混入 |
 | BGM 分析、时长适配、预览、渲染、自检 | `scripts/analyze.py` `prepare_bgm.py` `preview.py` `render.py` `qc.py` `stills.mjs` | 本地改为可用本机 Chrome/Edge，去掉默认 BGM 依赖 |
-| Kenney CC0 拟音 280 个 | `assets/sfx/` | 原许可 CC0，保留 License |
+| Kenney CC0 拟音 277 条 + 3 份许可 | `assets/sfx/` | 原许可 CC0，保留 License |
 | 创作方法论文档 | `references/design.md` `narrative.md` `rhythm.md` `storyboard.md` `components.md` `qc.md` | 有改写，不是逐字复制 |
 | 完整示例《墨菲定律》 | `examples/murphys-law/` | 只学写法，不套结构 |
 | 合成音引擎 | `scripts/sfx.py` | **起初与上游逐字节相同**；本版增加 `rustle` 与出处注记 |
@@ -99,7 +99,7 @@
 | 确定性工具 | `scripts/` 15 个 | `scripts/` 5 个 | 每个 skill 自带 engine/tools | `scripts/` 22 个 |
 | 渲染 | Remotion `template/` | HTML Canvas + Playwright | 自研 engine + 浏览器 | Remotion `template/` |
 | 视觉系统 | 一套品牌 + design.md | `style-guide.md` | 44 套风格 | 47 套规格 + 12 趋势别名 + 图鉴 |
-| 音频 | BGM + 280 拟音 | Python 合成 BGM | 每个 skill 自带 | 参考 BGM + 280 拟音 + 可选拟音策略 + 逆向工具 |
+| 音频 | BGM + 277 条拟音 | Python 合成 BGM | 每个 skill 自带 | 参考 BGM + 277 条拟音 + 可选拟音策略 + 逆向工具 |
 | 示例 | `examples/murphys-law/` | `examples/README.md` | 多支样片 | `murphys-law/` + `blackgold-demo/` |
 | 格式 | 16:9 | 16:9，2–2:45 | 多种 | 16:9 主片 + 9:16 衍生 |
 | 发布说明 | README | `publish-guide.md` | README + 海报 | `notes/publish.md` + `docs/REPORT.md` |
@@ -151,7 +151,7 @@ vibe-knowledge-director/
 │   ├── build_style_gallery.py / gallery_content.py  风格图鉴
 │   └── ...                   引擎/事件/混音/拟音等
 ├── template/                 Remotion 引擎 + 组件库（无现成场景）
-├── assets/sfx/               280 个 CC0 拟音（Kenney）
+├── assets/sfx/               277 条 CC0 拟音 + 3 份许可（Kenney）
 ├── examples/
 │   ├── murphys-law/          完整示例（只学写法）
 │   └── blackgold-demo/       25 秒最小样片源码
