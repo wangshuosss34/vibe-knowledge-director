@@ -1,0 +1,1810 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vibe 风格图鉴 · 47 款规格 + 12 个剪映趋势</title>
+<meta name="description" content="Vibe 知识大赏的风格图鉴：47 款 STYLE.md 规格、11 款常用、12 个剪映热门趋势映射。">
+<style>
+:root{
+  --ink:#08080a; --ink2:#0e0e10; --paper:#f2ead9; --paper2:#cfc4ae;
+  --gold:#c9a45c; --gold2:#e8d39a; --red:#a8322a;
+  --muted:#8d8576; --line:rgba(201,164,92,.24); --line2:rgba(255,255,255,.07);
+  --serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun",serif;
+  --sans:"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --mono:"Cascadia Mono","SFMono-Regular","Consolas","Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.24;
+  background-image:radial-gradient(rgba(255,255,255,.055) 1px,transparent 1px);
+  background-size:3px 3px;mix-blend-mode:screen}
+button,input,select{font:inherit}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--gold);color:var(--ink)}
+.wrap{max-width:1480px;margin:0 auto;padding:0 5vw;position:relative;z-index:1}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:72px 0 62px;border-bottom:1px solid var(--line);overflow:hidden}
+.hero::before{content:"47";position:absolute;right:-1.5vw;top:-8vw;font:700 clamp(260px,34vw,560px)/1 var(--serif);
+  color:transparent;-webkit-text-stroke:1px rgba(201,164,92,.11);letter-spacing:-.08em;pointer-events:none}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.4}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(310px,.85fr);gap:5vw;align-items:end}
+.eyebrow{font:10px/1.4 var(--mono);letter-spacing:.32em;color:var(--gold);text-transform:uppercase}
+h1{margin:18px 0 22px;font:600 clamp(44px,6.2vw,88px)/1.04 var(--serif);letter-spacing:-.03em;color:#f6efe1}
+h1 em{font-style:normal;color:var(--gold)}
+.lede{max-width:680px;margin:0;color:#b9b1a0;font-size:16px;line-height:1.95}
+.lede b{color:#e8decb;font-weight:600}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 17px;border:1px solid #3a352d;
+  color:#d8cebc;font-size:12px;letter-spacing:.06em;transition:.2s;background:rgba(255,255,255,.02)}
+.btn:hover{border-color:var(--gold);color:var(--paper);transform:translateY(-1px)}
+.btn.primary{background:var(--gold);border-color:var(--gold);color:#131007;font-weight:700}
+.btn.primary:hover{background:var(--gold2);border-color:var(--gold2);color:#131007}
+.stats{display:flex;gap:clamp(18px,3vw,42px);margin-top:38px;flex-wrap:wrap}
+.stat b{display:block;font:600 34px/1 var(--serif);color:#f3ebdb}
+.stat span{display:block;margin-top:7px;font:9px/1.3 var(--mono);letter-spacing:.18em;color:#7f7768;text-transform:uppercase}
+.family-panel{border:1px solid var(--line);background:linear-gradient(160deg,rgba(201,164,92,.055),rgba(255,255,255,.012));padding:20px 20px 16px;position:relative}
+.family-panel::before{content:"";position:absolute;left:-1px;top:-1px;width:46px;height:1px;background:var(--gold)}
+.fp-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;font:9px/1 var(--mono);letter-spacing:.2em;color:var(--gold)}
+.fp-head span:last-child{color:#6f685b}
+.fam-row{display:grid;grid-template-columns:1fr 30px;gap:6px 10px;align-items:center;padding:7px 0;border-top:1px dashed rgba(201,164,92,.14)}
+.fam-row .fn{display:flex;align-items:center;gap:8px;font-size:12px;color:#cfc4ae}
+.fam-row .dot{width:6px;height:6px;border-radius:50%;flex:0 0 auto}
+.fam-row .fc{font:10px/1 var(--mono);color:#8d8576;text-align:right}
+.fam-row .bar{grid-column:1/-1;height:1px;background:rgba(255,255,255,.07);overflow:hidden}
+.fam-row .bar i{display:block;height:100%;background:var(--gold);opacity:.65}
+.fp-note{margin-top:12px;padding-top:11px;border-top:1px solid var(--line2);font:10px/1.7 var(--mono);color:#6f685b}
+
+/* ---------- toolbar ---------- */
+.toolbar{position:sticky;top:0;z-index:30;background:rgba(8,8,10,.88);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.toolbar-inner{max-width:1480px;margin:0 auto;padding:12px 5vw;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.search{flex:1 1 240px;position:relative;min-width:200px}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:14px;height:14px;opacity:.45}
+.search input{width:100%;padding:10px 12px 10px 34px;background:#111114;border:1px solid #2b2822;color:#f1e9da;outline:none;font-size:12px;letter-spacing:.02em;border-radius:2px}
+.search input:focus{border-color:rgba(201,164,92,.7)}
+.search input::placeholder{color:#6e675a}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid #2e2a23;background:transparent;color:#a9a091;padding:7px 11px;border-radius:999px;cursor:pointer;font-size:11px;letter-spacing:.04em;transition:.18s;white-space:nowrap}
+.chip:hover{border-color:#5e5546;color:#ded3c0}
+.chip.active{background:var(--gold);border-color:var(--gold);color:#100d07;font-weight:700}
+.chip .n{opacity:.6;margin-left:4px;font-family:var(--mono);font-size:9px}
+.toolbar select{background:#111114;border:1px solid #2b2822;color:#cfc4ae;padding:8px 26px 8px 10px;font-size:11px;outline:none;border-radius:2px;cursor:pointer}
+.count{font:10px/1.4 var(--mono);color:#7f7768;white-space:nowrap;margin-left:auto}
+
+/* ---------- sections / cards ---------- */
+.section{padding:58px 0 12px;position:relative}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;border-bottom:1px solid var(--line);padding-bottom:15px;margin-bottom:24px}
+.section-head h2{margin:0;font:600 clamp(27px,3.4vw,44px)/1.1 var(--serif);letter-spacing:-.02em}
+.section-head h2 small{display:block;margin-top:8px;font:9px/1.3 var(--mono);letter-spacing:.2em;color:var(--gold);font-weight:400}
+.section-head p{max-width:620px;margin:0 0 2px;color:#8d8576;font-size:12px;line-height:1.8;text-align:right}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(292px,1fr));gap:16px}
+.card{position:relative;background:var(--ink2);border:1px solid #24211c;overflow:hidden;cursor:pointer;transition:transform .3s,border-color .3s,box-shadow .3s;outline:none}
+.card:hover,.card:focus-visible{transform:translateY(-4px);border-color:rgba(201,164,92,.6);box-shadow:0 22px 50px rgba(0,0,0,.42)}
+.card[hidden]{display:none}
+.preview{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--bg,#111)}
+.card .preview::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)}
+.card-body{padding:14px 15px 13px;border-top:1px solid rgba(255,255,255,.055)}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.card-top > div:last-child{display:flex;flex-wrap:wrap;gap:3px;justify-content:flex-end}
+.card.trend-card .card-top{display:block}
+.card.trend-card .card-top > div:last-child{margin-top:7px;justify-content:flex-start}
+.card h3{margin:0 0 3px;font:600 19px/1.25 var(--serif);color:#f2ead9;letter-spacing:.01em}
+.card .en{font:8px/1.2 var(--mono);letter-spacing:.2em;color:#776f61;text-transform:uppercase}
+.card .one{margin:9px 0 11px;color:#a49b8b;font-size:12px;line-height:1.75;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
+.card-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font:9px/1 var(--mono);color:#756d60;letter-spacing:.05em}
+.badge{display:inline-flex;align-items:center;padding:3px 6px;border:1px solid #3b362d;font:9px/1 var(--mono);letter-spacing:.08em;color:#a9a091;white-space:nowrap}
+.b-house{background:var(--gold);border-color:var(--gold);color:#100d07;font-weight:700}
+.b-featured{border-color:rgba(201,164,92,.6);color:var(--gold2)}
+.b-local{border-color:rgba(90,209,200,.55);color:#7fe0d7}
+.b-enh{border-color:rgba(168,50,42,.55);color:#d98b82}
+.b-exec{border-color:rgba(110,180,120,.45);color:#9bd3a2}
+.b-trend{border-color:rgba(255,105,180,.45);color:#f3a4c5}
+.b-go{margin-left:auto;color:#c9a45c;font:9px/1 var(--mono);letter-spacing:.06em;opacity:0;transform:translateX(-4px);transition:.25s}
+.card:hover .b-go{opacity:1;transform:none}
+
+/* ---------- generic style preview ---------- */
+.style-preview{background:var(--bg);color:var(--fg)}
+.style-preview .pv-noise{position:absolute;inset:0;opacity:.10;mix-blend-mode:overlay;
+  background-image:radial-gradient(rgba(255,255,255,.7) .6px,transparent .6px);background-size:4px 4px}
+.style-preview .pv-frame{position:absolute;inset:11px;border:1px solid var(--fg);opacity:.16}
+.style-preview .pv-kicker{position:absolute;left:19px;top:17px;font:8px/1.4 var(--mono);letter-spacing:.18em;color:var(--fg);opacity:.62;text-transform:uppercase}
+.style-preview .pv-name{position:absolute;left:19px;bottom:36px;max-width:80%;font:600 30px/1.12 var(--serif);color:var(--fg);letter-spacing:-.01em;text-shadow:0 2px 24px rgba(0,0,0,.18)}
+.style-preview .pv-name.long{font-size:23px}
+.style-preview .pv-en{position:absolute;left:20px;bottom:19px;font:7px/1 var(--mono);letter-spacing:.22em;color:var(--fg);opacity:.55}
+.style-preview .pv-stamp{position:absolute;right:17px;bottom:17px;width:32px;height:32px;border:1px solid var(--a1);color:var(--a1);display:grid;place-items:center;font:600 14px/1 var(--serif);transform:rotate(-6deg);opacity:.92}
+.style-preview .pv-num{position:absolute;right:14px;top:8px;font:700 62px/1 var(--serif);color:var(--fg);opacity:.075;letter-spacing:-.05em}
+.style-preview .pv-art{position:absolute;right:-5%;top:13%;width:59%;aspect-ratio:1;opacity:.9;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.card:hover .style-preview .pv-art{transform:scale(1.05) rotate(2deg)}
+.style-preview .pv-art i{position:absolute;display:block}
+.style-preview .pv-art i:nth-child(1){left:10%;top:18%;width:60%;height:60%;border-radius:50%;background:var(--a1);opacity:.9}
+.style-preview .pv-art i:nth-child(2){left:0;top:53%;width:74%;height:1px;background:var(--a2);transform:rotate(-24deg);opacity:.85}
+.style-preview .pv-art i:nth-child(3){right:2%;bottom:4%;width:28%;height:28%;border:1px solid var(--a2);transform:rotate(14deg);opacity:.75}
+.style-preview.is-house .pv-frame{border-color:var(--a1);opacity:.5}
+.style-preview.is-house .pv-art i:nth-child(1){background:transparent;border:1px solid var(--a1);box-shadow:0 0 28px rgba(212,175,55,.2)}
+.fam-东方 .pv-art i:nth-child(1){background:transparent;border:1px solid var(--a1);width:72%;height:72%;left:0;top:6%}
+.fam-东方 .pv-art i:nth-child(2){width:1px;height:66%;left:16%;top:4%;transform:none;background:var(--a1);opacity:.55}
+.fam-东方 .pv-art i:nth-child(3){width:18%;height:18%;right:0;bottom:8%;border-color:var(--a2);background:transparent}
+.fam-暗场概念 .pv-art i:nth-child(1){background:radial-gradient(circle at 35% 30%,var(--a1),transparent 66%);filter:blur(2px);opacity:.85}
+.fam-游戏 .pv-art i:nth-child(1){border-radius:0;width:22%;height:22%;left:16%;top:12%;box-shadow:26px 0 var(--a2),0 26px var(--a2);opacity:.9}
+.fam-游戏 .pv-art i:nth-child(2){width:66%;height:2px;top:62%;transform:none;background:var(--a1);opacity:.5}
+.fam-游戏 .pv-art i:nth-child(3){width:14%;height:14%;right:4%;bottom:18%;border:0;background:var(--a2);transform:none;opacity:.7}
+.fam-剪辑与纪实 .pv-art i:nth-child(1){border-radius:0;width:92%;height:2px;left:0;top:27%;background:var(--a1);box-shadow:0 17px var(--a1),0 34px var(--a1);opacity:.55}
+.fam-剪辑与纪实 .pv-art i:nth-child(2){width:24%;height:24%;left:42%;top:18%;border:2px solid var(--a2);border-radius:50%;background:transparent;transform:none;opacity:.8}
+.fam-剪辑与纪实 .pv-art i:nth-child(3){width:34%;height:1px;right:0;bottom:18%;border:0;background:var(--a2);transform:none}
+.fam-明亮流行 .pv-art i:nth-child(1){background:var(--a1);border-radius:50% 50% 50% 8%;transform:rotate(24deg);opacity:.9}
+.fam-明亮流行 .pv-art i:nth-child(2){width:34%;height:34%;background:var(--a2);border-radius:4px;transform:rotate(-16deg);left:48%;top:14%;opacity:.8}
+.fam-明亮流行 .pv-art i:nth-child(3){width:22%;height:22%;border:0;background:var(--a1);clip-path:polygon(50% 0,100% 100%,0 100%);right:6%;bottom:2%;transform:none;opacity:.75}
+.fam-图解与设计 .pv-art::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--fg) 1px,transparent 1px),linear-gradient(90deg,var(--fg) 1px,transparent 1px);background-size:18px 18px;opacity:.14}
+.fam-图解与设计 .pv-art i:nth-child(1){background:transparent;border:1px solid var(--a1);border-radius:0;width:54%;height:54%;left:20%;top:20%;transform:rotate(45deg);opacity:.8}
+.fam-图解与设计 .pv-art i:nth-child(2){width:72%;height:1px;left:2%;top:66%;transform:none;background:var(--a2);opacity:.7}
+.fam-图解与设计 .pv-art i:nth-child(3){width:10%;height:10%;right:8%;bottom:8%;border:1px solid var(--a2);border-radius:50%;transform:none}
+.fam-印刷与纸 .pv-art i:nth-child(1){border-radius:50%;background-image:radial-gradient(var(--a1) 1.4px,transparent 1.4px);background-size:7px 7px;background-color:transparent;opacity:.85}
+.fam-印刷与纸 .pv-art i:nth-child(2){width:64%;height:1px;transform:rotate(-12deg);background:var(--a2);opacity:.8}
+.fam-印刷与纸 .pv-art i:nth-child(3){width:30%;height:30%;border:1px solid var(--a2);background:transparent;transform:rotate(8deg);opacity:.5}
+.fam-电影感 .pv-art i:nth-child(1){border-radius:0;width:100%;height:100%;left:0;top:0;background:radial-gradient(circle at 48% 38%,var(--a1),transparent 62%);opacity:.35}
+.fam-电影感 .pv-art i:nth-child(2){width:100%;height:1px;left:0;top:50%;transform:none;background:var(--a2);opacity:.45}
+.fam-电影感 .pv-art i:nth-child(3){width:1px;height:100%;right:34%;bottom:0;border:0;background:var(--a2);transform:none;opacity:.22}
+.style-preview .pv-art i:nth-child(1),
+.style-preview .pv-art i:nth-child(2),
+.style-preview .pv-art i:nth-child(3){animation:pvDrift 9s ease-in-out infinite}
+.style-preview .pv-art i:nth-child(2){animation-delay:-3s}
+.style-preview .pv-art i:nth-child(3){animation-delay:-6s}
+@keyframes pvDrift{0%,100%{translate:0 0}50%{translate:0 -5px}}
+
+/* ---------- trend cards ---------- */
+.tp{position:absolute;inset:0;overflow:hidden;font-family:var(--sans)}
+.tp .mono{font-family:var(--mono)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spinRev{to{transform:rotate(-360deg)}}
+@keyframes drawLine{0%{stroke-dashoffset:1}42%,82%{stroke-dashoffset:0}100%{stroke-dashoffset:0}}
+@keyframes dashMove{to{stroke-dashoffset:-120}}
+@keyframes bob{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -5px;rotate:1.5deg}}
+@keyframes scan{0%{top:-4%}100%{top:104%}}
+@keyframes gridMove{0%{background-position:0 0}100%{background-position:0 36px}}
+
+/* hand-drawn */
+.tp-hand{background:#f3ecdc;color:#23201c}
+.tp-hand .paper{position:absolute;inset:0;background-image:radial-gradient(#c9bfa9 1px,transparent 1px);background-size:18px 18px;opacity:.5}
+.tp-hand svg{position:absolute;inset:5% 4% 8%;width:92%;height:87%}
+.tp-hand .sk-pencil{stroke-dasharray:1;stroke-dashoffset:1;animation:drawLine 7s ease-in-out infinite;opacity:.7}
+.tp-hand .sk-ink{stroke-dasharray:1;stroke-dashoffset:1;animation:drawLine 7s ease-in-out infinite .8s;filter:drop-shadow(0 1px 0 rgba(0,0,0,.12))}
+.tp-hand .sk-red{stroke-dasharray:1;stroke-dashoffset:1;animation:drawLine 7s ease-in-out infinite 2s}
+.tp-hand .title{position:absolute;left:7%;top:11%;font:700 32px/1.1 "Kaiti SC","KaiTi","STKaiti",var(--serif);transform:rotate(-2deg);letter-spacing:.03em}
+.tp-hand .title::after{content:"";position:absolute;left:0;right:8%;bottom:-7px;height:2px;background:#d7392b;transform:rotate(-1deg);opacity:.8}
+.tp-hand .sub{position:absolute;left:7.5%;top:27%;font:9px/1.5 var(--mono);letter-spacing:.12em;color:#7a6f5e}
+.tp-hand .pencil{position:absolute;right:11%;bottom:13%;width:62px;height:9px;background:#f2c14e;border-radius:2px;transform:rotate(-36deg);box-shadow:0 6px 12px rgba(0,0,0,.16);animation:bob 3.6s ease-in-out infinite}
+.tp-hand .pencil::before{content:"";position:absolute;right:-11px;top:0;border-left:12px solid #d9b98a;border-top:5px solid transparent;border-bottom:4px solid transparent}
+.tp-hand .pencil::after{content:"";position:absolute;right:-15px;top:3px;border-left:5px solid #23201c;border-top:2px solid transparent;border-bottom:2px solid transparent}
+.tp-hand .fps{position:absolute;right:7%;top:9%;border:1px solid #23201c;padding:4px 6px;font:8px/1 var(--mono);letter-spacing:.1em;transform:rotate(4deg);opacity:.65}
+
+/* isometric */
+.tp-iso{background:linear-gradient(145deg,#eff4f8,#dbe6ee)}
+.tp-iso svg{position:absolute;inset:0;width:100%;height:100%}
+.tp-iso .iso-stack{animation:bob 6s ease-in-out infinite;transform-origin:50% 60%}
+.tp-iso .route{stroke-dasharray:5 6;animation:dashMove 7s linear infinite}
+.tp-iso .title{position:absolute;left:6%;top:8%;font:800 23px/1.1 var(--sans);color:#17324a;letter-spacing:.02em}
+.tp-iso .sub{position:absolute;left:6.5%;top:20%;font:8px/1.4 var(--mono);letter-spacing:.14em;color:#5f7384}
+.tp-iso .tag{position:absolute;right:6%;bottom:8%;border:1px solid #17324a;color:#17324a;padding:4px 6px;font:8px/1 var(--mono);letter-spacing:.1em;transform:rotate(-3deg)}
+
+/* flat */
+.tp-flat{background:#f4e9d8;color:#171512}
+.tp-flat .dots{position:absolute;inset:0;background-image:radial-gradient(#171512 1px,transparent 1px);background-size:22px 22px;opacity:.12}
+.tp-flat .circle{position:absolute;left:8%;top:16%;width:118px;height:118px;border-radius:50%;background:#2f6fed;animation:bob 7s ease-in-out infinite}
+.tp-flat .square{position:absolute;right:11%;top:20%;width:84px;height:84px;background:#e94f37;transform:rotate(12deg);animation:bob 8s ease-in-out infinite -2s}
+.tp-flat .tri{position:absolute;left:38%;bottom:10%;width:0;height:0;border-left:58px solid transparent;border-right:58px solid transparent;border-bottom:96px solid #f2c14e;animation:bob 6.4s ease-in-out infinite -4s}
+.tp-flat .title{position:absolute;left:7%;bottom:9%;font:900 36px/1 var(--sans);letter-spacing:-.04em}
+.tp-flat .tag{position:absolute;right:7%;top:8%;bottom:auto;font:8px/1 var(--mono);letter-spacing:.1em;color:#6c6250}
+
+/* line */
+.tp-line{background:#090b10;color:#dffcf7}
+.tp-line svg{position:absolute;inset:4%;width:92%;height:92%}
+.tp-line .path{fill:none;stroke:#6ff2dc;stroke-width:3;stroke-linecap:round;filter:drop-shadow(0 0 5px #6ff2dc);stroke-dasharray:1;stroke-dashoffset:1;animation:drawLine 6s ease-in-out infinite}
+.tp-line .dot{fill:#fff;filter:drop-shadow(0 0 5px #6ff2dc)}
+.tp-line .title{position:absolute;left:7%;top:9%;font:300 25px/1.1 var(--serif);letter-spacing:.3em;color:#dffcf7}
+.tp-line .sub{position:absolute;left:7.5%;top:21%;font:8px/1.4 var(--mono);letter-spacing:.16em;color:#5f9b92}
+.tp-line .cross{position:absolute;width:9px;height:9px;border:1px solid rgba(111,242,220,.55)}
+.tp-line .c1{right:11%;top:14%}.tp-line .c2{left:20%;bottom:12%;width:5px;height:5px}
+.tp-line .grain{position:absolute;inset:0;background-image:radial-gradient(rgba(111,242,220,.22) .6px,transparent .6px);background-size:14px 14px;opacity:.3}
+
+/* 3d */
+.tp-3d{background:radial-gradient(circle at 50% 38%,#262a30 0%,#111317 45%,#07080a 100%);color:#f4efe6}
+.tp-3d .orb{position:absolute;left:50%;top:46%;width:116px;height:116px;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle at 31% 26%,#f9ddb8 0%,#d39457 22%,#b87333 48%,#542a12 78%,#1b0e07 100%);
+  box-shadow:inset -18px -22px 38px rgba(0,0,0,.62),inset 12px 10px 18px rgba(255,230,190,.18),0 28px 44px rgba(0,0,0,.55);
+  animation:orb 6s ease-in-out infinite}
+.tp-3d .orb i{position:absolute;left:24%;top:18%;width:22px;height:11px;border-radius:50%;background:rgba(255,255,255,.7);filter:blur(2.6px);transform:rotate(-24deg)}
+.tp-3d .ring{position:absolute;left:50%;top:68%;width:186px;height:36px;transform:translate(-50%,-50%);border:1px solid rgba(184,115,51,.55);border-radius:50%;box-shadow:0 0 26px rgba(184,115,51,.22);animation:ringPulse 6s ease-in-out infinite}
+.tp-3d .floor{position:absolute;left:50%;bottom:8%;width:250px;height:48px;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(0,0,0,.8),transparent 68%)}
+.tp-3d .label{position:absolute;left:6.5%;bottom:8%;font:800 27px/1 var(--sans);letter-spacing:.1em;background:linear-gradient(#fff,#e7c79d 55%,#b87333);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tp-3d .meta{position:absolute;right:6%;top:8%;font:8px/1.5 var(--mono);letter-spacing:.12em;color:#8e8678;text-align:right}
+.tp-3d .dim{position:absolute;left:18%;bottom:26%;width:84px;height:1px;background:rgba(111,211,224,.65)}
+.tp-3d .dim::before,.tp-3d .dim::after{content:"";position:absolute;top:-4px;width:1px;height:9px;background:rgba(111,211,224,.65)}
+.tp-3d .dim::before{left:0}.tp-3d .dim::after{right:0}
+.tp-3d .dim span{position:absolute;left:50%;top:-16px;transform:translateX(-50%);font:8px/1 var(--mono);color:#6fd3e0}
+@keyframes orb{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-53%) scale(1.03)}}
+@keyframes ringPulse{0%,100%{opacity:.55;scale:1}50%{opacity:.85;scale:1.04}}
+
+/* morph */
+.tp-morph{background:#0e1116;color:#f2efe6}
+.tp-morph::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,rgba(90,209,200,.14),transparent 62%)}
+.tp-morph .title{position:absolute;left:7%;top:9%;font:600 26px/1.1 var(--serif);letter-spacing:.03em}
+.tp-morph .sub{position:absolute;right:7%;top:10%;font:8px/1.4 var(--mono);letter-spacing:.12em;color:#6b7a76;text-align:right}
+.tp-morph .seq{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px}
+.tp-morph .step{width:49px;display:flex;flex-direction:column;align-items:center;gap:7px}
+.tp-morph .shape{width:40px;height:40px;position:relative;display:block;background:linear-gradient(135deg,#5ad1c8 0%,#7fc9bd 55%,#d95d4f 100%);box-shadow:0 0 26px rgba(90,209,200,.22);animation:morphPulse 5s ease-in-out infinite}
+.tp-morph .s1{border-radius:50%}
+.tp-morph .s2{border-radius:62% 38% 48% 52%/54% 46% 54% 46%;animation-delay:-1.2s}
+.tp-morph .s2::after{content:"";position:absolute;left:30%;top:27%;width:9px;height:9px;border-radius:50%;background:rgba(14,17,22,.55);filter:blur(.4px)}
+.tp-morph .s3{clip-path:polygon(12% 0,88% 0,62% 100%,38% 100%);border-radius:3px;background:linear-gradient(160deg,#7fc9bd,#d95d4f);animation-delay:-2.4s}
+.tp-morph .s4{background:none;box-shadow:none;animation-delay:-3.6s}
+.tp-morph .s4::before{content:"";position:absolute;left:50%;top:1px;width:15px;height:15px;transform:translateX(-50%);border-radius:50%;background:#f2efe6}
+.tp-morph .s4::after{content:"";position:absolute;left:50%;bottom:1px;width:29px;height:22px;transform:translateX(-50%);border-radius:52% 52% 38% 38%;background:#f2efe6}
+.tp-morph .step b{font:600 9px/1 var(--mono);color:#8d948f;letter-spacing:.12em}
+.tp-morph .arrow{width:12px;height:1px;background:rgba(90,209,200,.36);position:relative;margin-bottom:16px}
+.tp-morph .arrow::after{content:"";position:absolute;right:-1px;top:-2px;width:5px;height:5px;border-top:1px solid rgba(90,209,200,.56);border-right:1px solid rgba(90,209,200,.56);transform:rotate(45deg)}
+@keyframes morphPulse{0%,100%{transform:translateY(0) scale(.92);opacity:.72}50%{transform:translateY(-3px) scale(1);opacity:1}}
+
+/* sticker */
+.tp-sticker{background:#f6f0e4;color:#1c1915}
+.tp-sticker::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#c9bca6 1.1px,transparent 1.1px);background-size:15px 15px;opacity:.55}
+.tp-sticker .sheet{position:absolute;background:#fff;border:1px solid #ded3bf;box-shadow:0 10px 22px rgba(0,0,0,.13);padding:9px 13px;font:800 17px/1.1 var(--sans);animation:bob 6s ease-in-out infinite}
+.tp-sticker .s1{left:8%;top:15%;transform:rotate(-7deg);color:#d9472b}
+.tp-sticker .s2{right:9%;top:17%;transform:rotate(5deg);color:#1f6feb;font:900 22px/1 var(--mono);animation-delay:-2.5s}
+.tp-sticker .s3{right:20%;bottom:28%;transform:rotate(-4deg);font:700 11px/1 var(--mono);letter-spacing:.08em;color:#1c1915;animation-delay:-4s}
+.tp-sticker .title{position:absolute;left:7%;bottom:9%;font:900 36px/1 var(--sans);color:#111;letter-spacing:-.03em;transform:rotate(-2deg);
+  text-shadow:3px 3px 0 #fff,-2px -2px 0 #fff,2px -2px 0 #fff,-2px 2px 0 #fff;z-index:2}
+.tp-sticker .tape{position:absolute;width:72px;height:20px;background:rgba(242,193,78,.55);transform:rotate(-18deg)}
+.tp-sticker .t1{left:14%;top:7%}.tp-sticker .t2{right:18%;bottom:26%;transform:rotate(12deg)}
+.tp-sticker .arrow{position:absolute;right:12%;bottom:10%;font:8px/1.4 var(--mono);letter-spacing:.12em;color:#7a6f5e;text-align:right}
+
+/* hud */
+.tp-hud{background:#040a12;color:#aef7ff}
+.tp-hud .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,240,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(0,240,255,.09) 1px,transparent 1px);background-size:30px 30px;
+  mask-image:radial-gradient(circle at 50% 45%,#000 0,transparent 72%);-webkit-mask-image:radial-gradient(circle at 50% 45%,#000 0,transparent 72%)}
+.tp-hud .ring{position:absolute;left:50%;top:45%;border-radius:50%;border:1px solid rgba(0,240,255,.4);transform:translate(-50%,-50%)}
+.tp-hud .r1{width:148px;height:148px;border-style:dashed;animation:spin 20s linear infinite}
+.tp-hud .r2{width:92px;height:92px;border-color:rgba(255,43,214,.55);animation:spinRev 13s linear infinite}
+.tp-hud .ring::before,.tp-hud .ring::after{content:"";position:absolute;background:#00f0ff}
+.tp-hud .ring::before{left:50%;top:-3px;width:1px;height:6px}
+.tp-hud .ring::after{left:50%;bottom:-3px;width:1px;height:6px}
+.tp-hud .cross{position:absolute;left:50%;top:45%;width:22px;height:22px;transform:translate(-50%,-50%);border:1px solid rgba(0,240,255,.75)}
+.tp-hud .cross::before,.tp-hud .cross::after{content:"";position:absolute;background:#00f0ff}
+.tp-hud .cross::before{left:50%;top:-7px;width:1px;height:36px}
+.tp-hud .cross::after{top:50%;left:-7px;height:1px;width:36px}
+.tp-hud .title{position:absolute;left:6%;top:8%;font:700 14px/1 var(--mono);letter-spacing:.2em;color:#fff;text-shadow:2px 0 rgba(255,43,214,.7),-2px 0 rgba(0,240,255,.7)}
+.tp-hud .sub{position:absolute;left:6%;top:16%;font:8px/1.4 var(--mono);letter-spacing:.14em;color:#00f0ff}
+.tp-hud .read{position:absolute;right:6%;bottom:9%;font:9px/1.5 var(--mono);letter-spacing:.1em;color:#8affc1;text-align:right}
+.tp-hud .scan{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#00f0ff,transparent);box-shadow:0 0 18px #00f0ff;animation:scan 4.4s linear infinite}
+.tp-hud .tick{position:absolute;right:5%;top:22%;font:7px/1.8 var(--mono);color:#2c7c86;text-align:right;letter-spacing:.08em}
+
+/* collage */
+.tp-collage{background:#e8e0d0;color:#1d1a16}
+.tp-collage::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#1d1a16 1.2px,transparent 1.2px);background-size:6px 6px;opacity:.1}
+.tp-collage .paper{position:absolute;background:#fbf5e6;border:1px solid rgba(0,0,0,.13);box-shadow:0 9px 18px rgba(0,0,0,.16);display:grid;place-items:center;animation:bob 7s ease-in-out infinite}
+.tp-collage .p1{left:8%;top:15%;width:88px;height:76px;transform:rotate(-8deg);font:900 44px/1 var(--serif);color:#d63a2f}
+.tp-collage .p2{left:35%;top:24%;width:104px;height:88px;transform:rotate(4deg);font:900 46px/1 "Kaiti SC","KaiTi",var(--serif);color:#1f4fa8;background:#f7efdc;animation-delay:-2.3s}
+.tp-collage .p3{right:8%;top:12%;width:82px;height:92px;transform:rotate(8deg);font:900 40px/1 var(--sans);background:#f2c14e;animation-delay:-4.2s}
+.tp-collage .circle{position:absolute;left:51%;top:39%;width:118px;height:118px;border-radius:50%;background:#d63a2f;opacity:.82;mix-blend-mode:multiply}
+.tp-collage .title{position:absolute;left:7%;bottom:8%;padding:5px 9px;background:#fbf5e6;box-shadow:0 6px 14px rgba(0,0,0,.16);font:900 31px/1 var(--sans);letter-spacing:.01em;transform:rotate(-3deg);z-index:2}
+.tp-collage .tape{position:absolute;width:64px;height:17px;background:rgba(120,100,70,.28);transform:rotate(-20deg)}
+.tp-collage .t1{left:16%;top:6%}.tp-collage .t2{right:15%;bottom:24%;transform:rotate(14deg)}
+
+/* glass */
+.tp-glass{background:linear-gradient(135deg,#0a1530 0%,#2a1440 55%,#061a2c 100%);color:#f4f7ff}
+.tp-glass .blob{position:absolute;border-radius:50%;filter:blur(26px);opacity:.72;animation:bob 9s ease-in-out infinite}
+.tp-glass .b1{left:4%;top:8%;width:160px;height:160px;background:#7b5cff}
+.tp-glass .b2{right:2%;top:22%;width:145px;height:145px;background:#2ee6d6;animation-delay:-3s}
+.tp-glass .b3{left:38%;bottom:-8%;width:130px;height:130px;background:#ff5eae;animation-delay:-5.5s}
+.tp-glass .glasscard{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58%;padding:16px 17px;border-radius:13px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.25);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 22px 50px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.2);animation:glassFloat 7s ease-in-out infinite}
+.tp-glass .kicker{font:8px/1 var(--mono);letter-spacing:.2em;color:rgba(255,255,255,.55)}
+.tp-glass .title{font:700 24px/1.15 var(--sans);margin:8px 0 9px}
+.tp-glass .line{height:1px;background:linear-gradient(90deg,rgba(255,255,255,.7),transparent);margin-bottom:8px}
+.tp-glass .meta{font:8px/1.4 var(--mono);letter-spacing:.1em;color:rgba(255,255,255,.55)}
+.tp-glass .orbit{position:absolute;left:50%;top:50%;width:290px;height:150px;transform:translate(-50%,-50%) rotate(-16deg);border:1px solid rgba(255,255,255,.13);border-radius:50%}
+@keyframes glassFloat{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,-53%)}}
+
+/* bauhaus */
+.tp-bauhaus{background:#f2eee4;color:#111}
+.tp-bauhaus .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,0,0,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.12) 1px,transparent 1px);background-size:24px 24px}
+.tp-bauhaus .circle{position:absolute;left:7%;top:17%;width:92px;height:92px;border-radius:50%;background:#d7261e;animation:bob 8s ease-in-out infinite}
+.tp-bauhaus .square{position:absolute;right:12%;top:14%;width:78px;height:78px;background:#1f4fa8;transform:rotate(7deg);animation:bob 7s ease-in-out infinite -2s}
+.tp-bauhaus .tri{position:absolute;right:24%;bottom:8%;width:0;height:0;border-left:48px solid transparent;border-right:48px solid transparent;border-bottom:82px solid #f2c14e;animation:bob 6.4s ease-in-out infinite -4s}
+.tp-bauhaus .bar{position:absolute;left:7%;bottom:22%;width:31%;height:9px;background:#111}
+.tp-bauhaus .title{position:absolute;left:6.5%;top:7%;font:900 31px/1 var(--sans);letter-spacing:-.05em}
+.tp-bauhaus .sub{position:absolute;left:7%;bottom:10%;font:8px/1.4 var(--mono);letter-spacing:.12em;color:#5d574d}
+.tp-bauhaus .year{position:absolute;right:6%;bottom:9%;font:8px/1 var(--mono);letter-spacing:.1em;color:#5d574d}
+
+/* synthwave */
+.tp-synth{background:linear-gradient(#150a2d 0%,#38134f 44%,#ff6b6b 76%,#ffd166 100%);color:#fff}
+.tp-synth .sun{position:absolute;left:50%;top:28%;width:142px;height:142px;transform:translateX(-50%);border-radius:50%;
+  background:linear-gradient(#ffe9a8,#ffad5e 42%,#ff6b9d 78%,#ff3d81);
+  -webkit-mask-image:repeating-linear-gradient(to bottom,#000 0 8px,transparent 8px 13px);mask-image:repeating-linear-gradient(to bottom,#000 0 8px,transparent 8px 13px);
+  filter:drop-shadow(0 0 24px rgba(255,107,157,.7));animation:sunRise 8s ease-in-out infinite}
+.tp-synth .grid{position:absolute;left:-20%;right:-20%;bottom:-8%;height:46%;background-image:linear-gradient(rgba(255,43,214,.8) 1px,transparent 1px),linear-gradient(90deg,rgba(255,43,214,.8) 1px,transparent 1px);background-size:38px 38px;
+  transform:perspective(160px) rotateX(62deg);transform-origin:bottom;animation:gridMove 5s linear infinite}
+.tp-synth .horizon{position:absolute;left:0;right:0;bottom:43%;height:2px;background:#ffd166;box-shadow:0 0 24px #ff6b9d}
+.tp-synth .title{position:absolute;left:6%;top:9%;font:900 29px/1 var(--sans);letter-spacing:.09em;
+  background:linear-gradient(#fff 0%,#ffd166 50%,#ff6b9d 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(2px 0 rgba(0,240,255,.65))}
+.tp-synth .sub{position:absolute;left:6.5%;top:21%;font:8px/1 var(--mono);letter-spacing:.22em;color:#ffd166}
+.tp-synth .stars{position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:52px 43px;opacity:.35;mask-image:linear-gradient(#000,transparent 55%);-webkit-mask-image:linear-gradient(#000,transparent 55%)}
+@keyframes sunRise{0%,100%{translate:0 0}50%{translate:0 -6px}}
+
+/* ---------- detail ---------- */
+.backdrop{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.62);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .25s}
+.backdrop.open{opacity:1;pointer-events:auto}
+.detail{position:fixed;top:0;right:0;bottom:0;z-index:80;width:min(540px,100vw);background:#0c0c0e;border-left:1px solid #312c23;transform:translateX(102%);transition:transform .34s cubic-bezier(.2,.75,.2,1);overflow-y:auto;box-shadow:-30px 0 80px rgba(0,0,0,.55)}
+.detail.open{transform:none}
+.detail-inner{padding:26px 28px 64px}
+.detail-close{position:sticky;top:0;margin-left:auto;display:grid;place-items:center;width:34px;height:34px;border:1px solid #3a342b;background:#0c0c0e;color:#c9a45c;cursor:pointer;z-index:2}
+.detail-close:hover{border-color:var(--gold);background:#17140e}
+.detail .preview{margin:10px 0 22px;border:1px solid #2b2720;aspect-ratio:16/9}
+.detail .preview .pv-name,.detail .preview .title{font-size:clamp(22px,4vw,32px)}
+.detail .preview .tp .title,.detail .preview .tp .label{font-size:clamp(20px,4vw,28px)}
+.d-kicker{font:9px/1.4 var(--mono);letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
+.detail h2{margin:10px 0 4px;font:600 34px/1.2 var(--serif);color:#f3ebdb}
+.d-en{font:9px/1.4 var(--mono);letter-spacing:.2em;color:#7f7768;text-transform:uppercase}
+.d-badges{display:flex;gap:6px;flex-wrap:wrap;margin:13px 0 15px}
+.d-one{color:#c6bca9;font-size:14px;line-height:1.9;margin:0 0 18px}
+.swatches{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 20px}
+.sw{display:flex;align-items:center;gap:6px;border:1px solid #2e2a23;padding:5px 7px;font:8px/1 var(--mono);color:#8d8576;letter-spacing:.04em}
+.sw i{display:block;width:13px;height:13px;border:1px solid rgba(255,255,255,.16)}
+.d-row{display:grid;grid-template-columns:72px 1fr;gap:12px;padding:10px 0;border-top:1px solid rgba(255,255,255,.06);font-size:12px;line-height:1.8}
+.d-row b{font:9px/1.6 var(--mono);letter-spacing:.12em;color:#7f7768;font-weight:400}
+.d-row p{margin:0;color:#c1b7a5}
+.d-warn{margin:16px 0;padding:12px 14px;border-left:2px solid var(--red);background:rgba(168,50,42,.09);color:#d9a89f;font-size:12px;line-height:1.8}
+.d-warn b{display:block;margin-bottom:4px;font:9px/1 var(--mono);letter-spacing:.16em;color:#d98b82}
+.d-note{margin:14px 0;padding:12px 14px;border-left:2px solid var(--gold);background:rgba(201,164,92,.07);color:#bdb29d;font-size:12px;line-height:1.8}
+.d-actions{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 8px}
+.d-actions button,.d-actions a{display:inline-flex;align-items:center;gap:7px;border:1px solid #3a342b;background:transparent;color:#cfc4ae;padding:9px 12px;font-size:11px;cursor:pointer;transition:.2s}
+.d-actions button:hover,.d-actions a:hover{border-color:var(--gold);color:var(--paper)}
+.d-actions .main{background:var(--gold);border-color:var(--gold);color:#100d07;font-weight:700}
+.d-actions .main:hover{background:var(--gold2);border-color:var(--gold2);color:#100d07}
+.d-source{margin-top:16px;font:9px/1.7 var(--mono);color:#6f685b}
+.d-source a{color:#a99772;border-bottom:1px solid #4a4236}
+.d-source a:hover{color:var(--gold2)}
+.d-links{display:grid;gap:7px;margin-top:8px}
+.d-links a{font:10px/1.5 var(--mono);color:#a99772}
+.d-links a:hover{color:var(--gold2)}
+
+/* ---------- footer ---------- */
+.footer{margin-top:54px;border-top:1px solid var(--line);padding:26px 0 58px;display:flex;justify-content:space-between;gap:28px;color:#6f685b;font-size:11px;line-height:1.8}
+.footer p{margin:0;max-width:760px}
+.footer .mark{font:600 12px/1.5 var(--serif);color:#a99772;white-space:nowrap}
+
+/* ---------- still shot / motion ---------- */
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+html.still *{animation-play-state:paused!important;animation-delay:-2s!important}
+
+/* ---------- responsive ---------- */
+@media (max-width:980px){
+  .hero-grid{grid-template-columns:1fr;gap:34px}
+  .hero{padding-top:52px}
+  .family-panel{max-width:620px}
+  .section-head{display:block}
+  .section-head p{text-align:left;margin-top:10px}
+}
+@media (max-width:620px){
+  .wrap{padding:0 20px}
+  .toolbar-inner{padding:10px 20px}
+  .count{display:none}
+  .grid{grid-template-columns:1fr}
+  .footer{display:block}
+  .footer .mark{margin-top:12px}
+  .detail-inner{padding:20px 20px 56px}
+}
+</style>
+<script>if(location.search.indexOf('still')>=0)document.documentElement.classList.add('still')</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">VIBE KNOWLEDGE · STYLE ATLAS</div>
+        <h1>47 款风格，<br>先选一种<em>看世界的方法</em>。</h1>
+        <p class="lede">44 套上游规格 + 黑金编年 + 形变 / 3D 两款补齐。<b>12 个剪映热门</b>不是 12 套新皮，而是一层别名：说「玻璃拟态」会自动落到极光，说「赛博 HUD」会落到霓虹赛博。先看颜色和动态，再决定用哪套讲你的题。</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#library">看全部 47 款</a>
+          <a class="btn" href="#trends">剪映 12 个趋势</a>
+          <a class="btn" href="styles.md">Markdown 版</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>47</b><span>风格规格</span></div>
+          <div class="stat"><b>11</b><span>常用</span></div>
+          <div class="stat"><b>12</b><span>剪映趋势</span></div>
+          <div class="stat"><b>1</b><span>可直接出片</span></div>
+        </div>
+      </div>
+      <aside class="family-panel" aria-label="家族分布">
+        <div class="fp-head"><span>08 FAMILIES</span><span>47 SPECS</span></div>
+        <div class="fam-row"><div class="fn"><span class="dot" style="background:#D9472B"></span>东方</div><div class="fc">07</div><div class="bar"><i style="width:77.8%"></i></div></div><div class="fam-row"><div class="fn"><span class="dot" style="background:#d4af37"></span>暗场概念</div><div class="fc">08</div><div class="bar"><i style="width:88.9%"></i></div></div><div class="fam-row"><div class="fn"><span class="dot" style="background:#d9472b"></span>游戏</div><div class="fc">04</div><div class="bar"><i style="width:44.4%"></i></div></div><div class="fam-row"><div class="fn"><span class="dot" style="background:#ffd600"></span>剪辑与纪实</div><div class="fc">05</div><div class="bar"><i style="width:55.6%"></i></div></div><div class="fam-row"><div class="fn"><span class="dot" style="background:#FF3B5C"></span>明亮流行</div><div class="fc">05</div><div class="bar"><i style="width:55.6%"></i></div></div><div class="fam-row"><div class="fn"><span class="dot" style="background:#F5D76E"></span>图解与设计</div><div class="fc">09</div><div class="bar"><i style="width:100.0%"></i></div></div><div class="fam-row"><div class="fn"><span class="dot" style="background:#FF48B0"></span>印刷与纸</div><div class="fc">05</div><div class="bar"><i style="width:55.6%"></i></div></div><div class="fam-row"><div class="fn"><span class="dot" style="background:#F6EFE3"></span>电影感</div><div class="fc">04</div><div class="bar"><i style="width:44.4%"></i></div></div>
+        <div class="fp-note">风格不是滤镜，是解释世界的方式。<br>选错风格，事实也会显得像编的。</div>
+      </aside>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="toolbar-inner">
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input id="search" type="search" placeholder="搜风格、题材、颜色、key…" autocomplete="off">
+      </label>
+      <div class="chips" role="group" aria-label="筛选">
+        <button class="chip active" data-filter="all">全部 <span class="n">47</span></button>
+        <button class="chip" data-filter="featured">常用 <span class="n">11</span></button>
+        <button class="chip" data-filter="trend">剪映 <span class="n">12</span></button>
+        <button class="chip" data-filter="exec">可执行 <span class="n">1</span></button>
+        <button class="chip" data-filter="new">新增 <span class="n">2</span></button>
+        <button class="chip" data-filter="enh">增强 <span class="n">7</span></button>
+      </div>
+      <select id="fam" aria-label="按家族筛选">
+        <option value="all">全部家族</option>
+        <option value="东方">东方（7）</option><option value="暗场概念">暗场概念（8）</option><option value="游戏">游戏（4）</option><option value="剪辑与纪实">剪辑与纪实（5）</option><option value="明亮流行">明亮流行（5）</option><option value="图解与设计">图解与设计（9）</option><option value="印刷与纸">印刷与纸（5）</option><option value="电影感">电影感（4）</option>
+      </select>
+      <div class="count" id="count">47 款风格 · 12 个趋势</div>
+    </div>
+  </div>
+
+  <section class="section" id="trends">
+    <div class="section-head">
+      <h2>剪映热门 12<small>JIANYING / AI VIDEO TRENDS</small></h2>
+      <p>这 12 个是剪映 AI 视频里常见的观感。每张卡都指向一套已有规格：保留底层 STYLE.md 的「不能改」，只替换与本题无关的道具和文案。</p>
+    </div>
+    <div class="grid">
+<article class="card trend-card" data-kind="trend" data-key="trend-handdrawn" data-fam="" data-search="逐帧手绘 frame-by-frame handdrawn trend-handdrawn 铅笔起稿、墨线描出、马克笔铺色，手和笔一路画给你看。 过程 · 手作 · 教学 · 原理拆解 已有「手绘过程」规格：最大的识别点是手与笔，不是滤镜。 手绘过程 sketch 逐帧手绘、手绘动画、手绘" tabindex="0" role="button" aria-label="剪映趋势 逐帧手绘">
+  <div class="preview">
+<div class="tp tp-hand">
+  <div class="paper"></div>
+  <svg viewBox="0 0 480 270" fill="none" aria-hidden="true">
+    <path class="sk-pencil" pathLength="1" d="M62 194 C 118 86, 172 224, 232 128 S 346 58, 416 140" stroke="#b9b2a6" stroke-width="7" stroke-linecap="round"/>
+    <path class="sk-ink" pathLength="1" d="M60 192 C 116 84, 170 222, 230 126 S 344 56, 414 138" stroke="#23201c" stroke-width="3.2" stroke-linecap="round"/>
+    <path class="sk-red" pathLength="1" d="M74 220 C 148 204, 318 204, 402 218" stroke="#d7392b" stroke-width="2.4" stroke-linecap="round"/>
+  </svg>
+  <div class="title">逐帧手绘</div>
+  <div class="sub">铅笔稿 → 墨线 → 马克笔<br>12 fps · 手带着镜头走</div>
+  <div class="pencil"></div>
+  <div class="fps">12 FPS</div>
+</div>
+</div>
+  <div class="card-body">
+    <div class="card-top">
+      <div><h3>逐帧手绘</h3><div class="en">FRAME-BY-FRAME HANDDRAWN</div></div>
+      <div><span class="badge b-trend">剪映趋势</span><span class="badge b-local">→ 手绘过程</span></div>
+    </div>
+    <p class="one">铅笔起稿、墨线描出、马克笔铺色，手和笔一路画给你看。</p>
+    <div class="card-meta"><span>→ 手绘过程</span><span>·</span><span>sketch</span><span class="b-go">看映射 →</span></div>
+  </div>
+</article>
+<article class="card trend-card" data-kind="trend" data-key="trend-isometric" data-fam="" data-search="等轴 2.5d isometric 2.5d trend-isometric 浅灰纸上的等轴测小城，只高亮正在讲的部件，最后零件真的动起来。 结构 · 剖面 · 产品 · 空间关系 已有「等轴测剖面」规格，直接对应。 等轴测剖面 isometric 等轴 2.5d、等轴2.5d、等轴、2.5d" tabindex="0" role="button" aria-label="剪映趋势 等轴 2.5D">
+  <div class="preview">
+<div class="tp tp-iso">
+  <svg viewBox="0 0 480 270" aria-hidden="true">
+    <defs>
+      <pattern id="isoGrid" width="34" height="19" patternUnits="userSpaceOnUse">
+        <path d="M0 9.5 L17 0 L34 9.5 L17 19Z" fill="none" stroke="#8fa6b8" stroke-opacity=".2" stroke-width="1"/>
+      </pattern>
+    </defs>
+    <rect width="480" height="270" fill="url(#isoGrid)"/>
+    <path class="route" d="M66 214 L146 174 L206 190 L292 128 L370 144 L416 92" fill="none" stroke="#ff7a1a" stroke-width="2"/>
+    <g fill="#ff7a1a"><circle cx="66" cy="214" r="3"/><circle cx="206" cy="190" r="3"/><circle cx="292" cy="128" r="3"/><circle cx="416" cy="92" r="3"/></g>
+    <g class="iso-stack">
+      <g transform="translate(154 184) scale(.62)">
+        <polygon points="0,-54 74,-18 0,18 -74,-18" fill="#ffffff"/>
+        <polygon points="-74,-18 0,18 0,72 -74,36" fill="#c7d6e2"/>
+        <polygon points="74,-18 0,18 0,72 74,36" fill="#a9bfd0"/>
+      </g>
+      <g transform="translate(246 140)">
+        <polygon points="0,-54 74,-18 0,18 -74,-18" fill="#ffffff"/>
+        <polygon points="-74,-18 0,18 0,72 -74,36" fill="#d4e1eb"/>
+        <polygon points="74,-18 0,18 0,72 74,36" fill="#b4c7d6"/>
+        <polygon points="0,-54 74,-18 0,18" fill="#eef6fb" opacity=".75"/>
+      </g>
+      <g transform="translate(352 96) scale(.5)">
+        <polygon points="0,-54 74,-18 0,18 -74,-18" fill="#ffffff"/>
+        <polygon points="-74,-18 0,18 0,72 -74,36" fill="#c7d6e2"/>
+        <polygon points="74,-18 0,18 0,72 74,36" fill="#a9bfd0"/>
+      </g>
+    </g>
+    <g fill="#17324a" font-family="Consolas,monospace" font-size="8" letter-spacing="1">
+      <text x="66" y="232">A1</text><text x="284" y="146">B4</text><text x="404" y="110">C2</text>
+    </g>
+  </svg>
+  <div class="title">等轴 2.5D</div>
+  <div class="sub">45° · 剖面 · 路线</div>
+  <div class="tag">ISO / CUTAWAY</div>
+</div>
+</div>
+  <div class="card-body">
+    <div class="card-top">
+      <div><h3>等轴 2.5D</h3><div class="en">ISOMETRIC 2.5D</div></div>
+      <div><span class="badge b-trend">剪映趋势</span><span class="badge b-local">→ 等轴测剖面</span></div>
+    </div>
+    <p class="one">浅灰纸上的等轴测小城，只高亮正在讲的部件，最后零件真的动起来。</p>
+    <div class="card-meta"><span>→ 等轴测剖面</span><span>·</span><span>isometric</span><span class="b-go">看映射 →</span></div>
+  </div>
+</article>
+<article class="card trend-card" data-kind="trend" data-key="trend-flat" data-fam="" data-search="扁平矢量 flat vector trend-flat 纯色块、硬边、无渐变，几何形状直接拼出主体。 概念 · 对比 · 商业 · 轻科普 孟菲斯波普是最接近的扁平波普语法；要更冷静可换 isotype。 孟菲斯波普 memphis 扁平矢量、扁平、矢量插画" tabindex="0" role="button" aria-label="剪映趋势 扁平矢量">
+  <div class="preview">
+<div class="tp tp-flat">
+  <div class="dots"></div>
+  <div class="circle"></div>
+  <div class="square"></div>
+  <div class="tri"></div>
+  <div class="title">扁平矢量</div>
+  <div class="tag">NO GRADIENT · NO SHADOW</div>
+</div>
+</div>
+  <div class="card-body">
+    <div class="card-top">
+      <div><h3>扁平矢量</h3><div class="en">FLAT VECTOR</div></div>
+      <div><span class="badge b-trend">剪映趋势</span><span class="badge b-local">→ 孟菲斯波普</span></div>
+    </div>
+    <p class="one">纯色块、硬边、无渐变，几何形状直接拼出主体。</p>
+    <div class="card-meta"><span>→ 孟菲斯波普</span><span>·</span><span>memphis</span><span class="b-go">看映射 →</span></div>
+  </div>
+</article>
+<article class="card trend-card" data-kind="trend" data-key="trend-line" data-fam="" data-search="线条动画 line animation trend-line 暗底上一根发光线，一笔画出机制、路径或因果关系。 原理 · 机制 · 路径 · 抽象概念 暗金线描的「一根线贯穿全片」正是这个观感的骨。 暗金线描 darkgold 线条动画、线条、线稿动画" tabindex="0" role="button" aria-label="剪映趋势 线条动画">
+  <div class="preview">
+<div class="tp tp-line">
+  <div class="grain"></div>
+  <svg viewBox="0 0 480 270" fill="none" aria-hidden="true">
+    <path id="lnPath" class="path" pathLength="1" d="M40 206 C 100 54, 170 236, 246 114 S 372 34, 446 166"/>
+    <circle class="dot" r="3.5">
+      <animateMotion dur="6s" repeatCount="indefinite" rotate="auto">
+        <mpath href="#lnPath"/>
+      </animateMotion>
+    </circle>
+  </svg>
+  <div class="title">线条动画</div>
+  <div class="sub">一笔画完 · 发光描边<br>1 px 也能成为主角</div>
+  <div class="cross c1"></div><div class="cross c2"></div>
+</div>
+</div>
+  <div class="card-body">
+    <div class="card-top">
+      <div><h3>线条动画</h3><div class="en">LINE ANIMATION</div></div>
+      <div><span class="badge b-trend">剪映趋势</span><span class="badge b-local">→ 暗金线描</span></div>
+    </div>
+    <p class="one">暗底上一根发光线，一笔画出机制、路径或因果关系。</p>
+    <div class="card-meta"><span>→ 暗金线描</span><span>·</span><span>darkgold</span><span class="b-go">看映射 →</span></div>
+  </div>
+</article>
+<article class="card trend-card" data-kind="trend" data-key="trend-3d" data-fam="" data-search="3d 渲染 render 3d trend-3d 棚拍光下的真实材质物体，慢速环绕，字落在物体旁边。 产品 · 结构 · 空间 · 技术原理 此前 45 款里只有 clay 的黏土 3d；这次新增 render3d 规格，写实 3d 仍需预渲染或 three.js。 3d 渲染 render3d 3d 渲染、3d渲染、三维渲染、写实 3d" tabindex="0" role="button" aria-label="剪映趋势 3D 渲染">
+  <div class="preview">
+<div class="tp tp-3d">
+  <div class="meta">35mm · f/2.8<br>TURNTABLE / 20°</div>
+  <div class="floor"></div>
+  <div class="ring"></div>
+  <div class="orb"><i></i></div>
+  <div class="dim"><span>20°</span></div>
+  <div class="label">RENDER 3D</div>
+</div>
+</div>
+  <div class="card-body">
+    <div class="card-top">
+      <div><h3>3D 渲染</h3><div class="en">RENDER 3D</div></div>
+      <div><span class="badge b-trend">剪映趋势</span><span class="badge b-local">→ 3D 渲染</span></div>
+    </div>
+    <p class="one">棚拍光下的真实材质物体，慢速环绕，字落在物体旁边。</p>
+    <div class="card-meta"><span>→ 3D 渲染</span><span>·</span><span>render3d</span><span class="b-go">看映射 →</span></div>
+  </div>
+</article>
+<article class="card trend-card" data-kind="trend" data-key="trend-morph" data-fam="" data-search="形变动画 shape morph trend-morph 一个形状连续变成下一个概念：圆 → 细胞 → 漏斗 → 人形，形变本身就是论证。 概念 · 转化 · 过程 · 对比 此前 45 款没有专门的形状连续体；这次新增 morph 规格。 形变动画 morph 形变动画、形变、形状动画、morph" tabindex="0" role="button" aria-label="剪映趋势 形变动画">
+  <div class="preview">
+<div class="tp tp-morph">
+  <div class="title">形变动画</div>
+  <div class="sub">ONE SHAPE<br>BECOMES THE ARGUMENT</div>
+  <div class="seq">
+    <div class="step"><i class="shape s1"></i><b>圆</b></div>
+    <span class="arrow"></span>
+    <div class="step"><i class="shape s2"></i><b>细胞</b></div>
+    <span class="arrow"></span>
+    <div class="step"><i class="shape s3"></i><b>漏斗</b></div>
+    <span class="arrow"></span>
+    <div class="step"><i class="shape s4"></i><b>人形</b></div>
+  </div>
+</div>
+</div>
+  <div class="card-body">
+    <div class="card-top">
+      <div><h3>形变动画</h3><div class="en">SHAPE MORPH</div></div>
+      <div><span class="badge b-trend">剪映趋势</span><span class="badge b-local">→ 形变动画</span></div>
+    </div>
+    <p class="one">一个形状连续变成下一个概念：圆 → 细胞 → 漏斗 → 人形，形变本身就是论证。</p>
+    <div class="card-meta"><span>→ 形变动画</span><span>·</span><span>morph</span><span class="b-go">看映射 →</span></div>
+  </div>
+</article>
+<article class="card trend-card" data-kind="trend" data-key="trend-sticker" data-fam="" data-search="贴纸风科普 sticker explainer trend-sticker 纸片、白边、投影、胶带，像把知识贴在手账上。 轻科普 · 生活 · 清单 · 步骤 半调拼贴的纸片与胶带语法最接近；更碎的剪字用 ransom。 半调拼贴 collage 贴纸风科普、贴纸风、贴纸" tabindex="0" role="button" aria-label="剪映趋势 贴纸风科普">
+  <div class="preview">
+<div class="tp tp-sticker">
+  <div class="sheet s1">冷知识</div>
+  <div class="sheet s2">1/3</div>
+  <div class="sheet s3">WHY?</div>
+  <div class="tape t1"></div><div class="tape t2"></div>
+  <div class="title">贴纸风科普</div>
+  <div class="arrow">白边 + 投影 + 手写标注<br>像贴满冰箱的笔记</div>
+</div>
+</div>
+  <div class="card-body">
+    <div class="card-top">
+      <div><h3>贴纸风科普</h3><div class="en">STICKER EXPLAINER</div></div>
+      <div><span class="badge b-trend">剪映趋势</span><span class="badge b-local">→ 半调拼贴</span></div>
+    </div>
+    <p class="one">纸片、白边、投影、胶带，像把知识贴在手账上。</p>
+    <div class="card-meta"><span>→ 半调拼贴</span><span>·</span><span>collage</span><span class="b-go">看映射 →</span></div>
+  </div>
+</article>
+<article class="card trend-card" data-kind="trend" data-key="trend-hud" data-fam="" data-search="赛博朋克 hud cyberpunk hud trend-hud 深底青紫、扫描线、环形仪表，信息像从未来界面里长出来。 科技 · 数据 · 网络 · 未来 霓虹赛博已有灯管、故障错位与扫描线，hud 只需加仪表语法。 霓虹赛博 neon 赛博朋克 hud、赛博朋克hud、hud、赛博朋克" tabindex="0" role="button" aria-label="剪映趋势 赛博朋克 HUD">
+  <div class="preview">
+<div class="tp tp-hud">
+  <div class="grid"></div>
+  <div class="ring r1"></div>
+  <div class="ring r2"></div>
+  <div class="cross"></div>
+  <div class="title">SCIENCE // 03</div>
+  <div class="sub">TARGET LOCKED · ANALYZING</div>
+  <div class="read">Δ 0.042<br>CONF 98.2%</div>
+  <div class="tick">X 128.04<br>Y 064.11<br>Z 009.72</div>
+  <div class="scan"></div>
+</div>
+</div>
+  <div class="card-body">
+    <div class="card-top">
+      <div><h3>赛博朋克 HUD</h3><div class="en">CYBERPUNK HUD</div></div>
+      <div><span class="badge b-trend">剪映趋势</span><span class="badge b-local">→ 霓虹赛博</span></div>
+    </div>
+    <p class="one">深底青紫、扫描线、环形仪表，信息像从未来界面里长出来。</p>
+    <div class="card-meta"><span>→ 霓虹赛博</span><span>·</span><span>neon</span><span class="b-go">看映射 →</span></div>
+  </div>
+</article>
+<article class="card trend-card" data-kind="trend" data-key="trend-collage" data-fam="" data-search="拼贴剪贴 cut-out collage trend-collage 报纸剪字、半调网点、胶带、错位，像一页被剪过的档案。 史料 · 辟谣 · 事件 · 人文 剪报拼字直接对应；需要大块纸片时叠加 collage。 剪报拼字 ransom 拼贴剪贴、拼贴、剪贴" tabindex="0" role="button" aria-label="剪映趋势 拼贴剪贴">
+  <div class="preview">
+<div class="tp tp-collage">
+  <div class="paper p1">为</div>
+  <div class="paper p2">什</div>
+  <div class="paper p3">么</div>
+  <div class="circle"></div>
+  <div class="tape t1"></div><div class="tape t2"></div>
+  <div class="title">拼贴剪报</div>
+</div>
+</div>
+  <div class="card-body">
+    <div class="card-top">
+      <div><h3>拼贴剪贴</h3><div class="en">CUT-OUT COLLAGE</div></div>
+      <div><span class="badge b-trend">剪映趋势</span><span class="badge b-local">→ 剪报拼字</span></div>
+    </div>
+    <p class="one">报纸剪字、半调网点、胶带、错位，像一页被剪过的档案。</p>
+    <div class="card-meta"><span>→ 剪报拼字</span><span>·</span><span>ransom</span><span class="b-go">看映射 →</span></div>
+  </div>
+</article>
+<article class="card trend-card" data-kind="trend" data-key="trend-glass" data-fam="" data-search="弥散渐变 / 玻璃拟态 gradient / glassmorphism trend-glass 模糊光斑缓慢流动，毛玻璃卡片一层层浮上来，数值在卡上发光。 抽象 · 数据 · 未来 · 品牌 极光已有毛玻璃卡片与光斑；要更克制可换 keynote。 极光 aurora 弥散渐变、玻璃拟态、毛玻璃、渐变" tabindex="0" role="button" aria-label="剪映趋势 弥散渐变 / 玻璃拟态">
+  <div class="preview">
+<div class="tp tp-glass">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="orbit"></div>
+  <div class="glasscard">
+    <div class="kicker">SIGNAL / 01</div>
+    <div class="title">玻璃拟态</div>
+    <div class="line"></div>
+    <div class="meta">BLUR 26PX · WHITE 9%</div>
+  </div>
+</div>
+</div>
+  <div class="card-body">
+    <div class="card-top">
+      <div><h3>弥散渐变 / 玻璃拟态</h3><div class="en">GRADIENT / GLASSMORPHISM</div></div>
+      <div><span class="badge b-trend">剪映趋势</span><span class="badge b-local">→ 极光</span></div>
+    </div>
+    <p class="one">模糊光斑缓慢流动，毛玻璃卡片一层层浮上来，数值在卡上发光。</p>
+    <div class="card-meta"><span>→ 极光</span><span>·</span><span>aurora</span><span class="b-go">看映射 →</span></div>
+  </div>
+</article>
+<article class="card trend-card" data-kind="trend" data-key="trend-bauhaus" data-fam="" data-search="几何构成 / 包豪斯 bauhaus geometry trend-bauhaus 红黄蓝、圆三角、网格与斜切，版式本身就是论证。 观点 · 对比 · 设计 · 思想史 构成主义蒙太奇最接近；要更冷静可换 swiss。 构成主义蒙太奇 constructivist 几何构成、包豪斯、几何" tabindex="0" role="button" aria-label="剪映趋势 几何构成 / 包豪斯">
+  <div class="preview">
+<div class="tp tp-bauhaus">
+  <div class="grid"></div>
+  <div class="circle"></div>
+  <div class="square"></div>
+  <div class="tri"></div>
+  <div class="bar"></div>
+  <div class="title">BAUHAUS</div>
+  <div class="sub">形式追随功能 · 少即是多</div>
+  <div class="year">1919—1933</div>
+</div>
+</div>
+  <div class="card-body">
+    <div class="card-top">
+      <div><h3>几何构成 / 包豪斯</h3><div class="en">BAUHAUS GEOMETRY</div></div>
+      <div><span class="badge b-trend">剪映趋势</span><span class="badge b-local">→ 构成主义蒙太奇</span></div>
+    </div>
+    <p class="one">红黄蓝、圆三角、网格与斜切，版式本身就是论证。</p>
+    <div class="card-meta"><span>→ 构成主义蒙太奇</span><span>·</span><span>constructivist</span><span class="b-go">看映射 →</span></div>
+  </div>
+</article>
+<article class="card trend-card" data-kind="trend" data-key="trend-synthwave" data-fam="" data-search="复古 synthwave retro synthwave trend-synthwave 落日渐变、霓虹网格、铬金属字、vhs 扫描线。 复古 · 科技史 · 游戏 · 流行文化 蒸汽波直接对应；要更冷可换 neon。 蒸汽波 vapor 复古 synthwave、synthwave、蒸汽波、复古霓虹" tabindex="0" role="button" aria-label="剪映趋势 复古 Synthwave">
+  <div class="preview">
+<div class="tp tp-synth">
+  <div class="stars"></div>
+  <div class="sun"></div>
+  <div class="horizon"></div>
+  <div class="grid"></div>
+  <div class="title">SYNTHWAVE</div>
+  <div class="sub">1984 / NIGHT DRIVE</div>
+</div>
+</div>
+  <div class="card-body">
+    <div class="card-top">
+      <div><h3>复古 Synthwave</h3><div class="en">RETRO SYNTHWAVE</div></div>
+      <div><span class="badge b-trend">剪映趋势</span><span class="badge b-local">→ 蒸汽波</span></div>
+    </div>
+    <p class="one">落日渐变、霓虹网格、铬金属字、VHS 扫描线。</p>
+    <div class="card-meta"><span>→ 蒸汽波</span><span>·</span><span>vapor</span><span class="b-go">看映射 →</span></div>
+  </div>
+</article></div>
+  </section>
+
+  <section class="section" id="library">
+    <div class="section-head">
+      <h2>全部 47 款风格规格<small>THE LIBRARY · 44 UPSTREAM + 3 LOCAL</small></h2>
+      <p>黑金编年带可执行主题，可直接 <code>apply_style.py</code>；其余按 STYLE.md 的配色、字体、镜头语言实现。点卡片看字体、动态、标志镜头和「不能改」。</p>
+    </div>
+    <div class="grid">
+<article class="card" data-kind="style" data-key="blackgold-chronicle" data-fam="暗场概念" data-search="黑金编年 black-gold chronicle blackgold-chronicle 深夜展厅里的一块证据墙——黑绒底、金色细线、宋体大字、朱红印章；画面像从档案里被一页页翻出来。 科学史 · 机制 · 人物决策 · 数据复盘 暗场概念 视觉系统 基础 黑金 编年 证据墙 档案 宋体 朱印 展厅 科学史 心理学 机制" data-featured="1" data-exec="1" data-local="0" data-enh="0" tabindex="0" role="button" aria-label="黑金编年 · 基础">
+  <div class="preview style-preview fam-暗场概念 is-house" style="--bg:#0b0a08;--fg:#efe6cf;--a1:#d4af37;--a2:#a8322a">
+    <div class="pv-noise"></div><div class="pv-frame"></div>
+    <div class="pv-kicker">暗场概念 · 基础</div>
+    <div class="pv-num">00</div>
+    <div class="pv-art"><i></i><i></i><i></i></div>
+    <div class="pv-name">黑金编年</div>
+    <div class="pv-en">BLACK-GOLD CHRONICLE</div>
+    <div class="pv-stamp">黑</div>
+  </div>
+  <div class="card-body">
+    <div class="card-top">
+      <div><h3>黑金编年</h3><div class="en">BLACK-GOLD CHRONICLE</div></div>
+      <div><span class="badge b-house">HOUSE</span><span class="badge b-exec">可执行</span><span class="badge b-featured">常用</span></div>
+    </div>
+    <p class="one">深夜展厅里的一块证据墙——黑绒底、金色细线、宋体大字、朱红印章；画面像从档案里被一页页翻出来。</p>
+    <div class="card-meta"><span>#00</span><span>·</span><span>暗场概念</span><span>·</span><span>基础</span><span class="b-go">看规格 →</span></div>
+  </div>
+</article>
+<article class="card" data-kind="style" data-key="gufeng" data-fam="东方" data-search="古风 gufeng gufeng 夜色赭黑的城门与人群剪影，朱红印章和金色数字，像翻开一本暗调的历史绘本。 历史事件 · 两难选择 · 古代制度 东方 视觉系统 基础 古代 历史 皇帝 王朝 朝廷 朝代 秦朝 秦国 秦始皇 大秦 汉朝 汉代 西汉 东汉 汉武帝 唐朝 唐代 盛唐 大唐 宋朝 宋代 北宋 南宋 明朝 明代 大明 清朝 清代 大清 史记 资治通鉴 变法 战争 将军 宰相 科举 三国 春秋 战国 古人 如果你活在古代 商鞅 项羽 刘邦 司马 皇宫 皇后 帝王 称帝 太子 公主 诸侯 丞相 孔融 砸缸 乌江 霸王 古代人 曹操 曹冲 诸葛 孔明 三顾" data-featured="1" data-exec="0" data-local="0" data-enh="0" tabindex="0" role="button" aria-label="古风 · 基础">
+  <div class="preview style-preview fam-东方" style="--bg:#140D0B;--fg:#F3E6CC;--a1:#D9472B;--a2:#E2B45A">
+    <div class="pv-noise"></div><div class="pv-frame"></div>
+    <div class="pv-kicker">东方 · 基础</div>
+    <div class="pv-num">01</div>
+    <div class="pv-art"><i></i><i></i><i></i></div>
+    <div class="pv-name">古风</div>
+    <div class="pv-en">GUFENG</div>
+    <div class="pv-stamp">古</div>
+  </div>
+  <div class="card-body">
+    <div class="card-top">
+      <div><h3>古风</h3><div class="en">GUFENG</div></div>
+      <div><span class="badge b-featured">常用</span></div>
+    </div>
+    <p class="one">夜色赭黑的城门与人群剪影，朱红印章和金色数字，像翻开一本暗调的历史绘本。</p>
+    <div class="card-meta"><span>#01</span><span>·</span><span>东方</span><span>·</span><span>基础</span><span class="b-go">看规格 →</span></div>
+  </div>
+</article>
+<article class="card" data-kind="style" data-key="starfield" data-fam="暗场概念" data-search="星空光点 starfield starfield 深蓝黑星空里，一颗金色光点是全片主角，概念变了，光点跟着变形。 抽象概念 · 数学 · 信息 · 宇宙 暗场概念 视觉系统 基础 定律 原理 概率 统计 数学 信息 宇宙 物理 悖论 博弈 算法 随机 无穷 函数 量子 相对论 混沌 复杂 本福特 贝叶斯 纳什 定理 猜想 无限 维度 黑洞 光速 生日 月球 太空 地球 星球 天文 距离 光年 尺度 有多大 有多远 航天 入轨 轨道 发射 卫星 宇航" data-featured="1" data-exec="0" data-local="0" data-enh="0" tabindex="0" role="button" aria-label="星空光点 · 基础">
+  <div class="preview style-preview fam-暗场概念" style="--bg:#05070D;--fg:#EEF0F6;--a1:#F2C46D;--a2:#8A90A3">
+    <div class="pv-noise"></div><div class="pv-frame"></div>
+    <div class="pv-kicker">暗场概念 · 基础</div>
+    <div class="pv-num">02</div>
+    <div class="pv-art"><i></i><i></i><i></i></div>
+    <div class="pv-name">星空光点</div>
+    <div class="pv-en">STARFIELD</div>
+    <div class="pv-stamp">星</div>
+  </div>
+  <div class="card-body">
+    <div class="card-top">
+      <div><h3>星空光点</h3><div class="en">STARFIELD</div></div>
+      <div><span class="badge b-featured">常用</span></div>
+    </div>
+    <p class="one">深蓝黑星空里，一颗金色光点是全片主角，概念变了，光点跟着变形。</p>
+    <div class="card-meta"><span>#02</span><span>·</span><span>暗场概念</span><span>·</span><span>基础</span><span class="b-go">看规格 →</span></div>
+  </div>
+</article>
+<article class="card" data-kind="style" data-key="darkgold" data-fam="暗场概念" data-search="暗金线描 dark gold darkgold 炭黑底上琥珀色发光线条一笔笔画出场景和小人，像会发光的手账。 职场 · 心理 · 生活里的反常 · 痛点原理 暗场概念 视觉系统 基础 上班 打工 职场 焦虑 拖延 精力 睡眠 习惯 心理 效应 注意力 刷手机 短视频 排队 通勤 加班 情绪 记忆 学习方法 队伍 旁边 为什么总 总是 越…越 好累 疲惫 发胖 变胖 减肥 钱包 省钱 消费" data-featured="1" data-exec="0" data-local="0" data-enh="0" tabindex="0" role="button" aria-label="暗金线描 · 基础">
+  <div class="preview style-preview fam-暗场概念" style="--bg:#0B0A08;--fg:#F4EAD6;--a1:#F0B44C;--a2:#FF6A3D">
+    <div class="pv-noise"></div><div class="pv-frame"></div>
+    <div class="pv-kicker">暗场概念 · 基础</div>
+    <div class="pv-num">03</div>
+    <div class="pv-art"><i></i><i></i><i></i></div>
+    <div class="pv-name">暗金线描</div>
+    <div class="pv-en">DARK GOLD</div>
+    <div class="pv-stamp">暗</div>
+  </div>
+  <div class="card-body">
+    <div class="card-top">
+      <div><h3>暗金线描</h3><div class="en">DARK GOLD</div></div>
+      <div><span class="badge b-featured">常用</span></div>
+    </div>
+    <p class="one">炭黑底上琥珀色发光线条一笔笔画出场景和小人，像会发光的手账。</p>
+    <div class="card-meta"><span>#03</span><span>·</span><span>暗场概念</span><span>·</span><span>基础</span><span class="b-go">看规格 →</span></div>
+  </div>
+</article>
+<article class="card" data-kind="style" data-key="investigation" data-fam="剪辑与纪实" data-search="视觉调查 visual investigation investigation 把史料原文、现场图、时间线摆在一起对照：划重点、画红圈、推近定格。 史料考证 · 事件复盘 · 辟谣 剪辑与纪实 剪辑与纪实 基础 真相 辟谣 谣言 真的吗 考证 原文 史料 记载 误解 被误读 复盘 调查 证据 出处 其实 是不是真的 是真的吗 真假 靠谱吗 罚单 判决 案件 起诉书 卷宗" data-featured="1" data-exec="0" data-local="0" data-enh="0" tabindex="0" role="button" aria-label="视觉调查 · 基础">
+  <div class="preview style-preview fam-剪辑与纪实" style="--bg:#101114;--fg:#EFE6D0;--a1:#FF3B30;--a2:#FF3B30">
+    <div class="pv-noise"></div><div class="pv-frame"></div>
+    <div class="pv-kicker">剪辑与纪实 · 基础</div>
+    <div class="pv-num">07</div>
+    <div class="pv-art"><i></i><i></i><i></i></div>
+    <div class="pv-name">视觉调查</div>
+    <div class="pv-en">VISUAL INVESTIGATION</div>
+    <div class="pv-stamp">视</div>
+  </div>
+  <div class="card-body">
+    <div class="card-top">
+      <div><h3>视觉调查</h3><div class="en">VISUAL INVESTIGATION</div></div>
+      <div><span class="badge b-featured">常用</span></div>
+    </div>
+    <p class="one">把史料原文、现场图、时间线摆在一起对照：划重点、画红圈、推近定格。</p>
+    <div class="card-meta"><span>#07</span><span>·</span><span>剪辑与纪实</span><span>·</span><span>基础</span><span class="b-go">看规格 →</span></div>
+  </div>
+</article>
+<article class="card" data-kind="style" data-key="chalk" data-fam="图解与设计" data-search="粉笔黑板 chalkboard chalk 墨绿黑板上粉笔一笔笔画出场景，字晚半拍写出来，圈重点、列算式，板书越积越多。 公式 · 推导 · 物理 · 一步步讲清 图解与设计 图解与设计 基础 公式 推导 物理 化学 证明 方程 计算 牛顿 力学 速度 能量 课堂 解题 定律 折纸 算一算 算出来 估算 推算 反作用力 火箭方程 推力" data-featured="1" data-exec="0" data-local="0" data-enh="0" tabindex="0" role="button" aria-label="粉笔黑板 · 基础">
+  <div class="preview style-preview fam-图解与设计" style="--bg:#1F4A42;--fg:#EEECE3;--a1:#F5D76E;--a2:#F28B82">
+    <div class="pv-noise"></div><div class="pv-frame"></div>
+    <div class="pv-kicker">图解与设计 · 基础</div>
+    <div class="pv-num">10</div>
+    <div class="pv-art"><i></i><i></i><i></i></div>
+    <div class="pv-name">粉笔黑板</div>
+    <div class="pv-en">CHALKBOARD</div>
+    <div class="pv-stamp">粉</div>
+  </div>
+  <div class="card-body">
+    <div class="card-top">
+      <div><h3>粉笔黑板</h3><div class="en">CHALKBOARD</div></div>
+      <div><span class="badge b-featured">常用</span></div>
+    </div>
+    <p class="one">墨绿黑板上粉笔一笔笔画出场景，字晚半拍写出来，圈重点、列算式，板书越积越多。</p>
+    <div class="card-meta"><span>#10</span><span>·</span><span>图解与设计</span><span>·</span><span>基础</span><span class="b-go">看规格 →</span></div>
+  </div>
+</article>
+<article class="card" data-kind="style" data-key="blueprint" data-fam="图解与设计" data-search="蓝图专利图 blueprint blueprint 普鲁士蓝方格纸上，先构造线、再物体线、最后尺寸线，标号、图框、红铅笔批注。 发明 · 古代机械 · 结构原理 图解与设计 图解与设计 基础 发明 机械 工程 结构 专利 原理图 都江堰 指南针 造纸 印刷术 建筑 古代科技 水利 火箭 发动机 航天 运载 结构图 怎么造" data-featured="1" data-exec="0" data-local="0" data-enh="0" tabindex="0" role="button" aria-label="蓝图专利图 · 基础">
+  <div class="preview style-preview fam-图解与设计" style="--bg:#123F74;--fg:#EAF2FF;--a1:#FF6B5B;--a2:#FF6B5B">
+    <div class="pv-noise"></div><div class="pv-frame"></div>
+    <div class="pv-kicker">图解与设计 · 基础</div>
+    <div class="pv-num">11</div>
+    <div class="pv-art"><i></i><i></i><i></i></div>
+    <div class="pv-name">蓝图专利图</div>
+    <div class="pv-en">BLUEPRINT</div>
+    <div class="pv-stamp">蓝</div>
+  </div>
+  <div class="card-body">
+    <div class="card-top">
+      <div><h3>蓝图专利图</h3><div class="en">BLUEPRINT</div></div>
+      <div><span class="badge b-featured">常用</span></div>
+    </div>
+    <p class="one">普鲁士蓝方格纸上，先构造线、再物体线、最后尺寸线，标号、图框、红铅笔批注。</p>
+    <div class="card-meta"><span>#11</span><span>·</span><span>图解与设计</span><span>·</span><span>基础</span><span class="b-go">看规格 →</span></div>
+  </div>
+</article>
+<article class="card" data-kind="style" data-key="swiss" data-fam="图解与设计" data-search="瑞士网格动态字 swiss kinetic swiss 米白底 12 栏网格，超大黑字压在栏线上，红色色块推拉；字在重音砸进来，退场比进场快。 观点 · 数据 · 金句（字就是画面） 图解与设计 图解与设计 基础 观点 金句 趋势 排名 认知 思维 商业 一句话 定位 战略 效率" data-featured="1" data-exec="0" data-local="0" data-enh="0" tabindex="0" role="button" aria-label="瑞士网格动态字 · 基础">
+  <div class="preview style-preview fam-图解与设计" style="--bg:#f2f1ec;--fg:#111111;--a1:#e3001b;--a2:#111111">
+    <div class="pv-noise"></div><div class="pv-frame"></div>
+    <div class="pv-kicker">图解与设计 · 基础</div>
+    <div class="pv-num">13</div>
+    <div class="pv-art"><i></i><i></i><i></i></div>
+    <div class="pv-name long">瑞士网格动态字</div>
+    <div class="pv-en">SWISS KINETIC</div>
+    <div class="pv-stamp">瑞</div>
+  </div>
+  <div class="card-body">
+    <div class="card-top">
+      <div><h3>瑞士网格动态字</h3><div class="en">SWISS KINETIC</div></div>
+      <div><span class="badge b-featured">常用</span></div>
+    </div>
+    <p class="one">米白底 12 栏网格，超大黑字压在栏线上，红色色块推拉；字在重音砸进来，退场比进场快。</p>
+    <div class="card-meta"><span>#13</span><span>·</span><span>图解与设计</span><span>·</span><span>基础</span><span class="b-go">看规格 →</span></div>
+  </div>
+</article>
+<article class="card" data-kind="style" data-key="minimal" data-fam="东方" data-search="留白极简 minimal zen minimal 暖白纸上一笔墨圈，圈里一次只放一个字，底下一行小字，大片留白。 哲学 · 汉字 · 一个概念讲透 东方 东方 基础 哲学 汉字 一个字 极简 断舍离 侘寂 茶道 冥想 本质" data-featured="1" data-exec="0" data-local="0" data-enh="0" tabindex="0" role="button" aria-label="留白极简 · 基础">
+  <div class="preview style-preview fam-东方" style="--bg:#F4F1EA;--fg:#2A2622;--a1:#6E675C;--a2:#B23A2E">
+    <div class="pv-noise"></div><div class="pv-frame"></div>
+    <div class="pv-kicker">东方 · 基础</div>
+    <div class="pv-num">21</div>
+    <div class="pv-art"><i></i><i></i><i></i></div>
+    <div class="pv-name">留白极简</div>
+    <div class="pv-en">MINIMAL ZEN</div>
+    <div class="pv-stamp">留</div>
+  </div>
+  <div class="card-body">
+    <div class="card-top">
+      <div><h3>留白极简</h3><div class="en">MINIMAL ZEN</div></div>
+      <div><span class="badge b-featured">常用</span></div>
+    </div>
+    <p class="one">暖白纸上一笔墨圈，圈里一次只放一个字，底下一行小字，大片留白。</p>
+    <div class="card-meta"><span>#21</span><span>·</span><span>东方</span><span>·</span><span>基础</span><span class="b-go">看规格 →</span></div>
+  </div>
+</article>
+<article class="card" data-kind="style" data-key="cards" data-fam="游戏" data-search="卡牌对战 card battle cards 绿绒桌面上卡牌翻面打出：「赏金 10」攻击「怀疑」被弹开（miss），打出「×5」后击碎怀疑翻出「信」。 博弈 · 策略 · 力量对比 游戏 游戏 基础 博弈 对决 较量 策略 谁更强 pk 对抗 胜负 筹码 攻防 囚徒困境" data-featured="1" data-exec="0" data-local="0" data-enh="0" tabindex="0" role="button" aria-label="卡牌对战 · 基础">
+  <div class="preview style-preview fam-游戏" style="--bg:#0F3B2E;--fg:#FDF7E8;--a1:#E9C46A;--a2:#FF5A4E">
+    <div class="pv-noise"></div><div class="pv-frame"></div>
+    <div class="pv-kicker">游戏 · 基础</div>
+    <div class="pv-num">31</div>
+    <div class="pv-art"><i></i><i></i><i></i></div>
+    <div class="pv-name">卡牌对战</div>
+    <div class="pv-en">CARD BATTLE</div>
+    <div class="pv-stamp">卡</div>
+  </div>
+  <div class="card-body">
+    <div class="card-top">
+      <div><h3>卡牌对战</h3><div class="en">CARD BATTLE</div></div>
+      <div><span class="badge b-featured">常用</span></div>
+    </div>
+    <p class="one">绿绒桌面上卡牌翻面打出：「赏金 10」攻击「怀疑」被弹开（MISS），打出「×5」后击碎怀疑翻出「信」。</p>
+    <div class="card-meta"><span>#31</span><span>·</span><span>游戏</span><span>·</span><span>基础</span><span class="b-go">看规格 →</span></div>
+  </div>
+</article>
+<article class="card" data-kind="style" data-key="editorial" data-fam="印刷与纸" data-search="杂志编辑 editorial editorial 暖白纸、刊头细线、衬线大标题、两栏正文逐行排出、引语换成史记原文、斜体大数字。 人文 · 深度解读 · 原文引用 印刷与纸 印刷与纸 基础 解读 深度 人物 传记 原文 经典 读书 名著 评论 专栏 长文" data-featured="1" data-exec="0" data-local="0" data-enh="0" tabindex="0" role="button" aria-label="杂志编辑 · 基础">
+  <div class="preview style-preview fam-印刷与纸" style="--bg:#F6F1E7;--fg:#1E1B17;--a1:#3A342C;--a2:#B3261E">
+    <div class="pv-noise"></div><div class="pv-frame"></div>
+    <div class="pv-kicker">印刷与纸 · 基础</div>
+    <div class="pv-num">34</div>
+    <div class="pv-art"><i></i><i></i><i></i></div>
+    <div class="pv-name">杂志编辑</div>
+    <div class="pv-en">EDITORIAL</div>
+    <div class="pv-stamp">杂</div>
+  </div>
+  <div class="card-body">
+    <div class="card-top">
+      <div><h3>杂志编辑</h3><div class="en">EDITORIAL</div></div>
+      <div><span class="badge b-featured">常用</span></div>
+    </div>
+    <p class="one">暖白纸、刊头细线、衬线大标题、两栏正文逐行排出、引语换成史记原文、斜体大数字。</p>
+    <div class="card-meta"><span>#34</span><span>·</span><span>印刷与纸</span><span>·</span><span>基础</span><span class="b-go">看规格 →</span></div>
+  </div>
+</article>
+<article class="card" data-kind="style" data-key="paper" data-fam="东方" data-search="水墨纸本 ink &amp; paper paper 宣纸底、晕染远山、一笔浓墨，宋体竖排配朱砂印。 诗词 · 文学 · 文化 · 一条主线 东方 视觉系统 基础 诗词 诗人 唐诗 宋词 古诗 词人 李白 杜甫 苏轼 王维 红楼梦 文学 书法 国画 茶叶 喝茶 茶道 节气 传统 文化 哲学 老子 庄子 孔子 园林 汉字 公平 分配 答案 流派 意义 人生 幸福 自由" data-featured="0" data-exec="0" data-local="0" data-enh="0" tabindex="0" role="button" aria-label="水墨纸本 · 基础">
+  <div class="preview style-preview fam-东方" style="--bg:#f4eddc;--fg:#2a2420;--a1:#b23a2e;--a2:#8f877a">
+    <div class="pv-noise"></div><div class="pv-frame"></div>
+    <div class="pv-kicker">东方 · 基础</div>
+    <div class="pv-num">04</div>
+    <div class="pv-art"><i></i><i></i><i></i></div>
+    <div class="pv-name">水墨纸本</div>
+    <div class="pv-en">INK &amp; PAPER</div>
+    <div class="pv-stamp">水</div>
+  </div>
+  <div class="card-body">
+    <div class="card-top">
+      <div><h3>水墨纸本</h3><div class="en">INK &amp; PAPER</div></div>
+      <div><span class="badge b-exec">规格</span></div>
+    </div>
+    <p class="one">宣纸底、晕染远山、一笔浓墨，宋体竖排配朱砂印。</p>
+    <div class="card-meta"><span>#04</span><span>·</span><span>东方</span><span>·</span><span>基础</span><span class="b-go">看规格 →</span></div>
+  </div>
+</article>
+<article class="card" data-kind="style" data-key="pixel" data-fam="游戏" data-search="像素 pixel pixel 16-bit 游戏关卡：像素场景、关卡名、金币和 boss。 考试题型 · 方法论 · 闯关 游戏 视觉系统 基础 考试 行测 高考 考研 题型 刷题 技巧 方法 步骤 攻略 入门 游戏 新手 通关 公式 口诀" data-featured="0" data-exec="0" data-local="0" data-enh="0" tabindex="0" role="button" aria-label="像素 · 基础">
+  <div class="preview style-preview fam-游戏" style="--bg:#0b1026;--fg:#ffd23f;--a1:#d9472b;--a2:#f2c14e">
+    <div class="pv-noise"></div><div class="pv-frame"></div>
+    <div class="pv-kicker">游戏 · 基础</div>
+    <div class="pv-num">05</div>
+    <div class="pv-art"><i></i><i></i><i></i></div>
+    <div class="pv-name">像素</div>
+    <div class="pv-en">PIXEL</div>
+    <div class="pv-stamp">像</div>
+  </div>
+  <div class="card-body">
+    <div class="card-top">
+      <div><h3>像素</h3><div class="en">PIXEL</div></div>
+      <div><span class="badge b-exec">规格</span></div>
+    </div>
+    <p class="one">16-bit 游戏关卡：像素场景、关卡名、金币和 Boss。</p>
+    <div class="card-meta"><span>#05</span><span>·</span><span>游戏</span><span>·</span><span>基础</span><span class="b-go">看规格 →</span></div>
+  </div>
+</article>
+<article class="card" data-kind="style" data-key="caption-news" data-fam="剪辑与纪实" data-search="字幕新闻 caption news caption-news 关掉声音也能看懂：超大字幕当主角，关键词压黄块，数字滚动，来源滑入。 热点快讯 · 数据新闻 · 有反转的故事 剪辑与纪实 剪辑与纪实 基础 最新 刚刚 热点 新闻 发布 数据 报告 排名 上涨 涨价 下跌 暴跌 首次 突破 官宣 ai 模型 公司 财报 政策" data-featured="0" data-exec="0" data-local="0" data-enh="0" tabindex="0" role="button" aria-label="字幕新闻 · 基础">
+  <div class="preview style-preview fam-剪辑与纪实" style="--bg:#0b0b0c;--fg:#ffffff;--a1:#ffd600;--a2:#e8202a">
+    <div class="pv-noise"></div><div class="pv-frame"></div>
+    <div class="pv-kicker">剪辑与纪实 · 基础</div>
+    <div class="pv-num">06</div>
+    <div class="pv-art"><i></i><i></i><i></i></div>
+    <div class="pv-name">字幕新闻</div>
+    <div class="pv-en">CAPTION NEWS</div>
+    <div class="pv-stamp">字</div>
+  </div>
+  <div class="card-body">
+    <div class="card-top">
+      <div><h3>字幕新闻</h3><div class="en">CAPTION NEWS</div></div>
+      <div><span class="badge b-exec">规格</span></div>
+    </div>
+    <p class="one">关掉声音也能看懂：超大字幕当主角，关键词压黄块，数字滚动，来源滑入。</p>
+    <div class="card-meta"><span>#06</span><span>·</span><span>剪辑与纪实</span><span>·</span><span>基础</span><span class="b-go">看规格 →</span></div>
+  </div>
+</article>
+<article class="card" data-kind="style" data-key="variety" data-fam="明亮流行" data-search="综艺花字 variety captions variety 亮黄旋转放射底上，粗白描边加深色厚投影的花字一个个弹出来，贴纸、对话泡、金币雨。 轻松科普 · 生活冷知识 · 年轻受众 明亮流行 明亮流行 基础 生活 冷知识 美食 好吃 吃饭 吃货 旅行 搞笑 宠物 日常 网红 年轻人 奶茶 外卖 离谱" data-featured="0" data-exec="0" data-local="0" data-enh="0" tabindex="0" role="button" aria-label="综艺花字 · 基础">
+  <div class="preview style-preview fam-明亮流行" style="--bg:#FFD23F;--fg:#2B1B5A;--a1:#FF3B5C;--a2:#2D6BFF">
+    <div class="pv-noise"></div><div class="pv-frame"></div>
+    <div class="pv-kicker">明亮流行 · 基础</div>
+    <div class="pv-num">08</div>
+    <div class="pv-art"><i></i><i></i><i></i></div>
+    <div class="pv-name">综艺花字</div>
+    <div class="pv-en">VARIETY CAPTIONS</div>
+    <div class="pv-stamp">综</div>
+  </div>
+  <div class="card-body">
+    <div class="card-top">
+      <div><h3>综艺花字</h3><div class="en">VARIETY CAPTIONS</div></div>
+      <div><span class="badge b-exec">规格</span></div>
+    </div>
+    <p class="one">亮黄旋转放射底上，粗白描边加深色厚投影的花字一个个弹出来，贴纸、对话泡、金币雨。</p>
+    <div class="card-meta"><span>#08</span><span>·</span><span>明亮流行</span><span>·</span><span>基础</span><span class="b-go">看规格 →</span></div>
+  </div>
+</article>
+<article class="card" data-kind="style" data-key="memphis" data-fam="明亮流行" data-search="孟菲斯波普 memphis pop memphis 奶油底上漂着锯齿、圆点、三角，积木拼出的城门，硬投影大字，高潮变沃霍尔四色格。 消费 · 潮流文化 · 设计史 明亮流行 明亮流行 基础 潮流 设计 品牌 消费主义 广告 时尚 流行 80年代 波普 购物 营销 包装" data-featured="0" data-exec="0" data-local="0" data-enh="0" tabindex="0" role="button" aria-label="孟菲斯波普 · 基础">
+  <div class="preview style-preview fam-明亮流行" style="--bg:#FFF4E0;--fg:#111111;--a1:#FF5D8F;--a2:#2E86DE">
+    <div class="pv-noise"></div><div class="pv-frame"></div>
+    <div class="pv-kicker">明亮流行 · 基础</div>
+    <div class="pv-num">09</div>
+    <div class="pv-art"><i></i><i></i><i></i></div>
+    <div class="pv-name">孟菲斯波普</div>
+    <div class="pv-en">MEMPHIS POP</div>
+    <div class="pv-stamp">孟</div>
+  </div>
+  <div class="card-body">
+    <div class="card-top">
+      <div><h3>孟菲斯波普</h3><div class="en">MEMPHIS POP</div></div>
+      <div><span class="badge b-exec">规格</span></div>
+    </div>
+    <p class="one">奶油底上漂着锯齿、圆点、三角，积木拼出的城门，硬投影大字，高潮变沃霍尔四色格。</p>
+    <div class="card-meta"><span>#09</span><span>·</span><span>明亮流行</span><span>·</span><span>基础</span><span class="b-go">看规格 →</span></div>
+  </div>
+</article>
+<article class="card" data-kind="style" data-key="isometric" data-fam="图解与设计" data-search="等轴测剖面 isometric isometric 浅灰纸上的等轴测小城，只高亮正在讲的部件，四角读数，最后零件真的动起来。 机制 · 流程 · 系统怎么运转 图解与设计 图解与设计 基础 机制 流程 系统 运转 供应链 物流 城市 交通 怎么运作 工厂 流水线 循环 制度 有多高 叠起来 堆起来 剖面 内部结构 分离 零件 怎么工作" data-featured="0" data-exec="0" data-local="0" data-enh="0" tabindex="0" role="button" aria-label="等轴测剖面 · 基础">
+  <div class="preview style-preview fam-图解与设计" style="--bg:#EEF1F4;--fg:#E12D39;--a1:#E12D39;--a2:#E12D39">
+    <div class="pv-noise"></div><div class="pv-frame"></div>
+    <div class="pv-kicker">图解与设计 · 基础</div>
+    <div class="pv-num">12</div>
+    <div class="pv-art"><i></i><i></i><i></i></div>
+    <div class="pv-name">等轴测剖面</div>
+    <div class="pv-en">ISOMETRIC</div>
+    <div class="pv-stamp">等</div>
+  </div>
+  <div class="card-body">
+    <div class="card-top">
+      <div><h3>等轴测剖面</h3><div class="en">ISOMETRIC</div></div>
+      <div><span class="badge b-exec">规格</span></div>
+    </div>
+    <p class="one">浅灰纸上的等轴测小城，只高亮正在讲的部件，四角读数，最后零件真的动起来。</p>
+    <div class="card-meta"><span>#12</span><span>·</span><span>图解与设计</span><span>·</span><span>基础</span><span class="b-go">看规格 →</span></div>
+  </div>
+</article>
+<article class="card" data-kind="style" data-key="riso" data-fam="印刷与纸" data-search="孔版印刷 risograph riso 米色纸上荧光粉和蓝两色叠印出紫、半调网点，8 帧/秒定格，套色错位，高潮那一下对准版。 文化 · 艺术 · 小众冷知识 印刷与纸 印刷与纸 基础 艺术 小众 独立 音乐 电影 文艺 展览 青年文化 摄影 漫画 唱片" data-featured="0" data-exec="0" data-local="0" data-enh="0" tabindex="0" role="button" aria-label="孔版印刷 · 基础">
+  <div class="preview style-preview fam-印刷与纸" style="--bg:#F4EFE4;--fg:#0078BF;--a1:#FF48B0;--a2:#FF48B0">
+    <div class="pv-noise"></div><div class="pv-frame"></div>
+    <div class="pv-kicker">印刷与纸 · 基础</div>
+    <div class="pv-num">14</div>
+    <div class="pv-art"><i></i><i></i><i></i></div>
+    <div class="pv-name">孔版印刷</div>
+    <div class="pv-en">RISOGRAPH</div>
+    <div class="pv-stamp">孔</div>
+  </div>
+  <div class="card-body">
+    <div class="card-top">
+      <div><h3>孔版印刷</h3><div class="en">RISOGRAPH</div></div>
+      <div><span class="badge b-exec">规格</span></div>
+    </div>
+    <p class="one">米色纸上荧光粉和蓝两色叠印出紫、半调网点，8 帧/秒定格，套色错位，高潮那一下对准版。</p>
+    <div class="card-meta"><span>#14</span><span>·</span><span>印刷与纸</span><span>·</span><span>基础</span><span class="b-go">看规格 →</span></div>
+  </div>
+</article>
+<article class="card" data-kind="style" data-key="darkmath" data-fam="暗场概念" data-search="深色数学 dark math darkmath 近黑底只放正在讲的东西，木头这条线直接变成数轴，金点滑过去，×5 的弧箭头；问题先写在最上面。 数学 · 统计 · ai（一个对象变成下一个） 暗场概念 暗场概念 基础 数学 统计 概率 ai 神经网络 机器学习 模型 几何 线性 矩阵 期望 分布 回归 指数 翻倍 次方 倍增 指数增长 复利 对数 增长" data-featured="0" data-exec="0" data-local="0" data-enh="0" tabindex="0" role="button" aria-label="深色数学 · 基础">
+  <div class="preview style-preview fam-暗场概念" style="--bg:#0F1014;--fg:#ECECEC;--a1:#58C4DD;--a2:#F4D35E">
+    <div class="pv-noise"></div><div class="pv-frame"></div>
+    <div class="pv-kicker">暗场概念 · 基础</div>
+    <div class="pv-num">15</div>
+    <div class="pv-art"><i></i><i></i><i></i></div>
+    <div class="pv-name">深色数学</div>
+    <div class="pv-en">DARK MATH</div>
+    <div class="pv-stamp">深</div>
+  </div>
+  <div class="card-body">
+    <div class="card-top">
+      <div><h3>深色数学</h3><div class="en">DARK MATH</div></div>
+      <div><span class="badge b-exec">规格</span></div>
+    </div>
+    <p class="one">近黑底只放正在讲的东西，木头这条线直接变成数轴，金点滑过去，×5 的弧箭头；问题先写在最上面。</p>
+    <div class="card-meta"><span>#15</span><span>·</span><span>暗场概念</span><span>·</span><span>基础</span><span class="b-go">看规格 →</span></div>
+  </div>
+</article>
+<article class="card" data-kind="style" data-key="dunhuang" data-fam="东方" data-search="敦煌壁画 dunhuang mural dunhuang 一层灰泥一块块剥落露出壁画，第二幅从另一侧剥出来，金箔字流光，榜题框。 丝路 · 佛教史 · 中外交流 东方 东方 增强 敦煌 丝绸之路 丝路 佛教 佛像 佛经 西域 壁画 飞天 玄奘 张骞 胡商 莫高窟 北魏 唐朝 唐代 盛唐 大唐" data-featured="0" data-exec="0" data-local="0" data-enh="1" tabindex="0" role="button" aria-label="敦煌壁画 · 增强">
+  <div class="preview style-preview fam-东方" style="--bg:#8e2f1e;--fg:#fff1b8;--a1:#e3cfae;--a2:#2f6b5e">
+    <div class="pv-noise"></div><div class="pv-frame"></div>
+    <div class="pv-kicker">东方 · 增强</div>
+    <div class="pv-num">16</div>
+    <div class="pv-art"><i></i><i></i><i></i></div>
+    <div class="pv-name">敦煌壁画</div>
+    <div class="pv-en">DUNHUANG MURAL</div>
+    <div class="pv-stamp">敦</div>
+  </div>
+  <div class="card-body">
+    <div class="card-top">
+      <div><h3>敦煌壁画</h3><div class="en">DUNHUANG MURAL</div></div>
+      <div><span class="badge b-enh">增强</span></div>
+    </div>
+    <p class="one">一层灰泥一块块剥落露出壁画，第二幅从另一侧剥出来，金箔字流光，榜题框。</p>
+    <div class="card-meta"><span>#16</span><span>·</span><span>东方</span><span>·</span><span>增强</span><span class="b-go">看规格 →</span></div>
+  </div>
+</article>
+<article class="card" data-kind="style" data-key="qinghua" data-fam="东方" data-search="青花 blue &amp; white qinghua 白瓷底上钴蓝像墨滴进水里一样从一点晕开成画，钴蓝楷书先糊后清，青花印章。 器物 · 海上丝路 · 明清文化 东方 东方 增强 瓷器 陶瓷 青花 郑和 明朝 景德镇 器物 海上丝路 海贸 文物 博物馆 茶叶 宋朝 宋代 北宋 南宋 工艺" data-featured="0" data-exec="0" data-local="0" data-enh="1" tabindex="0" role="button" aria-label="青花 · 增强">
+  <div class="preview style-preview fam-东方" style="--bg:#F7F6F1;--fg:#1C3F94;--a1:#8FB8E8;--a2:#14264F">
+    <div class="pv-noise"></div><div class="pv-frame"></div>
+    <div class="pv-kicker">东方 · 增强</div>
+    <div class="pv-num">17</div>
+    <div class="pv-art"><i></i><i></i><i></i></div>
+    <div class="pv-name">青花</div>
+    <div class="pv-en">BLUE &amp; WHITE</div>
+    <div class="pv-stamp">青</div>
+  </div>
+  <div class="card-body">
+    <div class="card-top">
+      <div><h3>青花</h3><div class="en">BLUE &amp; WHITE</div></div>
+      <div><span class="badge b-enh">增强</span></div>
+    </div>
+    <p class="one">白瓷底上钴蓝像墨滴进水里一样从一点晕开成画，钴蓝楷书先糊后清，青花印章。</p>
+    <div class="card-meta"><span>#17</span><span>·</span><span>东方</span><span>·</span><span>增强</span><span class="b-go">看规格 →</span></div>
+  </div>
+</article>
+<article class="card" data-kind="style" data-key="woodcut" data-fam="东方" data-search="木刻 woodcut woodcut 黑白版画一刀一刀刻出来，刀痕方向跟着画面斜线，红色木刻印压字，高潮硬切第二版并顿一下。 变法 · 起义 · 硬核历史转折 东方 东方 增强 变法 起义 革命 农民 改革 近代 抗争 底层 商鞅 陈胜 吴广 工人 民生 鲁迅 弃医从文 左翼" data-featured="0" data-exec="0" data-local="0" data-enh="1" tabindex="0" role="button" aria-label="木刻 · 增强">
+  <div class="preview style-preview fam-东方" style="--bg:#EFE6D2;--fg:#141210;--a1:#C8102E;--a2:#C8102E">
+    <div class="pv-noise"></div><div class="pv-frame"></div>
+    <div class="pv-kicker">东方 · 增强</div>
+    <div class="pv-num">18</div>
+    <div class="pv-art"><i></i><i></i><i></i></div>
+    <div class="pv-name">木刻</div>
+    <div class="pv-en">WOODCUT</div>
+    <div class="pv-stamp">木</div>
+  </div>
+  <div class="card-body">
+    <div class="card-top">
+      <div><h3>木刻</h3><div class="en">WOODCUT</div></div>
+      <div><span class="badge b-enh">增强</span></div>
+    </div>
+    <p class="one">黑白版画一刀一刀刻出来，刀痕方向跟着画面斜线，红色木刻印压字，高潮硬切第二版并顿一下。</p>
+    <div class="card-meta"><span>#18</span><span>·</span><span>东方</span><span>·</span><span>增强</span><span class="b-go">看规格 →</span></div>
+  </div>
+</article>
+<article class="card" data-kind="style" data-key="collage" data-fam="印刷与纸" data-search="半调拼贴 halftone collage collage 生图拆成「底 + 主体」两层，主体纸片拍下来，胶带、纸条、半调大数字、红印章，整页推走换下一页。 社会 · 经济 · 历史机制（vox 式） 印刷与纸 印刷与纸 增强 社会 经济 通胀 房价 人口 阶层 危机 泡沫 政策 贸易 机制 洗钱 黑钱 金融犯罪 诈骗 骗局 银行" data-featured="0" data-exec="0" data-local="0" data-enh="1" tabindex="0" role="button" aria-label="半调拼贴 · 增强">
+  <div class="preview style-preview fam-印刷与纸" style="--bg:#E9A85A;--fg:#1D1A16;--a1:#1D1A16;--a2:#1D1A16">
+    <div class="pv-noise"></div><div class="pv-frame"></div>
+    <div class="pv-kicker">印刷与纸 · 增强</div>
+    <div class="pv-num">19</div>
+    <div class="pv-art"><i></i><i></i><i></i></div>
+    <div class="pv-name">半调拼贴</div>
+    <div class="pv-en">HALFTONE COLLAGE</div>
+    <div class="pv-stamp">半</div>
+  </div>
+  <div class="card-body">
+    <div class="card-top">
+      <div><h3>半调拼贴</h3><div class="en">HALFTONE COLLAGE</div></div>
+      <div><span class="badge b-enh">增强</span></div>
+    </div>
+    <p class="one">生图拆成「底 + 主体」两层，主体纸片拍下来，胶带、纸条、半调大数字、红印章，整页推走换下一页。</p>
+    <div class="card-meta"><span>#19</span><span>·</span><span>印刷与纸</span><span>·</span><span>增强</span><span class="b-go">看规格 →</span></div>
+  </div>
+</article>
+<article class="card" data-kind="style" data-key="neon" data-fam="暗场概念" data-search="霓虹赛博 neon cyber neon 雨夜深紫底，霓虹灯管一节节闪着点亮，招牌字通电，「没人动」故障错位，高潮电流暴涨加扫描线。 科技 · 互联网 · 未来 · 赛博文化 暗场概念 暗场概念 基础 赛博 黑客 芯片 互联网 未来 元宇宙 机器人 网络 游戏机 霓虹 科幻 电子" data-featured="0" data-exec="0" data-local="0" data-enh="0" tabindex="0" role="button" aria-label="霓虹赛博 · 基础">
+  <div class="preview style-preview fam-暗场概念" style="--bg:#05040B;--fg:#FFF2FC;--a1:#00F0FF;--a2:#FF2BD6">
+    <div class="pv-noise"></div><div class="pv-frame"></div>
+    <div class="pv-kicker">暗场概念 · 基础</div>
+    <div class="pv-num">20</div>
+    <div class="pv-art"><i></i><i></i><i></i></div>
+    <div class="pv-name">霓虹赛博</div>
+    <div class="pv-en">NEON CYBER</div>
+    <div class="pv-stamp">霓</div>
+  </div>
+  <div class="card-body">
+    <div class="card-top">
+      <div><h3>霓虹赛博</h3><div class="en">NEON CYBER</div></div>
+      <div><span class="badge b-exec">规格</span></div>
+    </div>
+    <p class="one">雨夜深紫底，霓虹灯管一节节闪着点亮，招牌字通电，「没人动」故障错位，高潮电流暴涨加扫描线。</p>
+    <div class="card-meta"><span>#20</span><span>·</span><span>暗场概念</span><span>·</span><span>基础</span><span class="b-go">看规格 →</span></div>
+  </div>
+</article>
+<article class="card" data-kind="style" data-key="desktop" data-fam="剪辑与纪实" data-search="复古桌面 retro desktop desktop 1-bit 灰点阵桌面，黑白窗口和对话框，光标就是视线，最后把「木头」图标拖进北门文件夹。 电脑史 · 互联网往事 · 操作过程 剪辑与纪实 剪辑与纪实 基础 电脑 苹果 乔布斯 操作系统 软件 程序员 互联网往事 windows mac 病毒 bug 像素 图标" data-featured="0" data-exec="0" data-local="0" data-enh="0" tabindex="0" role="button" aria-label="复古桌面 · 基础">
+  <div class="preview style-preview fam-剪辑与纪实" style="--bg:#000000;--fg:#FFFFFF;--a1:#8A8A8A;--a2:#3A3A3A">
+    <div class="pv-noise"></div><div class="pv-frame"></div>
+    <div class="pv-kicker">剪辑与纪实 · 基础</div>
+    <div class="pv-num">22</div>
+    <div class="pv-art"><i></i><i></i><i></i></div>
+    <div class="pv-name">复古桌面</div>
+    <div class="pv-en">RETRO DESKTOP</div>
+    <div class="pv-stamp">复</div>
+  </div>
+  <div class="card-body">
+    <div class="card-top">
+      <div><h3>复古桌面</h3><div class="en">RETRO DESKTOP</div></div>
+      <div><span class="badge b-exec">规格</span></div>
+    </div>
+    <p class="one">1-bit 灰点阵桌面，黑白窗口和对话框，光标就是视线，最后把「木头」图标拖进北门文件夹。</p>
+    <div class="card-meta"><span>#22</span><span>·</span><span>剪辑与纪实</span><span>·</span><span>基础</span><span class="b-go">看规格 →</span></div>
+  </div>
+</article>
+<article class="card" data-kind="style" data-key="ransom" data-fam="印刷与纸" data-search="剪报拼字 ransom note ransom 灰白新闻纸上，每个字都像从不同报纸剪下来（字体、底色、角度各不相同），一个字一个字拍上去。 悬案 · 爆料 · 反转 · 网络梗 印刷与纸 印刷与纸 基础 悬案 爆料 勒索 绑架 未解 真凶 黑料 八卦 离谱 反转 举报" data-featured="0" data-exec="0" data-local="0" data-enh="0" tabindex="0" role="button" aria-label="剪报拼字 · 基础">
+  <div class="preview style-preview fam-印刷与纸" style="--bg:#E6E2D6;--fg:#111111;--a1:#E2463B;--a2:#5A7FB5">
+    <div class="pv-noise"></div><div class="pv-frame"></div>
+    <div class="pv-kicker">印刷与纸 · 基础</div>
+    <div class="pv-num">23</div>
+    <div class="pv-art"><i></i><i></i><i></i></div>
+    <div class="pv-name">剪报拼字</div>
+    <div class="pv-en">RANSOM NOTE</div>
+    <div class="pv-stamp">剪</div>
+  </div>
+  <div class="card-body">
+    <div class="card-top">
+      <div><h3>剪报拼字</h3><div class="en">RANSOM NOTE</div></div>
+      <div><span class="badge b-exec">规格</span></div>
+    </div>
+    <p class="one">灰白新闻纸上，每个字都像从不同报纸剪下来（字体、底色、角度各不相同），一个字一个字拍上去。</p>
+    <div class="card-meta"><span>#23</span><span>·</span><span>印刷与纸</span><span>·</span><span>基础</span><span class="b-go">看规格 →</span></div>
+  </div>
+</article>
+<article class="card" data-kind="style" data-key="metro" data-fam="图解与设计" data-search="地铁线路图 metro map metro 白底上线路只走 0°/45°/90°，随剧情从南门长到北门，站点到了才亮，五十金是换乘站，列车开进终点。 演化路线 · 阶段 · 一条时间线 图解与设计 图解与设计 基础 路线 发展史 演化 阶段 时间线 进化 历程 版本 迭代 朝代顺序 地铁 交通 一步步 迁徙 走到 走出 扩散 传播路线 丝路 洗钱 资金流向 转账 跑分 钱去哪了 流水" data-featured="0" data-exec="0" data-local="0" data-enh="0" tabindex="0" role="button" aria-label="地铁线路图 · 基础">
+  <div class="preview style-preview fam-图解与设计" style="--bg:#FAFAF7;--fg:#1A1A1A;--a1:#E4002B;--a2:#E4002B">
+    <div class="pv-noise"></div><div class="pv-frame"></div>
+    <div class="pv-kicker">图解与设计 · 基础</div>
+    <div class="pv-num">24</div>
+    <div class="pv-art"><i></i><i></i><i></i></div>
+    <div class="pv-name">地铁线路图</div>
+    <div class="pv-en">METRO MAP</div>
+    <div class="pv-stamp">地</div>
+  </div>
+  <div class="card-body">
+    <div class="card-top">
+      <div><h3>地铁线路图</h3><div class="en">METRO MAP</div></div>
+      <div><span class="badge b-exec">规格</span></div>
+    </div>
+    <p class="one">白底上线路只走 0°/45°/90°，随剧情从南门长到北门，站点到了才亮，五十金是换乘站，列车开进终点。</p>
+    <div class="card-meta"><span>#24</span><span>·</span><span>图解与设计</span><span>·</span><span>基础</span><span class="b-go">看规格 →</span></div>
+  </div>
+</article>
+<article class="card" data-kind="style" data-key="isotype" data-fam="图解与设计" data-search="象形统计 isotype isotype 一个金锭图标 = 1 金，一个人形 = 一位围观者，一行行盖章，数量就是画面本身。 人口 · 数量对比 · 数据（数得出来） 图解与设计 图解与设计 基础 人口 数量 多少人 比例 占比 统计 百分之 对比 资源 粮食 死亡人数 出生率" data-featured="0" data-exec="0" data-local="0" data-enh="0" tabindex="0" role="button" aria-label="象形统计 · 基础">
+  <div class="preview style-preview fam-图解与设计" style="--bg:#EFE7D6;--fg:#1F1B16;--a1:#8F877A;--a2:#C8352B">
+    <div class="pv-noise"></div><div class="pv-frame"></div>
+    <div class="pv-kicker">图解与设计 · 基础</div>
+    <div class="pv-num">25</div>
+    <div class="pv-art"><i></i><i></i><i></i></div>
+    <div class="pv-name">象形统计</div>
+    <div class="pv-en">ISOTYPE</div>
+    <div class="pv-stamp">象</div>
+  </div>
+  <div class="card-body">
+    <div class="card-top">
+      <div><h3>象形统计</h3><div class="en">ISOTYPE</div></div>
+      <div><span class="badge b-exec">规格</span></div>
+    </div>
+    <p class="one">一个金锭图标 = 1 金，一个人形 = 一位围观者，一行行盖章，数量就是画面本身。</p>
+    <div class="card-meta"><span>#25</span><span>·</span><span>图解与设计</span><span>·</span><span>基础</span><span class="b-go">看规格 →</span></div>
+  </div>
+</article>
+<article class="card" data-kind="style" data-key="journal" data-fam="明亮流行" data-search="手账涂鸦 bullet journal journal 点阵纸上和纸胶带、马克笔一笔笔画、荧光笔划重点、便利贴拍上去、圆珠笔吐槽。 学习方法 · 生活技巧 · 女性向 明亮流行 明亮流行 基础 学习 笔记 手账 时间管理 计划 备考 效率 习惯养成 护肤 减肥 收纳 女生 日记" data-featured="0" data-exec="0" data-local="0" data-enh="0" tabindex="0" role="button" aria-label="手账涂鸦 · 基础">
+  <div class="preview style-preview fam-明亮流行" style="--bg:#FBF8F1;--fg:#2B2B2B;--a1:#2D5BD8;--a2:#2D5BD8">
+    <div class="pv-noise"></div><div class="pv-frame"></div>
+    <div class="pv-kicker">明亮流行 · 基础</div>
+    <div class="pv-num">26</div>
+    <div class="pv-art"><i></i><i></i><i></i></div>
+    <div class="pv-name">手账涂鸦</div>
+    <div class="pv-en">BULLET JOURNAL</div>
+    <div class="pv-stamp">手</div>
+  </div>
+  <div class="card-body">
+    <div class="card-top">
+      <div><h3>手账涂鸦</h3><div class="en">BULLET JOURNAL</div></div>
+      <div><span class="badge b-exec">规格</span></div>
+    </div>
+    <p class="one">点阵纸上和纸胶带、马克笔一笔笔画、荧光笔划重点、便利贴拍上去、圆珠笔吐槽。</p>
+    <div class="card-meta"><span>#26</span><span>·</span><span>明亮流行</span><span>·</span><span>基础</span><span class="b-go">看规格 →</span></div>
+  </div>
+</article>
+<article class="card" data-kind="style" data-key="titles" data-fam="电影感" data-search="剪影片头 title sequence titles 橘红底，黑色硬边色块从画外切进来拼成城门，木杆像一道竖线劈开画面，「没人动」时上下黑条合成一道缝，高潮黑块炸开。 悬疑 · 电影史 · 大事件开场 电影感 电影感 基础 悬疑 电影 谍战 刺杀 阴谋 大事件 开场 谋杀 间谍 希区柯克 黑帮 惊悚 犯罪 黑钱 贩毒 逃亡 大案" data-featured="0" data-exec="0" data-local="0" data-enh="0" tabindex="0" role="button" aria-label="剪影片头 · 基础">
+  <div class="preview style-preview fam-电影感" style="--bg:#E8562A;--fg:#14110F;--a1:#F6EFE3;--a2:#F6EFE3">
+    <div class="pv-noise"></div><div class="pv-frame"></div>
+    <div class="pv-kicker">电影感 · 基础</div>
+    <div class="pv-num">27</div>
+    <div class="pv-art"><i></i><i></i><i></i></div>
+    <div class="pv-name">剪影片头</div>
+    <div class="pv-en">TITLE SEQUENCE</div>
+    <div class="pv-stamp">剪</div>
+  </div>
+  <div class="card-body">
+    <div class="card-top">
+      <div><h3>剪影片头</h3><div class="en">TITLE SEQUENCE</div></div>
+      <div><span class="badge b-exec">规格</span></div>
+    </div>
+    <p class="one">橘红底，黑色硬边色块从画外切进来拼成城门，木杆像一道竖线劈开画面，「没人动」时上下黑条合成一道缝，高潮黑块炸开。</p>
+    <div class="card-meta"><span>#27</span><span>·</span><span>电影感</span><span>·</span><span>基础</span><span class="b-go">看规格 →</span></div>
+  </div>
+</article>
+<article class="card" data-kind="style" data-key="silent" data-fam="电影感" data-search="默片字卡 silent film silent 棕褐黑白胶片，颗粒、闪烁、划痕、18 帧/秒抖动；画面和花边字卡交替，光圈开合。 老历史 · 电影史 · 百年前的故事 电影感 电影感 基础 默片 卓别林 百年前 民国 老照片 电影史 20世纪初 清末 老上海 一百年" data-featured="0" data-exec="0" data-local="0" data-enh="0" tabindex="0" role="button" aria-label="默片字卡 · 基础">
+  <div class="preview style-preview fam-电影感" style="--bg:#0B0A08;--fg:#E9E1CF;--a1:#D8C9A8;--a2:#D8C9A8">
+    <div class="pv-noise"></div><div class="pv-frame"></div>
+    <div class="pv-kicker">电影感 · 基础</div>
+    <div class="pv-num">28</div>
+    <div class="pv-art"><i></i><i></i><i></i></div>
+    <div class="pv-name">默片字卡</div>
+    <div class="pv-en">SILENT FILM</div>
+    <div class="pv-stamp">默</div>
+  </div>
+  <div class="card-body">
+    <div class="card-top">
+      <div><h3>默片字卡</h3><div class="en">SILENT FILM</div></div>
+      <div><span class="badge b-exec">规格</span></div>
+    </div>
+    <p class="one">棕褐黑白胶片，颗粒、闪烁、划痕、18 帧/秒抖动；画面和花边字卡交替，光圈开合。</p>
+    <div class="card-meta"><span>#28</span><span>·</span><span>电影感</span><span>·</span><span>基础</span><span class="b-go">看规格 →</span></div>
+  </div>
+</article>
+<article class="card" data-kind="style" data-key="constructivist" data-fam="电影感" data-search="构成主义蒙太奇 constructivist constructivist 米色纸、红黑斜线构图、半调剪影人群、标语大字沿斜线撞进来、喇叭放射线。 运动 · 革命 · 宣言式观点 电影感 电影感 基础 革命 宣言 运动 口号 改革 工业化 苏联 动员 群众 标语 号召" data-featured="0" data-exec="0" data-local="0" data-enh="0" tabindex="0" role="button" aria-label="构成主义蒙太奇 · 基础">
+  <div class="preview style-preview fam-电影感" style="--bg:#EFE6D2;--fg:#151311;--a1:#D7261E;--a2:#D7261E">
+    <div class="pv-noise"></div><div class="pv-frame"></div>
+    <div class="pv-kicker">电影感 · 基础</div>
+    <div class="pv-num">29</div>
+    <div class="pv-art"><i></i><i></i><i></i></div>
+    <div class="pv-name long">构成主义蒙太奇</div>
+    <div class="pv-en">CONSTRUCTIVIST</div>
+    <div class="pv-stamp">构</div>
+  </div>
+  <div class="card-body">
+    <div class="card-top">
+      <div><h3>构成主义蒙太奇</h3><div class="en">CONSTRUCTIVIST</div></div>
+      <div><span class="badge b-exec">规格</span></div>
+    </div>
+    <p class="one">米色纸、红黑斜线构图、半调剪影人群、标语大字沿斜线撞进来、喇叭放射线。</p>
+    <div class="card-meta"><span>#29</span><span>·</span><span>电影感</span><span>·</span><span>基础</span><span class="b-go">看规格 →</span></div>
+  </div>
+</article>
+<article class="card" data-kind="style" data-key="rpg" data-fam="游戏" data-search="rpg 对话框 rpg dialogue rpg 上方像素场景，下方深蓝对话框逐字打出，选项菜单里大家都停在「观望」，五十金光标跳到「搬」，弹出「获得 50 金！」。 两难选择 · 剧情推演 · 游戏化讲解 游戏 游戏 基础 如果你是 换你 选择 选哪个 你会怎么做 剧情 穿越 任务 npc 主角 rpg 勇者" data-featured="0" data-exec="0" data-local="0" data-enh="0" tabindex="0" role="button" aria-label="RPG 对话框 · 基础">
+  <div class="preview style-preview fam-游戏" style="--bg:#141A46;--fg:#F4F4F4;--a1:#FFD84A;--a2:#FFD84A">
+    <div class="pv-noise"></div><div class="pv-frame"></div>
+    <div class="pv-kicker">游戏 · 基础</div>
+    <div class="pv-num">30</div>
+    <div class="pv-art"><i></i><i></i><i></i></div>
+    <div class="pv-name long">RPG 对话框</div>
+    <div class="pv-en">RPG DIALOGUE</div>
+    <div class="pv-stamp">R</div>
+  </div>
+  <div class="card-body">
+    <div class="card-top">
+      <div><h3>RPG 对话框</h3><div class="en">RPG DIALOGUE</div></div>
+      <div><span class="badge b-exec">规格</span></div>
+    </div>
+    <p class="one">上方像素场景，下方深蓝对话框逐字打出，选项菜单里大家都停在「观望」，五十金光标跳到「搬」，弹出「获得 50 金！」。</p>
+    <div class="card-meta"><span>#30</span><span>·</span><span>游戏</span><span>·</span><span>基础</span><span class="b-go">看规格 →</span></div>
+  </div>
+</article>
+<article class="card" data-kind="style" data-key="keynote" data-fam="暗场概念" data-search="发布会极简 keynote keynote 纯黑底、一屏一件事、超大白字，数字在说出来的那一刻落定，五十金带渐变和光晕。 科技发布 · 数字冲击 · 一句话结论 暗场概念 暗场概念 基础 发布 苹果 新品 参数 性能 提升 一句话 结论 里程碑 纪录" data-featured="0" data-exec="0" data-local="0" data-enh="0" tabindex="0" role="button" aria-label="发布会极简 · 基础">
+  <div class="preview style-preview fam-暗场概念" style="--bg:#f5f5f7;--fg:#111114;--a1:#f2a54a;--a2:#e8603c">
+    <div class="pv-noise"></div><div class="pv-frame"></div>
+    <div class="pv-kicker">暗场概念 · 基础</div>
+    <div class="pv-num">32</div>
+    <div class="pv-art"><i></i><i></i><i></i></div>
+    <div class="pv-name">发布会极简</div>
+    <div class="pv-en">KEYNOTE</div>
+    <div class="pv-stamp">发</div>
+  </div>
+  <div class="card-body">
+    <div class="card-top">
+      <div><h3>发布会极简</h3><div class="en">KEYNOTE</div></div>
+      <div><span class="badge b-exec">规格</span></div>
+    </div>
+    <p class="one">纯黑底、一屏一件事、超大白字，数字在说出来的那一刻落定，五十金带渐变和光晕。</p>
+    <div class="card-meta"><span>#32</span><span>·</span><span>暗场概念</span><span>·</span><span>基础</span><span class="b-go">看规格 →</span></div>
+  </div>
+</article>
+<article class="card" data-kind="style" data-key="aurora" data-fam="暗场概念" data-search="极光 aurora glass aurora 深海军蓝底上紫青粉光斑缓慢流动，毛玻璃卡片一层层浮上来，数值卡在高潮时描边发光。 ai · 产品 · 未来趋势 暗场概念 暗场概念 基础 ai 大模型 智能 未来 趋势 产品 app 数字化 算力 科技公司" data-featured="0" data-exec="0" data-local="0" data-enh="0" tabindex="0" role="button" aria-label="极光 · 基础">
+  <div class="preview style-preview fam-暗场概念" style="--bg:#070B1E;--fg:#2EE6D6;--a1:#7B5CFF;--a2:#FF5EAE">
+    <div class="pv-noise"></div><div class="pv-frame"></div>
+    <div class="pv-kicker">暗场概念 · 基础</div>
+    <div class="pv-num">33</div>
+    <div class="pv-art"><i></i><i></i><i></i></div>
+    <div class="pv-name">极光</div>
+    <div class="pv-en">AURORA GLASS</div>
+    <div class="pv-stamp">极</div>
+  </div>
+  <div class="card-body">
+    <div class="card-top">
+      <div><h3>极光</h3><div class="en">AURORA GLASS</div></div>
+      <div><span class="badge b-exec">规格</span></div>
+    </div>
+    <p class="one">深海军蓝底上紫青粉光斑缓慢流动，毛玻璃卡片一层层浮上来，数值卡在高潮时描边发光。</p>
+    <div class="card-meta"><span>#33</span><span>·</span><span>暗场概念</span><span>·</span><span>基础</span><span class="b-go">看规格 →</span></div>
+  </div>
+</article>
+<article class="card" data-kind="style" data-key="vapor" data-fam="明亮流行" data-search="蒸汽波 vaporwave vapor 落日渐变天空、条纹太阳、滚动的霓虹网格地面、铬金属字；「没人动」vhs 跟踪错位；play 和计时。 80/90 年代 · 怀旧 · 互联网文化 明亮流行 明亮流行 基础 80年代 90年代 怀旧 录像带 vhs 迪斯科 复古 千禧 城市流行 磁带 随身听" data-featured="0" data-exec="0" data-local="0" data-enh="0" tabindex="0" role="button" aria-label="蒸汽波 · 基础">
+  <div class="preview style-preview fam-明亮流行" style="--bg:#1A0B3D;--fg:#FFB86B;--a1:#FF6AD5;--a2:#FF4FD8">
+    <div class="pv-noise"></div><div class="pv-frame"></div>
+    <div class="pv-kicker">明亮流行 · 基础</div>
+    <div class="pv-num">35</div>
+    <div class="pv-art"><i></i><i></i><i></i></div>
+    <div class="pv-name">蒸汽波</div>
+    <div class="pv-en">VAPORWAVE</div>
+    <div class="pv-stamp">蒸</div>
+  </div>
+  <div class="card-body">
+    <div class="card-top">
+      <div><h3>蒸汽波</h3><div class="en">VAPORWAVE</div></div>
+      <div><span class="badge b-exec">规格</span></div>
+    </div>
+    <p class="one">落日渐变天空、条纹太阳、滚动的霓虹网格地面、铬金属字；「没人动」VHS 跟踪错位；PLAY 和计时。</p>
+    <div class="card-meta"><span>#35</span><span>·</span><span>明亮流行</span><span>·</span><span>基础</span><span class="b-go">看规格 →</span></div>
+  </div>
+</article>
+<article class="card" data-kind="style" data-key="scroll" data-fam="东方" data-search="长卷 handscroll scroll 木轴从右往左展开工笔绢本长卷，题签竖排贴上，画卷继续往左卷动，放大镜推到人物局部。 一条时间线 · 城市生活 · 东亚史 东方 东方 增强 清明上河图 长卷 市井 街市 城市生活 汴京 长安城 一路 沿途 全景 风俗画 古代城市" data-featured="0" data-exec="0" data-local="0" data-enh="1" tabindex="0" role="button" aria-label="长卷 · 增强">
+  <div class="preview style-preview fam-东方" style="--bg:#D8C8A4;--fg:#9E2B1F;--a1:#B0261C;--a2:#B0261C">
+    <div class="pv-noise"></div><div class="pv-frame"></div>
+    <div class="pv-kicker">东方 · 增强</div>
+    <div class="pv-num">36</div>
+    <div class="pv-art"><i></i><i></i><i></i></div>
+    <div class="pv-name">长卷</div>
+    <div class="pv-en">HANDSCROLL</div>
+    <div class="pv-stamp">长</div>
+  </div>
+  <div class="card-body">
+    <div class="card-top">
+      <div><h3>长卷</h3><div class="en">HANDSCROLL</div></div>
+      <div><span class="badge b-enh">增强</span></div>
+    </div>
+    <p class="one">木轴从右往左展开工笔绢本长卷，题签竖排贴上，画卷继续往左卷动，放大镜推到人物局部。</p>
+    <div class="card-meta"><span>#36</span><span>·</span><span>东方</span><span>·</span><span>增强</span><span class="b-go">看规格 →</span></div>
+  </div>
+</article>
+<article class="card" data-kind="style" data-key="copper" data-fam="图解与设计" data-search="铜版博物 copperplate copper 45° 排线把灰度铜版一道道刻出来，淡彩晚一拍渗进去，左页铜版体图注逐条出现，高潮翻到标本页并编号。 动植物 · 博物学 · 器物与发明 图解与设计 图解与设计 增强 博物 动物 植物 物种 标本 鸟类 昆虫 达尔文 百科全书 器物 图谱 解剖" data-featured="0" data-exec="0" data-local="0" data-enh="1" tabindex="0" role="button" aria-label="铜版博物 · 增强">
+  <div class="preview style-preview fam-图解与设计" style="--bg:#EFE6D2;--fg:#3A2E22;--a1:#7A1E14;--a2:#7A1E14">
+    <div class="pv-noise"></div><div class="pv-frame"></div>
+    <div class="pv-kicker">图解与设计 · 增强</div>
+    <div class="pv-num">37</div>
+    <div class="pv-art"><i></i><i></i><i></i></div>
+    <div class="pv-name">铜版博物</div>
+    <div class="pv-en">COPPERPLATE</div>
+    <div class="pv-stamp">铜</div>
+  </div>
+  <div class="card-body">
+    <div class="card-top">
+      <div><h3>铜版博物</h3><div class="en">COPPERPLATE</div></div>
+      <div><span class="badge b-enh">增强</span></div>
+    </div>
+    <p class="one">45° 排线把灰度铜版一道道刻出来，淡彩晚一拍渗进去，左页铜版体图注逐条出现，高潮翻到标本页并编号。</p>
+    <div class="card-meta"><span>#37</span><span>·</span><span>图解与设计</span><span>·</span><span>增强</span><span class="b-go">看规格 →</span></div>
+  </div>
+</article>
+<article class="card" data-kind="style" data-key="farm" data-fam="游戏" data-search="田园像素 cozy farm farm 春天的农场村庄像素画，木框 hud 里时钟按 10 分钟跳、金币在涨，羊皮纸对话框配像素头像，村民冒「…」，主角把东西举过头顶。 农业 · 生活经营 · 游戏化讲解（星露谷式） 游戏 游戏 基础 种田 农业 农民 粮食 庄稼 农场 乡村 田园 经营 星露谷 春耕 收成 养殖" data-featured="0" data-exec="0" data-local="0" data-enh="0" tabindex="0" role="button" aria-label="田园像素 · 基础">
+  <div class="preview style-preview fam-游戏" style="--bg:#6DB54A;--fg:#4A2A12;--a1:#5C3317;--a2:#5C3317">
+    <div class="pv-noise"></div><div class="pv-frame"></div>
+    <div class="pv-kicker">游戏 · 基础</div>
+    <div class="pv-num">38</div>
+    <div class="pv-art"><i></i><i></i><i></i></div>
+    <div class="pv-name">田园像素</div>
+    <div class="pv-en">COZY FARM</div>
+    <div class="pv-stamp">田</div>
+  </div>
+  <div class="card-body">
+    <div class="card-top">
+      <div><h3>田园像素</h3><div class="en">COZY FARM</div></div>
+      <div><span class="badge b-exec">规格</span></div>
+    </div>
+    <p class="one">春天的农场村庄像素画，木框 HUD 里时钟按 10 分钟跳、金币在涨，羊皮纸对话框配像素头像，村民冒「…」，主角把东西举过头顶。</p>
+    <div class="card-meta"><span>#38</span><span>·</span><span>游戏</span><span>·</span><span>基础</span><span class="b-go">看规格 →</span></div>
+  </div>
+</article>
+<article class="card" data-kind="style" data-key="clay" data-fam="明亮流行" data-search="黏土卡哇伊 clay kawaii clay 粉色奶油底，黏土城门和豆豆村民都有小脸，出场挤压回弹，「没人动」豆豆发抖冒汗，五十金大黏土金币砸下来。 儿童科普 · 萌宠 · 轻松冷知识 明亮流行 明亮流行 基础 小朋友 儿童 孩子 萌宠 猫咪 狗狗 可爱 幼儿 动物园 童年 玩具 零食" data-featured="0" data-exec="0" data-local="0" data-enh="0" tabindex="0" role="button" aria-label="黏土卡哇伊 · 基础">
+  <div class="preview style-preview fam-明亮流行" style="--bg:#FFD9E6;--fg:#3B2430;--a1:#E05A8A;--a2:#E05A8A">
+    <div class="pv-noise"></div><div class="pv-frame"></div>
+    <div class="pv-kicker">明亮流行 · 基础</div>
+    <div class="pv-num">39</div>
+    <div class="pv-art"><i></i><i></i><i></i></div>
+    <div class="pv-name">黏土卡哇伊</div>
+    <div class="pv-en">CLAY KAWAII</div>
+    <div class="pv-stamp">黏</div>
+  </div>
+  <div class="card-body">
+    <div class="card-top">
+      <div><h3>黏土卡哇伊</h3><div class="en">CLAY KAWAII</div></div>
+      <div><span class="badge b-exec">规格</span></div>
+    </div>
+    <p class="one">粉色奶油底，黏土城门和豆豆村民都有小脸，出场挤压回弹，「没人动」豆豆发抖冒汗，五十金大黏土金币砸下来。</p>
+    <div class="card-meta"><span>#39</span><span>·</span><span>明亮流行</span><span>·</span><span>基础</span><span class="b-go">看规格 →</span></div>
+  </div>
+</article>
+<article class="card" data-kind="style" data-key="deco" data-fam="暗场概念" data-search="装饰艺术金线 art deco deco 黑底，金线从中轴向两侧对称画出阶梯塔楼，顶部扇形放射线打开，数字在金框嵌板里，五十金嵌板填金。 奢侈品 · 金融史 · 20 年代 · 建筑 暗场概念 暗场概念 基础 奢侈品 黄金 金融 华尔街 大萧条 爵士 盖茨比 建筑 摩天楼 珠宝 酒店 上流" data-featured="0" data-exec="0" data-local="0" data-enh="0" tabindex="0" role="button" aria-label="装饰艺术金线 · 基础">
+  <div class="preview style-preview fam-暗场概念" style="--bg:#0D0C0A;--fg:#F7E39A;--a1:#D4AF37;--a2:#F3E2A9">
+    <div class="pv-noise"></div><div class="pv-frame"></div>
+    <div class="pv-kicker">暗场概念 · 基础</div>
+    <div class="pv-num">40</div>
+    <div class="pv-art"><i></i><i></i><i></i></div>
+    <div class="pv-name">装饰艺术金线</div>
+    <div class="pv-en">ART DECO</div>
+    <div class="pv-stamp">装</div>
+  </div>
+  <div class="card-body">
+    <div class="card-top">
+      <div><h3>装饰艺术金线</h3><div class="en">ART DECO</div></div>
+      <div><span class="badge b-exec">规格</span></div>
+    </div>
+    <p class="one">黑底，金线从中轴向两侧对称画出阶梯塔楼，顶部扇形放射线打开，数字在金框嵌板里，五十金嵌板填金。</p>
+    <div class="card-meta"><span>#40</span><span>·</span><span>暗场概念</span><span>·</span><span>基础</span><span class="b-go">看规格 →</span></div>
+  </div>
+</article>
+<article class="card" data-kind="style" data-key="poster" data-fam="印刷与纸" data-search="国家公园海报 park poster poster 米色纸限定 5 色平涂，天空、远山、近山、城门、题字一版版从下往上套印，徽章写赏金，五十金太阳升起。 地理 · 自然 · 旅行 · 城市 印刷与纸 印刷与纸 基础 地理 山川 国家公园 旅行 旅游 风景 自然 城市 地图 名山 河流 气候 黄山" data-featured="0" data-exec="0" data-local="0" data-enh="0" tabindex="0" role="button" aria-label="国家公园海报 · 基础">
+  <div class="preview style-preview fam-印刷与纸" style="--bg:#F3E6C4;--fg:#2B2B2B;--a1:#D9682B;--a2:#2F6B6B">
+    <div class="pv-noise"></div><div class="pv-frame"></div>
+    <div class="pv-kicker">印刷与纸 · 基础</div>
+    <div class="pv-num">41</div>
+    <div class="pv-art"><i></i><i></i><i></i></div>
+    <div class="pv-name">国家公园海报</div>
+    <div class="pv-en">PARK POSTER</div>
+    <div class="pv-stamp">国</div>
+  </div>
+  <div class="card-body">
+    <div class="card-top">
+      <div><h3>国家公园海报</h3><div class="en">PARK POSTER</div></div>
+      <div><span class="badge b-exec">规格</span></div>
+    </div>
+    <p class="one">米色纸限定 5 色平涂，天空、远山、近山、城门、题字一版版从下往上套印，徽章写赏金，五十金太阳升起。</p>
+    <div class="card-meta"><span>#41</span><span>·</span><span>印刷与纸</span><span>·</span><span>基础</span><span class="b-go">看规格 →</span></div>
+  </div>
+</article>
+<article class="card" data-kind="style" data-key="lighttable" data-fam="剪辑与纪实" data-search="档案灯台 light table lighttable 暗房里一张冷光灯台，竹简、胶片条、现场照片摊在上面，放大镜依次滑到关键字，红色油性笔圈住。 考古 · 文物 · 史料细读 剪辑与纪实 剪辑与纪实 基础 考古 文物 竹简 出土 原件 档案 史料 考证 博物馆 甲骨文 碑文 古籍 竹书" data-featured="0" data-exec="0" data-local="0" data-enh="0" tabindex="0" role="button" aria-label="档案灯台 · 基础">
+  <div class="preview style-preview fam-剪辑与纪实" style="--bg:#0A0D14;--fg:#F4F9FF;--a1:#DCEBFA;--a2:#B98A50">
+    <div class="pv-noise"></div><div class="pv-frame"></div>
+    <div class="pv-kicker">剪辑与纪实 · 基础</div>
+    <div class="pv-num">42</div>
+    <div class="pv-art"><i></i><i></i><i></i></div>
+    <div class="pv-name">档案灯台</div>
+    <div class="pv-en">LIGHT TABLE</div>
+    <div class="pv-stamp">档</div>
+  </div>
+  <div class="card-body">
+    <div class="card-top">
+      <div><h3>档案灯台</h3><div class="en">LIGHT TABLE</div></div>
+      <div><span class="badge b-exec">规格</span></div>
+    </div>
+    <p class="one">暗房里一张冷光灯台，竹简、胶片条、现场照片摊在上面，放大镜依次滑到关键字，红色油性笔圈住。</p>
+    <div class="card-meta"><span>#42</span><span>·</span><span>剪辑与纪实</span><span>·</span><span>基础</span><span class="b-go">看规格 →</span></div>
+  </div>
+</article>
+<article class="card" data-kind="style" data-key="tvnews" data-fam="剪辑与纪实" data-search="电视新闻包装 tv news tvnews 蓝色演播室底、虚构台标「vibe 新闻 · 直播」、画中画现场、两层下方标题条、底部滚动字幕，五十金红色「突发」横幅。 热点 · 时事 · 事件播报（虚构台名） 剪辑与纪实 剪辑与纪实 基础 新闻 突发 直播 现场 报道 快讯 事件 通报 发布会 时事 头条 播报" data-featured="0" data-exec="0" data-local="0" data-enh="0" tabindex="0" role="button" aria-label="电视新闻包装 · 基础">
+  <div class="preview style-preview fam-剪辑与纪实" style="--bg:#06173A;--fg:#FFFFFF;--a1:#E8202A;--a2:#0B3A7A">
+    <div class="pv-noise"></div><div class="pv-frame"></div>
+    <div class="pv-kicker">剪辑与纪实 · 基础</div>
+    <div class="pv-num">43</div>
+    <div class="pv-art"><i></i><i></i><i></i></div>
+    <div class="pv-name">电视新闻包装</div>
+    <div class="pv-en">TV NEWS</div>
+    <div class="pv-stamp">电</div>
+  </div>
+  <div class="card-body">
+    <div class="card-top">
+      <div><h3>电视新闻包装</h3><div class="en">TV NEWS</div></div>
+      <div><span class="badge b-exec">规格</span></div>
+    </div>
+    <p class="one">蓝色演播室底、虚构台标「VIBE 新闻 · 直播」、画中画现场、两层下方标题条、底部滚动字幕，五十金红色「突发」横幅。</p>
+    <div class="card-meta"><span>#43</span><span>·</span><span>剪辑与纪实</span><span>·</span><span>基础</span><span class="b-go">看规格 →</span></div>
+  </div>
+</article>
+<article class="card" data-kind="style" data-key="sketch" data-fam="图解与设计" data-search="手绘过程 hand-drawn process sketch 一只捏着铅笔的手一路画给你看：铅笔起稿 → 墨线描出 → 马克笔来回涂色 → 手写字，镜头跟着手走，最后拉远看全图。 讲原理 · 讲过程 · 一步步画给你看 图解与设计 图解与设计 基础 手绘 画给你看 白板 过程 步骤 原理图 怎么做到的 一步步 流程 图解 简笔画 示意图 动手" data-featured="0" data-exec="0" data-local="0" data-enh="0" tabindex="0" role="button" aria-label="手绘过程 · 基础">
+  <div class="preview style-preview fam-图解与设计" style="--bg:#FBF8F2;--fg:#23201C;--a1:#D7392B;--a2:#E46A4A">
+    <div class="pv-noise"></div><div class="pv-frame"></div>
+    <div class="pv-kicker">图解与设计 · 基础</div>
+    <div class="pv-num">44</div>
+    <div class="pv-art"><i></i><i></i><i></i></div>
+    <div class="pv-name">手绘过程</div>
+    <div class="pv-en">HAND-DRAWN PROCESS</div>
+    <div class="pv-stamp">手</div>
+  </div>
+  <div class="card-body">
+    <div class="card-top">
+      <div><h3>手绘过程</h3><div class="en">HAND-DRAWN PROCESS</div></div>
+      <div><span class="badge b-exec">规格</span></div>
+    </div>
+    <p class="one">一只捏着铅笔的手一路画给你看：铅笔起稿 → 墨线描出 → 马克笔来回涂色 → 手写字，镜头跟着手走，最后拉远看全图。</p>
+    <div class="card-meta"><span>#44</span><span>·</span><span>图解与设计</span><span>·</span><span>基础</span><span class="b-go">看规格 →</span></div>
+  </div>
+</article>
+<article class="card" data-kind="style" data-key="morph" data-fam="图解与设计" data-search="形变动画 morph morph 一个形状连续变成下一个概念——圆变细胞、细胞变漏斗、漏斗变人形；形变本身就是论证，不靠旁白解释。 概念解释 · 过程 · 转化 · 对比 图解与设计 图解与设计 基础 形变 变形 morph 过渡 连续 转化 形状 概念" data-featured="0" data-exec="0" data-local="1" data-enh="0" tabindex="0" role="button" aria-label="形变动画 · 基础">
+  <div class="preview style-preview fam-图解与设计" style="--bg:#0E1116;--fg:#F2EFE6;--a1:#5AD1C8;--a2:#D95D4F">
+    <div class="pv-noise"></div><div class="pv-frame"></div>
+    <div class="pv-kicker">图解与设计 · 基础</div>
+    <div class="pv-num">45</div>
+    <div class="pv-art"><i></i><i></i><i></i></div>
+    <div class="pv-name">形变动画</div>
+    <div class="pv-en">MORPH</div>
+    <div class="pv-stamp">形</div>
+  </div>
+  <div class="card-body">
+    <div class="card-top">
+      <div><h3>形变动画</h3><div class="en">MORPH</div></div>
+      <div><span class="badge b-local">新增</span></div>
+    </div>
+    <p class="one">一个形状连续变成下一个概念——圆变细胞、细胞变漏斗、漏斗变人形；形变本身就是论证，不靠旁白解释。</p>
+    <div class="card-meta"><span>#45</span><span>·</span><span>图解与设计</span><span>·</span><span>基础</span><span class="b-go">看规格 →</span></div>
+  </div>
+</article>
+<article class="card" data-kind="style" data-key="render3d" data-fam="电影感" data-search="3d 渲染 render 3d render3d 棚拍光下的真实材质物体慢速环绕，字落在物体旁边；观众先相信物体是真的，再听你讲原理。 产品 · 结构 · 空间 · 技术原理 电影感 电影感 增强 3d 渲染 产品 材质 棚拍 环绕 空间 结构" data-featured="0" data-exec="0" data-local="1" data-enh="1" tabindex="0" role="button" aria-label="3D 渲染 · 增强">
+  <div class="preview style-preview fam-电影感" style="--bg:#0B0D10;--fg:#F4EFE6;--a1:#B87333;--a2:#6FD3E0">
+    <div class="pv-noise"></div><div class="pv-frame"></div>
+    <div class="pv-kicker">电影感 · 增强</div>
+    <div class="pv-num">46</div>
+    <div class="pv-art"><i></i><i></i><i></i></div>
+    <div class="pv-name">3D 渲染</div>
+    <div class="pv-en">RENDER 3D</div>
+    <div class="pv-stamp">3</div>
+  </div>
+  <div class="card-body">
+    <div class="card-top">
+      <div><h3>3D 渲染</h3><div class="en">RENDER 3D</div></div>
+      <div><span class="badge b-local">新增</span><span class="badge b-enh">增强</span></div>
+    </div>
+    <p class="one">棚拍光下的真实材质物体慢速环绕，字落在物体旁边；观众先相信物体是真的，再听你讲原理。</p>
+    <div class="card-meta"><span>#46</span><span>·</span><span>电影感</span><span>·</span><span>增强</span><span class="b-go">看规格 →</span></div>
+  </div>
+</article></div>
+  </section>
+
+  <footer class="footer">
+    <p>预览是按 STYLE.md 的配色 / 字体 / 动态生成的风格卡，不是成片。12 个剪映趋势是别名层，不复制 12 套新皮。上游 44 套的 still.jpg、style-wall.jpg 与样片属于作者演示素材，不在本仓库分发；HTML 图鉴里只给外链，不打包、不冒充原创。</p>
+    <div class="mark">VIBE KNOWLEDGE<br>STYLE ATLAS / 2026</div>
+  </footer>
+</div>
+
+<div class="backdrop" id="backdrop"></div>
+<aside class="detail" id="detail" aria-label="风格详情" aria-modal="true" role="dialog">
+  <div class="detail-inner"></div>
+</aside>
+<script>
+const STYLES = [{"key": "blackgold-chronicle", "no": 0, "name": "黑金编年", "en": "BLACK-GOLD CHRONICLE", "cat": "视觉系统", "fam": "暗场概念", "tier": "基础", "one": "深夜展厅里的一块证据墙——黑绒底、金色细线、宋体大字、朱红印章；画面像从档案里被一页页翻出来。", "fit": "科学史 · 机制 · 人物决策 · 数据复盘", "font": "中文 Noto Serif SC 300/400（标题可 600）；英文 Lora Italic。正文 80px，标题 112px，字幕 44px，英文副字幕 26px。", "motion": "克制：淡入 0.4–0.6s、字符错开 2–4 帧、线条描出 0.6–1.0s、数字滚动 0.8s。镜头 2–5% 慢推。", "signature": "顶部希腊回纹 + 左右页眉（年份 / 人物 / 著作 / 朱印），中央一句宋体大字，底部双语字幕。", "material": "黑绒底 + 金色细线（1–2px）+ 纸纹/颗粒 + 少量实拍或档案图（做旧、压暗）。不用卡通插画，不用 3D 塑料感。", "cannot": "金色细线 + 宋体 + 朱印这三件套；字幕必须可读；事实必须有出处。", "palette": ["#0b0a08", "#efe6cf", "#d4af37", "#a8322a"], "house": true, "local": true, "featured": true, "enhanced": false, "source_url": "", "style_path": "../styles/blackgold-chronicle/STYLE.md", "badges": [{"cls": "b-house", "text": "HOUSE"}, {"cls": "b-exec", "text": "可执行"}, {"cls": "b-featured", "text": "常用"}]}, {"key": "gufeng", "no": 1, "name": "古风", "en": "GUFENG", "cat": "视觉系统", "fam": "东方", "tier": "基础", "one": "夜色赭黑的城门与人群剪影，朱红印章和金色数字，像翻开一本暗调的历史绘本。", "fit": "历史事件 · 两难选择 · 古代制度", "font": "NotoSC 900 关键词；竖排古文用纸底 vquote；数字 Geist。", "motion": "慢推拉（每镜 8% 以内）、印章「啪」地砸下（1.6→1 缩放 0.18 秒）、数字滚动。", "signature": "朱红「没人动」印章砸在画面上；竖排古文逐字显出。", "material": "扁平剪纸剪影，三层景深（远天际线、中城门、近人群），基础档 SVG 手画；增强档换 Midjourney 电影感场景图（同色调）。", "cannot": "去掉剪影和三层景深（那就不是古风了，换 paper 或 investigation）", "palette": ["#140D0B", "#F3E6CC", "#D9472B", "#E2B45A"], "house": false, "local": false, "featured": true, "enhanced": false, "source_url": "https://github.com/andyhuo520/vibe-knowledge/blob/main/skills/vibe-knowledge/styles/gufeng/still.jpg", "style_path": "../styles/gufeng/STYLE.md", "badges": [{"cls": "b-featured", "text": "常用"}]}, {"key": "starfield", "no": 2, "name": "星空光点", "en": "STARFIELD", "cat": "视觉系统", "fam": "暗场概念", "tier": "基础", "one": "深蓝黑星空里，一颗金色光点是全片主角，概念变了，光点跟着变形。", "fit": "抽象概念 · 数学 · 信息 · 宇宙", "font": "宋体细字（Songti SC 300）做大字，Geist 英文小字配双语。", "motion": "光点缓慢游走、画线；数字细字淡入；节奏慢于其他风格，但不拖（每 2–3 秒一个变化）。", "signature": "金色光点从地平线升起，画出一条线（数轴 / 木头 / 时间线）。", "material": "画布星尘 + 发光的点和线，几乎没有具象画面。", "cannot": "去掉光点主角", "palette": ["#05070D", "#EEF0F6", "#F2C46D", "#8A90A3"], "house": false, "local": false, "featured": true, "enhanced": false, "source_url": "https://github.com/andyhuo520/vibe-knowledge/blob/main/skills/vibe-knowledge/styles/starfield/still.jpg", "style_path": "../styles/starfield/STYLE.md", "badges": [{"cls": "b-featured", "text": "常用"}]}, {"key": "darkgold", "no": 3, "name": "暗金线描", "en": "DARK GOLD", "cat": "视觉系统", "fam": "暗场概念", "tier": "基础", "one": "炭黑底上琥珀色发光线条一笔笔画出场景和小人，像会发光的手账。", "fit": "职场 · 心理 · 生活里的反常 · 痛点原理", "font": "NotoSC 900 关键词，数字大而粗。", "motion": "线条按笔画顺序画出（每笔 0.9 秒、相邻错开 0.18 秒），电量条增减。", "signature": "一个会变化的道具（电量条 / 4 格小黑板）贯穿全片。", "material": "SVG 描边线稿（stroke-dashoffset 画出来），带外发光；道具贯穿全片（电量条、小黑板）。", "cannot": "去掉线描和发光", "palette": ["#0B0A08", "#F4EAD6", "#F0B44C", "#FF6A3D"], "house": false, "local": false, "featured": true, "enhanced": false, "source_url": "https://github.com/andyhuo520/vibe-knowledge/blob/main/skills/vibe-knowledge/styles/darkgold/still.jpg", "style_path": "../styles/darkgold/STYLE.md", "badges": [{"cls": "b-featured", "text": "常用"}]}, {"key": "paper", "no": 4, "name": "水墨纸本", "en": "INK & PAPER", "cat": "视觉系统", "fam": "东方", "tier": "基础", "one": "宣纸底、晕染远山、一笔浓墨，宋体竖排配朱砂印。", "fit": "诗词 · 文学 · 文化 · 一条主线", "font": "宋体 700 竖排为主，横排说明用 NotoSC 小字。", "motion": "墨线由下往上写出、竖排文字逐列出现、印章盖下（1.8→1）。", "signature": "朱砂印章盖在画面上；竖排诗句逐字显出。", "material": "SVG：宣纸径向渐变 + feGaussianBlur 晕染远山 + feTurbulence 毛笔飞白 + 朱砂印章。", "cannot": "换成深色底", "palette": ["#f4eddc", "#2a2420", "#b23a2e", "#8f877a"], "house": false, "local": false, "featured": false, "enhanced": false, "source_url": "https://github.com/andyhuo520/vibe-knowledge/blob/main/skills/vibe-knowledge/styles/paper/still.jpg", "style_path": "../styles/paper/STYLE.md", "badges": [{"cls": "b-exec", "text": "规格"}]}, {"key": "pixel", "no": 5, "name": "像素", "en": "PIXEL", "cat": "视觉系统", "fam": "游戏", "tier": "基础", "one": "16-bit 游戏关卡：像素场景、关卡名、金币和 Boss。", "fit": "考试题型 · 方法论 · 闯关", "font": "等宽粗体 + 4px 硬阴影模拟像素字。", "motion": "按整像素移动、金币弹跳、Boss 被击中闪白；数字按格跳。", "signature": "「STAGE 1-1」关卡名 + 金币计数 + 最终 Boss 秘籍总表。", "material": "240×135 画布放大 8 倍（image-rendering:pixelated）；角色可用 pixel-mv 流程生成再像素化。", "cannot": "去掉游戏 UI 和关卡结构", "palette": ["#0b1026", "#ffd23f", "#d9472b", "#f2c14e"], "house": false, "local": false, "featured": false, "enhanced": false, "source_url": "https://github.com/andyhuo520/vibe-knowledge/blob/main/skills/vibe-knowledge/styles/pixel/still.jpg", "style_path": "../styles/pixel/STYLE.md", "badges": [{"cls": "b-exec", "text": "规格"}]}, {"key": "caption-news", "no": 6, "name": "字幕新闻", "en": "CAPTION NEWS", "cat": "剪辑与纪实", "fam": "剪辑与纪实", "tier": "基础", "one": "关掉声音也能看懂：超大字幕当主角，关键词压黄块，数字滚动，来源滑入。", "fit": "热点快讯 · 数据新闻 · 有反转的故事", "font": "NotoSC 900，字号 110–150，一屏一句。", "motion": "逐词弹入（错开 0.16 秒），黄块从左往右刷满；数字跳到位；来源标签横向滑入。", "signature": "关键词压黄块 + 旁边滑入来源标签。", "material": "真实或生成的现场画面压暗（brightness 0.38）当底；大字压在上面。", "cannot": "去掉超大字幕", "palette": ["#0b0b0c", "#ffffff", "#ffd600", "#e8202a"], "house": false, "local": false, "featured": false, "enhanced": false, "source_url": "https://github.com/andyhuo520/vibe-knowledge/blob/main/skills/vibe-knowledge/styles/caption-news/still.jpg", "style_path": "../styles/caption-news/STYLE.md", "badges": [{"cls": "b-exec", "text": "规格"}]}, {"key": "investigation", "no": 7, "name": "视觉调查", "en": "VISUAL INVESTIGATION", "cat": "剪辑与纪实", "fam": "剪辑与纪实", "tier": "基础", "one": "把史料原文、现场图、时间线摆在一起对照：划重点、画红圈、推近定格。", "fit": "史料考证 · 事件复盘 · 辟谣", "font": "原文用宋体（繁体照录原本），标注用等宽小字。", "motion": "荧光笔一笔扫过（0.35 秒）、红圈按笔顺画出（0.5 秒）、镜头推近到被标注的句子并定格。", "signature": "红圈圈住原文里的关键词 + 顶部时间线逐格点亮。", "material": "原文排成文献页（逐字等宽格，便于精确定位）、现场图拍立得、顶部时间线；增强档可用 GPT Image 2.5 生成书影底图（不带字，字由代码排）。", "cannot": "去掉原文和标注", "palette": ["#101114", "#EFE6D0", "#FF3B30"], "house": false, "local": false, "featured": true, "enhanced": false, "source_url": "https://github.com/andyhuo520/vibe-knowledge/blob/main/skills/vibe-knowledge/styles/investigation/still.jpg", "style_path": "../styles/investigation/STYLE.md", "badges": [{"cls": "b-featured", "text": "常用"}]}, {"key": "variety", "no": 8, "name": "综艺花字", "en": "VARIETY CAPTIONS", "cat": "明亮流行", "fam": "明亮流行", "tier": "基础", "one": "亮黄旋转放射底上，粗白描边加深色厚投影的花字一个个弹出来，贴纸、对话泡、金币雨。", "fit": "轻松科普 · 生活冷知识 · 年轻受众", "font": "NotoSC 900，字号 90–260；描边用 18 方向 text-shadow 环（不要用 -webkit-text-stroke，会吃字）", "motion": "eOutBack 弹入（0.3–0.35 秒）、贴纸上下漂浮、放射条纹慢转；高潮一次 5% 缩放顿挫 + 金币雨。", "signature": "「没人动……」对话泡 + 汗滴；数字变「50 金!!」时背景换色、爆炸星、金币雨。", "material": "纯色亮底 + 旋转放射条纹 + 白色圆点网；SVG 贴纸（白描边 + 深色厚投影）；SVG 对话泡。", "cannot": "去掉「弹」的节奏", "palette": ["#FFD23F", "#2B1B5A", "#FF3B5C", "#2D6BFF"], "house": false, "local": false, "featured": false, "enhanced": false, "source_url": "https://github.com/andyhuo520/vibe-knowledge/blob/main/skills/vibe-knowledge/styles/variety/still.jpg", "style_path": "../styles/variety/STYLE.md", "badges": [{"cls": "b-exec", "text": "规格"}]}, {"key": "memphis", "no": 9, "name": "孟菲斯波普", "en": "MEMPHIS POP", "cat": "明亮流行", "fam": "明亮流行", "tier": "基础", "one": "奶油底上漂着锯齿、圆点、三角，积木拼出的城门，硬投影大字，高潮变沃霍尔四色格。", "fit": "消费 · 潮流文化 · 设计史", "font": "数字 Geist 900（330px，字距 -12）；中文 NotoSC 900 放黑底标签里", "motion": "碎片错开弹入后各自漂、慢转；场景积木从下往上弹进；「没人动」时城门抖；高潮四色格错开 0.09 秒弹出。", "signature": "同一个「50」排成粉黄蓝青四色格（沃霍尔）。", "material": "平涂几何（锯齿线、点阵、空心三角、实心圆、斜纹圆）+ 粗黑描边 + 硬投影（不模糊）。", "cannot": "用渐变和柔和阴影", "palette": ["#FFF4E0", "#111111", "#FF5D8F", "#2E86DE"], "house": false, "local": false, "featured": false, "enhanced": false, "source_url": "https://github.com/andyhuo520/vibe-knowledge/blob/main/skills/vibe-knowledge/styles/memphis/still.jpg", "style_path": "../styles/memphis/STYLE.md", "badges": [{"cls": "b-exec", "text": "规格"}]}, {"key": "chalk", "no": 10, "name": "粉笔黑板", "en": "CHALKBOARD", "cat": "图解与设计", "fam": "图解与设计", "tier": "基础", "one": "墨绿黑板上粉笔一笔笔画出场景，字晚半拍写出来，圈重点、列算式，板书越积越多。", "fit": "公式 · 推导 · 物理 · 一步步讲清", "font": "楷体（Kaiti SC）700，字号 56–120", "motion": "线条 strokeDashoffset 画出；字用 clip-path 从左往右「写」出，比旁白晚 0.1–0.5 秒；圈注是一笔画的椭圆。", "signature": "「没人动」被粉色粉笔圈住，下一行写出算式「10 × 5 = 50 金」并双下划线。", "material": "墨绿径向渐变板 + 擦痕光斑 + 木槽和粉笔头；线条与字都过一个 SVG 粉笔滤镜（噪声挖孔 + 轻微位移）。", "cannot": "去掉粉笔颗粒滤镜", "palette": ["#1F4A42", "#EEECE3", "#F5D76E", "#F28B82"], "house": false, "local": false, "featured": true, "enhanced": false, "source_url": "https://github.com/andyhuo520/vibe-knowledge/blob/main/skills/vibe-knowledge/styles/chalk/still.jpg", "style_path": "../styles/chalk/STYLE.md", "badges": [{"cls": "b-featured", "text": "常用"}]}, {"key": "blueprint", "no": 11, "name": "蓝图专利图", "en": "BLUEPRINT", "cat": "图解与设计", "fam": "图解与设计", "tier": "基础", "one": "普鲁士蓝方格纸上，先构造线、再物体线、最后尺寸线，标号、图框、红铅笔批注。", "fit": "发明 · 古代机械 · 结构原理", "font": "GeistMono（标号、图签）+ 楷体（红铅笔手写批注）", "motion": "构造线淡入 → 物体线按顺序画出（错开 0.16 秒）→ 尺寸线和标号 → 图签逐字打出；数字变化用红线划掉旧值再写新值。", "signature": "木杆旁的尺寸线「三丈 ≈ 6.9 m」+ 红铅笔圈住木杆写「无人应募」。", "material": "#123F74 底 + 40px 细网格 + 200px 粗网格 + 图框；白线 SVG；右下角图签表格（FIG / SOURCE / REWARD / TAKERS）。", "cannot": "去掉构造线 → 物体线 → 尺寸的出图顺序", "palette": ["#123F74", "#EAF2FF", "#FF6B5B"], "house": false, "local": false, "featured": true, "enhanced": false, "source_url": "https://github.com/andyhuo520/vibe-knowledge/blob/main/skills/vibe-knowledge/styles/blueprint/still.jpg", "style_path": "../styles/blueprint/STYLE.md", "badges": [{"cls": "b-featured", "text": "常用"}]}, {"key": "isometric", "no": 12, "name": "等轴测剖面", "en": "ISOMETRIC", "cat": "图解与设计", "fam": "图解与设计", "tier": "基础", "one": "浅灰纸上的等轴测小城，只高亮正在讲的部件，四角读数，最后零件真的动起来。", "fit": "机制 · 流程 · 系统怎么运转", "font": "GeistMono 读数 + NotoSC 800 标签", "motion": "场景整体落位 → 路线虚线画出 → 只给当前部件上强调色 → 小人走过去时读数同步变化。", "signature": "一个人扛起木头沿路走向北门，右下角 PROGRESS 0% → 100%，左下 TAKERS 0 → 1。", "material": "纯代码 SVG 等轴测方块（顶面亮、两侧面两档暗）+ 画家排序；四角 HUD 读数（mono）。", "cannot": "用透视视角（会失去等轴测的「图解」感）", "palette": ["#EEF1F4", "#E12D39"], "house": false, "local": false, "featured": false, "enhanced": false, "source_url": "https://github.com/andyhuo520/vibe-knowledge/blob/main/skills/vibe-knowledge/styles/isometric/still.jpg", "style_path": "../styles/isometric/STYLE.md", "badges": [{"cls": "b-exec", "text": "规格"}]}, {"key": "swiss", "no": 13, "name": "瑞士网格动态字", "en": "SWISS KINETIC", "cat": "图解与设计", "fam": "图解与设计", "tier": "基础", "one": "米白底 12 栏网格，超大黑字压在栏线上，红色色块推拉；字在重音砸进来，退场比进场快。", "fit": "观点 · 数据 · 金句（字就是画面）", "font": "Helvetica Neue / Geist 900，主字 200–600px，字距 -3%；小字 22–24px 做页眉", "motion": "遮罩上滑进场（eOutQuint 0.36 秒）、加速下滑退场（0.16 秒）；红块从右推入、推出；数字替换用上下遮罩。", "signature": "巨大的「10」占半屏，红块推入竖排「没人动」，然后「10」被「50」顶掉，右侧砸下「×5」。", "material": "#F2F1EC 底 + 12 栏淡红栏线 + 黑色粗横线；遮罩上滑的大字；整块红色色块。", "cannot": "用衬线体或手写体", "palette": ["#f2f1ec", "#111111", "#e3001b", "#111111"], "house": false, "local": false, "featured": true, "enhanced": false, "source_url": "https://github.com/andyhuo520/vibe-knowledge/blob/main/skills/vibe-knowledge/styles/swiss/still.jpg", "style_path": "../styles/swiss/STYLE.md", "badges": [{"cls": "b-featured", "text": "常用"}]}, {"key": "riso", "no": 14, "name": "孔版印刷", "en": "RISOGRAPH", "cat": "印刷与纸", "fam": "印刷与纸", "tier": "基础", "one": "米色纸上荧光粉和蓝两色叠印出紫、半调网点，8 帧/秒定格，套色错位，高潮那一下对准版。", "fit": "文化 · 艺术 · 小众冷知识", "font": "Geist 900 大数字 + NotoSC 900", "motion": "时间量化到 8 帧/秒（定格动画感）；每块版独立轻微错位抖动；元素按 4 档阶梯长出；高潮 0.12 秒内错位归零。", "signature": "四角的粉、蓝套准十字在「五十金」那一刻重合。", "material": "三块版（黄 / 粉 / 蓝）各自 mix-blend-mode: multiply；半调网点用 radial-gradient；纸纹噪声叠加；四角套准标记。", "cannot": "去掉叠印（multiply）", "palette": ["#F4EFE4", "#0078BF", "#FF48B0"], "house": false, "local": false, "featured": false, "enhanced": false, "source_url": "https://github.com/andyhuo520/vibe-knowledge/blob/main/skills/vibe-knowledge/styles/riso/still.jpg", "style_path": "../styles/riso/STYLE.md", "badges": [{"cls": "b-exec", "text": "规格"}]}, {"key": "darkmath", "no": 15, "name": "深色数学", "en": "DARK MATH", "cat": "暗场概念", "fam": "暗场概念", "tier": "基础", "one": "近黑底只放正在讲的东西，木头这条线直接变成数轴，金点滑过去，×5 的弧箭头；问题先写在最上面。", "fit": "数学 · 统计 · AI（一个对象变成下一个）", "font": "宋体（问题、标签）+ GeistMono（刻度）+ Geist（计数）", "motion": "同一根线绕中心旋转并拉长变成数轴；刻度错开淡入；点沿数轴插值滑动；弧箭头 strokeDashoffset 画出。", "signature": "竖着的「一根木头」旋转成 0–50 的数轴，金点从 10 滑到 50，上方画出「× 5」弧。", "material": "#0F1014 底 + SVG 线条 / 点 / 弧箭头；宋体标题；mono 刻度。", "cannot": "频繁硬切（失去形变接力）", "palette": ["#0F1014", "#ECECEC", "#58C4DD", "#F4D35E"], "house": false, "local": false, "featured": false, "enhanced": false, "source_url": "https://github.com/andyhuo520/vibe-knowledge/blob/main/skills/vibe-knowledge/styles/darkmath/still.jpg", "style_path": "../styles/darkmath/STYLE.md", "badges": [{"cls": "b-exec", "text": "规格"}]}, {"key": "dunhuang", "no": 16, "name": "敦煌壁画", "en": "DUNHUANG MURAL", "cat": "东方", "fam": "东方", "tier": "增强", "one": "一层灰泥一块块剥落露出壁画，第二幅从另一侧剥出来，金箔字流光，榜题框。", "fit": "丝路 · 佛教史 · 中外交流", "font": "宋体 900 竖排；金箔字用流动的线性渐变 background-clip:text；数字放进深色「榜题」框", "motion": "灰泥从主体处向外剥 1.5 秒后整层淡出；高潮第二幅壁画按格从另一侧剥出 0.55 秒；金箔字流光循环。", "signature": "灰泥碎块一片片掉下，露出城门和人群；「五十金」金箔字立在榜题框里。", "material": "增强档：2 张 mj-v8.2 壁画（土红底、石绿、青金、金箔、龟裂剥落）。代码：离屏灰泥层（噪点纹理）+ 144 块不规则多边形按距离排序剥落（destination-out）+ 剥口描边。", "cannot": "字用现代无衬线体", "palette": ["#8e2f1e", "#fff1b8", "#e3cfae", "#2f6b5e"], "house": false, "local": false, "featured": false, "enhanced": true, "source_url": "https://github.com/andyhuo520/vibe-knowledge/blob/main/skills/vibe-knowledge/styles/dunhuang/still.jpg", "style_path": "../styles/dunhuang/STYLE.md", "badges": [{"cls": "b-enh", "text": "增强"}]}, {"key": "qinghua", "no": 17, "name": "青花", "en": "BLUE & WHITE", "cat": "东方", "fam": "东方", "tier": "增强", "one": "白瓷底上钴蓝像墨滴进水里一样从一点晕开成画，钴蓝楷书先糊后清，青花印章。", "fit": "器物 · 海上丝路 · 明清文化", "font": "楷体 900 竖排，钴蓝；印章用方框楷体", "motion": "第一幅 1.6 秒从中心晕开；高潮第二幅从人物处晕开 0.9 秒盖过；字 0.45 秒由糊变清。", "signature": "钴蓝从城门处晕开铺满画面，「赏十金」从模糊的蓝慢慢凝成楷书。", "material": "增强档：2 张 mj-v8.2 平面青花整幅画。代码：CSS radial mask 从关键物（木杆 / 扛木人）往外扩，字用 blur 10 → 0 的「晕开」进场。", "cannot": "出现第二种颜色", "palette": ["#F7F6F1", "#1C3F94", "#8FB8E8", "#14264F"], "house": false, "local": false, "featured": false, "enhanced": true, "source_url": "https://github.com/andyhuo520/vibe-knowledge/blob/main/skills/vibe-knowledge/styles/qinghua/still.jpg", "style_path": "../styles/qinghua/STYLE.md", "badges": [{"cls": "b-enh", "text": "增强"}]}, {"key": "woodcut", "no": 18, "name": "木刻", "en": "WOODCUT", "cat": "东方", "fam": "东方", "tier": "增强", "one": "黑白版画一刀一刀刻出来，刀痕方向跟着画面斜线，红色木刻印压字，高潮硬切第二版并顿一下。", "fit": "变法 · 起义 · 硬核历史转折", "font": "宋体 900 竖排，放在实心色块里反白", "motion": "刀痕楔形逐道生长（0.12 秒一道，70% 斜向）；字块盖章式 1.5 → 1 缩放；高潮硬切第二版，1.1 → 1.02 顿一下。", "signature": "画面被一道道刀痕刻出来；「五十金」红块盖在扛木人旁边。", "material": "增强档：2 张 mj-v8.2 黑白木刻。代码：340 道楔形刀痕按时间累积成 clip 路径，1.3 秒后整版显出；字放红 / 黑实心块里。", "cannot": "加彩色", "palette": ["#EFE6D2", "#141210", "#C8102E"], "house": false, "local": false, "featured": false, "enhanced": true, "source_url": "https://github.com/andyhuo520/vibe-knowledge/blob/main/skills/vibe-knowledge/styles/woodcut/still.jpg", "style_path": "../styles/woodcut/STYLE.md", "badges": [{"cls": "b-enh", "text": "增强"}]}, {"key": "collage", "no": 19, "name": "半调拼贴", "en": "HALFTONE COLLAGE", "cat": "印刷与纸", "fam": "印刷与纸", "tier": "增强", "one": "生图拆成「底 + 主体」两层，主体纸片拍下来，胶带、纸条、半调大数字、红印章，整页推走换下一页。", "fit": "社会 · 经济 · 历史机制（Vox 式）", "font": "Geist 900 半调大数字 + NotoSC 900 纸条字", "motion": "slap（1.18 → 1 + 旋转回正 0.22 秒）、slide（eOutQuint 0.3 秒）、胶带从屏外滑入；高潮整页 page-push 0.35 秒，新主体从下弹上来。", "signature": "城门纸片「啪」地拍下来、被胶带粘住；「10」是红色半调网点字。", "material": "增强档：2 张 mj-v8.2 拼贴整图 → Vision 前景分割拆出主体层 → 背景补洞（青纸区用纯色 + 噪声，复杂区用 inpaint）。代码：撕边纸条（锯齿 clip-path）、胶带、半调网点大数字（background-clip:text）、印章。", "cannot": "字幕和数字画进生图里", "palette": ["#E9A85A", "#1D1A16"], "house": false, "local": false, "featured": false, "enhanced": true, "source_url": "https://github.com/andyhuo520/vibe-knowledge/blob/main/skills/vibe-knowledge/styles/collage/still.jpg", "style_path": "../styles/collage/STYLE.md", "badges": [{"cls": "b-enh", "text": "增强"}]}, {"key": "neon", "no": 20, "name": "霓虹赛博", "en": "NEON CYBER", "cat": "暗场概念", "fam": "暗场概念", "tier": "基础", "one": "雨夜深紫底，霓虹灯管一节节闪着点亮，招牌字通电，「没人动」故障错位，高潮电流暴涨加扫描线。", "fit": "科技 · 互联网 · 未来 · 赛博文化", "font": "NotoSC 800，text-shadow 四层同色发光；读数 GeistMono", "motion": "灯管按段「闪三下再亮」（0.35 秒内 30 帧/秒随机开关）；故障 24 帧/秒随机位移 + 切片 0.45 秒后归位；高潮亮度冲高 + 扫描线从上扫到下。", "signature": "「赏 10 金」招牌通电闪亮，「没人动」RGB 错位抖一下，下方闪 ERR · NO TAKERS。", "material": "深紫径向底 + canvas 雨丝 + SVG 灯管（多层 drop-shadow 发光）+ 扫描线遮罩；故障字用三层 screen 叠加错位。", "cannot": "改成亮底", "palette": ["#05040B", "#FFF2FC", "#00F0FF", "#FF2BD6"], "house": false, "local": false, "featured": false, "enhanced": false, "source_url": "https://github.com/andyhuo520/vibe-knowledge/blob/main/skills/vibe-knowledge/styles/neon/still.jpg", "style_path": "../styles/neon/STYLE.md", "badges": [{"cls": "b-exec", "text": "规格"}]}, {"key": "minimal", "no": 21, "name": "留白极简", "en": "MINIMAL ZEN", "cat": "东方", "fam": "东方", "tier": "基础", "one": "暖白纸上一笔墨圈，圈里一次只放一个字，底下一行小字，大片留白。", "fit": "哲学 · 汉字 · 一个概念讲透", "font": "宋体 600，单字 200–250px；小字宋体 44px 字距 18", "motion": "圆相 1.1 秒一笔画完；字 0.22 秒由糊变清进场、0.12 秒退场；全程 3% 极慢推近。", "signature": "圆相里依次出现「木」「十」「无」「五十」，最后右下角落一枚朱红小印「信」。", "material": "#F4F1EA 纸底；SVG 一笔圆相（墨色 16px 圆头）；宋体单字居中。", "cannot": "加第二种强调色", "palette": ["#F4F1EA", "#2A2622", "#6E675C", "#B23A2E"], "house": false, "local": false, "featured": true, "enhanced": false, "source_url": "https://github.com/andyhuo520/vibe-knowledge/blob/main/skills/vibe-knowledge/styles/minimal/still.jpg", "style_path": "../styles/minimal/STYLE.md", "badges": [{"cls": "b-featured", "text": "常用"}]}, {"key": "desktop", "no": 22, "name": "复古桌面", "en": "RETRO DESKTOP", "cat": "剪辑与纪实", "fam": "剪辑与纪实", "tier": "基础", "one": "1-bit 灰点阵桌面，黑白窗口和对话框，光标就是视线，最后把「木头」图标拖进北门文件夹。", "fit": "电脑史 · 互联网往事 · 操作过程", "font": "GeistMono 菜单栏 + NotoSC 粗体正文", "motion": "开窗缩放框 0.22 秒；正文 16 字/秒打字；光标缓动移到按钮；等待时变沙漏；按钮按下反色 0.15 秒；拖图标进文件夹，文件夹闪两下。", "signature": "「⚠ 悬赏已更新：赏金 → 50 金」对话框弹出，光标点「搬」，把木头图标拖进北门文件夹。", "material": "点阵灰桌面（repeating-conic 4px）、白底黑边窗口 + 条纹标题栏 + 硬投影、开窗时 4 层虚线框放大（经典缩放动画）、SVG 箭头 / 沙漏光标。", "cannot": "去掉光标", "palette": ["#000000", "#FFFFFF", "#8A8A8A", "#3A3A3A"], "house": false, "local": false, "featured": false, "enhanced": false, "source_url": "https://github.com/andyhuo520/vibe-knowledge/blob/main/skills/vibe-knowledge/styles/desktop/still.jpg", "style_path": "../styles/desktop/STYLE.md", "badges": [{"cls": "b-exec", "text": "规格"}]}, {"key": "ransom", "no": 23, "name": "剪报拼字", "en": "RANSOM NOTE", "cat": "印刷与纸", "fam": "印刷与纸", "tier": "基础", "one": "灰白新闻纸上，每个字都像从不同报纸剪下来（字体、底色、角度各不相同），一个字一个字拍上去。", "fit": "悬案 · 爆料 · 反转 · 网络梗", "font": "NotoSC 900 / 宋体 / 楷体 / GeistMono / Geist 每字随机", "motion": "逐字拍入（间隔 0.07 秒，1.35 → 1 缩放 0.12 秒）；高潮订书钉落下、红圈一笔画。", "signature": "「50 金!!」每个字底色、字体都不同，被一道红笔圈住。", "material": "新闻纸横线 + 分栏线 + 复印噪点（multiply）；每个字一个色块（7 组底色 / 字色、5 种字体、±8° 随机旋转、硬投影）；订书钉、红笔圈。", "cannot": "一次整句出现", "palette": ["#E6E2D6", "#111111", "#E2463B", "#5A7FB5"], "house": false, "local": false, "featured": false, "enhanced": false, "source_url": "https://github.com/andyhuo520/vibe-knowledge/blob/main/skills/vibe-knowledge/styles/ransom/still.jpg", "style_path": "../styles/ransom/STYLE.md", "badges": [{"cls": "b-exec", "text": "规格"}]}, {"key": "metro", "no": 24, "name": "地铁线路图", "en": "METRO MAP", "cat": "图解与设计", "fam": "图解与设计", "tier": "基础", "one": "白底上线路只走 0°/45°/90°，随剧情从南门长到北门，站点到了才亮，五十金是换乘站，列车开进终点。", "fit": "演化路线 · 阶段 · 一条时间线", "font": "NotoSC 800 站名 + GeistMono 英文副名", "motion": "线路按旁白分段生长到下一站；站点到了才弹出；「没人动」站变灰并挂「暂停服务」；高潮换乘线画出，列车沿线开到北门。", "signature": "「五十金」换乘站亮起「× 5 换乘」，列车开进北门终点站。", "material": "白底；灰底线 + 红色主线 stroke-dash 生长；站点圆圈（终点站粗黑圈、换乘站大圈）；中英双语站名；线路徽标。", "cannot": "所有站一开始全部显示", "palette": ["#FAFAF7", "#1A1A1A", "#E4002B"], "house": false, "local": false, "featured": false, "enhanced": false, "source_url": "https://github.com/andyhuo520/vibe-knowledge/blob/main/skills/vibe-knowledge/styles/metro/still.jpg", "style_path": "../styles/metro/STYLE.md", "badges": [{"cls": "b-exec", "text": "规格"}]}, {"key": "isotype", "no": 25, "name": "象形统计", "en": "ISOTYPE", "cat": "图解与设计", "fam": "图解与设计", "tier": "基础", "one": "一个金锭图标 = 1 金，一个人形 = 一位围观者，一行行盖章，数量就是画面本身。", "fit": "人口 · 数量对比 · 数据（数得出来）", "font": "NotoSC 900 标签 + Geist 900 数字", "motion": "图标逐个盖章（1.5 → 1 缩放 0.1 秒），前 10 个 0.04 秒一个，后 40 个 0.028 秒一个；最后一个人形变红并上前一步。", "signature": "五行金锭盖满 50 个，十二个灰色小人里只有一个变红走出来，「搬的人：1」。", "material": "米色底；CSS clip-path 金锭（梯形）与人形（圆头 + 梯形身）；图例在左上；左列标签 + 计数。", "cannot": "用比例缩放图标表示数量", "palette": ["#EFE7D6", "#1F1B16", "#8F877A", "#C8352B"], "house": false, "local": false, "featured": false, "enhanced": false, "source_url": "https://github.com/andyhuo520/vibe-knowledge/blob/main/skills/vibe-knowledge/styles/isotype/still.jpg", "style_path": "../styles/isotype/STYLE.md", "badges": [{"cls": "b-exec", "text": "规格"}]}, {"key": "journal", "no": 26, "name": "手账涂鸦", "en": "BULLET JOURNAL", "cat": "明亮流行", "fam": "明亮流行", "tier": "基础", "one": "点阵纸上和纸胶带、马克笔一笔笔画、荧光笔划重点、便利贴拍上去、圆珠笔吐槽。", "fit": "学习方法 · 生活技巧 · 女性向", "font": "楷体（手写感）", "motion": "胶带从左往右「贴」上；荧光笔划出；涂鸦逐笔画；便利贴弹性拍上；圆珠笔字左到右写出。", "signature": "黄便利贴「赏 10 金」，圆珠笔吐槽「没人动 ??」，粉便利贴「50 金!!!」配一颗星。", "material": "米白点阵纸；斜纹和纸胶带（粉 / 薄荷 / 黄）；马克笔涂鸦 SVG；荧光笔斜块；便利贴（黄 / 粉，带一截透明胶）；圆珠笔蓝字。", "cannot": "去掉点阵纸", "palette": ["#FBF8F1", "#2B2B2B", "#2D5BD8"], "house": false, "local": false, "featured": false, "enhanced": false, "source_url": "https://github.com/andyhuo520/vibe-knowledge/blob/main/skills/vibe-knowledge/styles/journal/still.jpg", "style_path": "../styles/journal/STYLE.md", "badges": [{"cls": "b-exec", "text": "规格"}]}, {"key": "titles", "no": 27, "name": "剪影片头", "en": "TITLE SEQUENCE", "cat": "电影感", "fam": "电影感", "tier": "基础", "one": "橘红底，黑色硬边色块从画外切进来拼成城门，木杆像一道竖线劈开画面，「没人动」时上下黑条合成一道缝，高潮黑块炸开。", "fit": "悬疑 · 电影史 · 大事件开场", "font": "Geist 900 / NotoSC 900，字距略开、轻微旋转（剪纸字感）", "motion": "色块 eOutQuint 0.3 秒滑入拼装；白板从左切入放大数字；黑条 0.25 秒合拢成一道缝；高潮 0.12 秒打开 + 碎片 0.7 秒飞散 + 底色翻黄。", "signature": "上下黑条合成一道橘色的缝，缝里只有「没 人 动」三个字。", "material": "纯色底 + 黑色 div / SVG 块；从画外滑入组成场景；上下「眼睑」黑条；三角碎片四散。", "cannot": "形状有柔和阴影", "palette": ["#E8562A", "#14110F", "#F6EFE3"], "house": false, "local": false, "featured": false, "enhanced": false, "source_url": "https://github.com/andyhuo520/vibe-knowledge/blob/main/skills/vibe-knowledge/styles/titles/still.jpg", "style_path": "../styles/titles/STYLE.md", "badges": [{"cls": "b-exec", "text": "规格"}]}, {"key": "silent", "no": 28, "name": "默片字卡", "en": "SILENT FILM", "cat": "电影感", "fam": "电影感", "tier": "基础", "one": "棕褐黑白胶片，颗粒、闪烁、划痕、18 帧/秒抖动；画面和花边字卡交替，光圈开合。", "fit": "老历史 · 电影史 · 百年前的故事", "font": "宋体 700，字卡 96px，字距 14", "motion": "18 帧/秒量化的抖动和亮度闪烁；字卡硬切；开场光圈打开 0.6 秒，结尾收拢；高潮后剪影人扛木走出画面。", "signature": "黑底花边字卡「——无人敢动。」，下一张「赏金加至 五十金！」。", "material": "剪影场景 SVG（棕褐渐变天空）+ 黑底花边字卡（双框 + 四角花饰）+ 光圈遮罩 + 暗角 + 灰尘点 + 竖划痕。", "cannot": "字直接压在画面上（默片是字卡交替）", "palette": ["#0B0A08", "#E9E1CF", "#D8C9A8"], "house": false, "local": false, "featured": false, "enhanced": false, "source_url": "https://github.com/andyhuo520/vibe-knowledge/blob/main/skills/vibe-knowledge/styles/silent/still.jpg", "style_path": "../styles/silent/STYLE.md", "badges": [{"cls": "b-exec", "text": "规格"}]}, {"key": "constructivist", "no": 29, "name": "构成主义蒙太奇", "en": "CONSTRUCTIVIST", "cat": "电影感", "fam": "电影感", "tier": "基础", "one": "米色纸、红黑斜线构图、半调剪影人群、标语大字沿斜线撞进来、喇叭放射线。", "fit": "运动 · 革命 · 宣言式观点", "font": "Geist / PingFang 900，大数字 420–460px 负字距", "motion": "所有元素沿斜线 eOutQuint 撞入（0.18–0.28 秒）；「没人动」竖排黑块从下顶上来；高潮红带变黑、黑圆变红。", "signature": "「10」斜着撞进画面，红色喇叭放射线从右侧黑圆射出。", "material": "米色纸 + 斜 12° 红带 + 黑色大圆 + 黑色斜梁 + 半调网点人群剪影 + 红色放射线。", "cannot": "用柔和渐变", "palette": ["#EFE6D2", "#151311", "#D7261E"], "house": false, "local": false, "featured": false, "enhanced": false, "source_url": "https://github.com/andyhuo520/vibe-knowledge/blob/main/skills/vibe-knowledge/styles/constructivist/still.jpg", "style_path": "../styles/constructivist/STYLE.md", "badges": [{"cls": "b-exec", "text": "规格"}]}, {"key": "rpg", "no": 30, "name": "RPG 对话框", "en": "RPG DIALOGUE", "cat": "游戏", "fam": "游戏", "tier": "基础", "one": "上方像素场景，下方深蓝对话框逐字打出，选项菜单里大家都停在「观望」，五十金光标跳到「搬」，弹出「获得 50 金！」。", "fit": "两难选择 · 剧情推演 · 游戏化讲解", "font": "NotoSC 700–900（对话 56px）", "motion": "22 字/秒打字；▼ 闪烁；菜单光标在选项间跳；获得框弹出；主角走过去扛起木头。", "signature": "选项菜单「搬 / 观望」，光标停在「观望」——没人动。", "material": "240×90 像素画放大 8 倍（天空色带、城门、村民、主角）+ 深蓝双边框对话框 + 名字牌 + 选项菜单 + 获得物品框。", "cannot": "去掉选项（这是两难选择的核心）", "palette": ["#141A46", "#F4F4F4", "#FFD84A"], "house": false, "local": false, "featured": false, "enhanced": false, "source_url": "https://github.com/andyhuo520/vibe-knowledge/blob/main/skills/vibe-knowledge/styles/rpg/still.jpg", "style_path": "../styles/rpg/STYLE.md", "badges": [{"cls": "b-exec", "text": "规格"}]}, {"key": "cards", "no": 31, "name": "卡牌对战", "en": "CARD BATTLE", "cat": "游戏", "fam": "游戏", "tier": "基础", "one": "绿绒桌面上卡牌翻面打出：「赏金 10」攻击「怀疑」被弹开（MISS），打出「×5」后击碎怀疑翻出「信」。", "fit": "博弈 · 策略 · 力量对比", "font": "NotoSC 900 卡名 + Geist 数值", "motion": "卡牌翻面 0.4 秒；出牌从下方滑入；攻击光束 0.25 秒；被挡住时目标卡抖动 + MISS 弹出；增益卡落下、数值变化、发光；目标卡翻转。", "signature": "「赏金 ATK 10」打在「怀疑 DEF ？？」上弹出 MISS；加「×5」后怀疑卡翻成金色「信」。", "material": "绿绒径向底 + 虚线牌桌；CSS 3D 翻牌（preserve-3d + backface-hidden）；卡面：标题、插画区、底部数值；攻击光束。", "cannot": "去掉对撞（只摆卡不打）", "palette": ["#0F3B2E", "#FDF7E8", "#E9C46A", "#FF5A4E"], "house": false, "local": false, "featured": true, "enhanced": false, "source_url": "https://github.com/andyhuo520/vibe-knowledge/blob/main/skills/vibe-knowledge/styles/cards/still.jpg", "style_path": "../styles/cards/STYLE.md", "badges": [{"cls": "b-featured", "text": "常用"}]}, {"key": "keynote", "no": 32, "name": "发布会极简", "en": "KEYNOTE", "cat": "暗场概念", "fam": "暗场概念", "tier": "基础", "one": "纯黑底、一屏一件事、超大白字，数字在说出来的那一刻落定，五十金带渐变和光晕。", "fit": "科技发布 · 数字冲击 · 一句话结论", "font": "Geist / PingFang 700–800，数字 420px", "motion": "每屏 0.45 秒模糊上浮进场、0.15 秒退场；全程 4% 极慢推近；高潮数字带渐变、光晕变亮。", "signature": "黑屏中央「50 金」渐变大字落下，下方一行灰色「× 5」。", "material": "纯黑底 + 中心蓝色微光；无图形，只有字和数字。", "cannot": "加装饰图形", "palette": ["#f5f5f7", "#111114", "#f2a54a", "#e8603c"], "house": false, "local": false, "featured": false, "enhanced": false, "source_url": "https://github.com/andyhuo520/vibe-knowledge/blob/main/skills/vibe-knowledge/styles/keynote/still.jpg", "style_path": "../styles/keynote/STYLE.md", "badges": [{"cls": "b-exec", "text": "规格"}]}, {"key": "aurora", "no": 33, "name": "极光", "en": "AURORA GLASS", "cat": "暗场概念", "fam": "暗场概念", "tier": "基础", "one": "深海军蓝底上紫青粉光斑缓慢流动，毛玻璃卡片一层层浮上来，数值卡在高潮时描边发光。", "fit": "AI · 产品 · 未来趋势", "font": "Geist / PingFang 600–800", "motion": "卡片 eOutQuint 上浮 0.5 秒 + 轻微漂浮；数值滚动；高潮描边变暖色并脉动发光；状态红点呼吸。", "signature": "「赏金」玻璃卡数字从 10 滚到 50，描边亮成暖金色。", "material": "4 个大光斑（径向渐变 + blur 60px）缓慢漂移缩放；玻璃卡片 backdrop-filter blur 26px + 细白边 + 投影。", "cannot": "光斑静止", "palette": ["#070B1E", "#2EE6D6", "#7B5CFF", "#FF5EAE"], "house": false, "local": false, "featured": false, "enhanced": false, "source_url": "https://github.com/andyhuo520/vibe-knowledge/blob/main/skills/vibe-knowledge/styles/aurora/still.jpg", "style_path": "../styles/aurora/STYLE.md", "badges": [{"cls": "b-exec", "text": "规格"}]}, {"key": "editorial", "no": 34, "name": "杂志编辑", "en": "EDITORIAL", "cat": "印刷与纸", "fam": "印刷与纸", "tier": "基础", "one": "暖白纸、刊头细线、衬线大标题、两栏正文逐行排出、引语换成史记原文、斜体大数字。", "fit": "人文 · 深度解读 · 原文引用", "font": "宋体 900 大标题 200px；正文宋体 32px；数字宋体斜体 400px", "motion": "细线从左画出；标题从下往上揭开；正文逐行出现；正在讲的那句原文变红加粗；引语和数字在图框里切换。", "signature": "右侧引语框「民怪之，莫敢徙。」，左侧正文同一句同时变红。", "material": "暖白纸 + 刊头双线 + 页码；左侧大标题 / 导语 / 两栏正文（史料原文）；右侧配图框放斜体大数字和引语。", "cannot": "去掉原文（这套的价值就是有出处）", "palette": ["#F6F1E7", "#1E1B17", "#3A342C", "#B3261E"], "house": false, "local": false, "featured": true, "enhanced": false, "source_url": "https://github.com/andyhuo520/vibe-knowledge/blob/main/skills/vibe-knowledge/styles/editorial/still.jpg", "style_path": "../styles/editorial/STYLE.md", "badges": [{"cls": "b-featured", "text": "常用"}]}, {"key": "vapor", "no": 35, "name": "蒸汽波", "en": "VAPORWAVE", "cat": "明亮流行", "fam": "明亮流行", "tier": "基础", "one": "落日渐变天空、条纹太阳、滚动的霓虹网格地面、铬金属字；「没人动」VHS 跟踪错位；PLAY 和计时。", "fit": "80/90 年代 · 怀旧 · 互联网文化", "font": "Geist / PingFang 900 斜体，字距 4", "motion": "网格持续往前滚；太阳升起；字弹入并 skew -6°；「没人动」20 帧/秒错位 + 跟踪条扫过；高潮四芒星闪烁。", "signature": "铬金属字「50 金」压在条纹落日前，四芒星闪一下。", "material": "四段渐变天空 + 条纹遮罩太阳 + canvas 透视网格（横线随时间滚动、竖线汇聚）+ 棕榈剪影 + 铬金属字（渐变 clip-text + 深紫投影）+ 扫描线 + VHS 跟踪条。", "cannot": "用写实照片", "palette": ["#1A0B3D", "#FFB86B", "#FF6AD5", "#FF4FD8"], "house": false, "local": false, "featured": false, "enhanced": false, "source_url": "https://github.com/andyhuo520/vibe-knowledge/blob/main/skills/vibe-knowledge/styles/vapor/still.jpg", "style_path": "../styles/vapor/STYLE.md", "badges": [{"cls": "b-exec", "text": "规格"}]}, {"key": "scroll", "no": 36, "name": "长卷", "en": "HANDSCROLL", "cat": "东方", "fam": "东方", "tier": "增强", "one": "木轴从右往左展开工笔绢本长卷，题签竖排贴上，画卷继续往左卷动，放大镜推到人物局部。", "fit": "一条时间线 · 城市生活 · 东亚史", "font": "宋体 700 竖排题签 60px", "motion": "木轴 1.1 秒从右往左展开；题签自上而下揭开；高潮画卷 1.8 秒往左卷动，放大镜 eOutBack 弹出。", "signature": "放大镜圆框里出现扛木人的局部特写，旁边题签「五十金」。", "material": "增强档：Nano Banana 2 出 4:1 全卷（12 积分，Midjourney 最宽只有 16:9）+ 16:9 局部特写（12 积分）。代码：clip-path 跟着木轴展卷、整卷横移、圆形放大镜（局部图做背景）、竖排题签、朱印。", "cannot": "从左往右展（中国长卷从右往左读）", "palette": ["#D8C8A4", "#9E2B1F", "#B0261C"], "house": false, "local": false, "featured": false, "enhanced": true, "source_url": "https://github.com/andyhuo520/vibe-knowledge/blob/main/skills/vibe-knowledge/styles/scroll/still.jpg", "style_path": "../styles/scroll/STYLE.md", "badges": [{"cls": "b-enh", "text": "增强"}]}, {"key": "copper", "no": 37, "name": "铜版博物", "en": "COPPERPLATE", "cat": "图解与设计", "fam": "图解与设计", "tier": "增强", "one": "45° 排线把灰度铜版一道道刻出来，淡彩晚一拍渗进去，左页铜版体图注逐条出现，高潮翻到标本页并编号。", "fit": "动植物 · 博物学 · 器物与发明", "font": "宋体（图注、PL. / Fig. 编号斜体）+ Geist 字距 6 的 PL. 标号", "motion": "排线 1.35 秒从左下往右上扫完；1.5 秒后彩色 0.9 秒渗入；图注逐条上浮；翻页 0.45 秒；编号圆圈 1.6 → 1 落下。", "signature": "灰色铜版被一道道 45° 排线刻出来，几秒后淡彩慢慢渗进去。", "material": "增强档：2 张 mj-v8.2（图版 + 标本页，4 积分/张）。代码：离屏灰度版（ctx.filter grayscale + contrast）→ 440 道 45° 排线累积 clip 显影 → 原彩图 alpha 渗入；翻页 = 第二张从右侧推入带阴影；编号圆圈 + 左页图例。", "cannot": "一开始就是全彩（失去刻线 → 上色的过程）", "palette": ["#EFE6D2", "#3A2E22", "#7A1E14"], "house": false, "local": false, "featured": false, "enhanced": true, "source_url": "https://github.com/andyhuo520/vibe-knowledge/blob/main/skills/vibe-knowledge/styles/copper/still.jpg", "style_path": "../styles/copper/STYLE.md", "badges": [{"cls": "b-enh", "text": "增强"}]}, {"key": "farm", "no": 38, "name": "田园像素", "en": "COZY FARM", "cat": "游戏", "fam": "游戏", "tier": "基础", "one": "春天的农场村庄像素画，木框 HUD 里时钟按 10 分钟跳、金币在涨，羊皮纸对话框配像素头像，村民冒「…」，主角把东西举过头顶。", "fit": "农业 · 生活经营 · 游戏化讲解（星露谷式）", "font": "NotoSC 900 + 浅色硬投影（像素游戏字感）；时钟和金币用 GeistMono", "motion": "时钟每 0.7 秒跳 10 分钟、表盘指针跟着转；对话 22 字/秒打字 + ▼ 闪；村民 2 帧呼吸；「…」气泡错开弹出；金币滚动 + 金币框轻顿；主角 8 帧/秒走路、举过头顶闪光；获得提示从左滑入。", "signature": "主角把木头举过头顶，左下滑出「获得 +50 金」。", "material": "320×180 像素画放大 6 倍（树林、篱笆、泥路、菜田、花、城门、告示板、村民、草帽主角、飘落花瓣、暖光）；DOM 木框 HUD（季节 · 日 · 时钟 · 昼夜表盘）、金币框、羊皮纸对话框 + 32×32 像素头像 + 名牌、白色「…」气泡、获得提示。", "cannot": "去掉 HUD 和对话框（就只是普通像素画了）", "palette": ["#6DB54A", "#4A2A12", "#5C3317"], "house": false, "local": false, "featured": false, "enhanced": false, "source_url": "https://github.com/andyhuo520/vibe-knowledge/blob/main/skills/vibe-knowledge/styles/farm/still.jpg", "style_path": "../styles/farm/STYLE.md", "badges": [{"cls": "b-exec", "text": "规格"}]}, {"key": "clay", "no": 39, "name": "黏土卡哇伊", "en": "CLAY KAWAII", "cat": "明亮流行", "fam": "明亮流行", "tier": "基础", "one": "粉色奶油底，黏土城门和豆豆村民都有小脸，出场挤压回弹，「没人动」豆豆发抖冒汗，五十金大黏土金币砸下来。", "fit": "儿童科普 · 萌宠 · 轻松冷知识", "font": "Geist / PingFang 900 圆润气泡字", "motion": "出场挤压回弹（squash：scaleX/scaleY 反向阻尼振荡 0.12 秒起）；「没人动」左右抖 + 汗滴下落；高潮金币从天上砸下再回弹，爱心飘落。", "signature": "大黏土金币「50」从天上砸下，落地挤扁再弹起。", "material": "DOM 圆角块 + 内阴影（左下暗、右上亮）+ 底部硬投影模拟黏土；小脸（豆豆眼 + 腮红 + 小嘴）；气泡字；黏土金币；飘落爱心。", "cannot": "去掉小脸和回弹", "palette": ["#FFD9E6", "#3B2430", "#E05A8A"], "house": false, "local": false, "featured": false, "enhanced": false, "source_url": "https://github.com/andyhuo520/vibe-knowledge/blob/main/skills/vibe-knowledge/styles/clay/still.jpg", "style_path": "../styles/clay/STYLE.md", "badges": [{"cls": "b-exec", "text": "规格"}]}, {"key": "deco", "no": 40, "name": "装饰艺术金线", "en": "ART DECO", "cat": "暗场概念", "fam": "暗场概念", "tier": "基础", "one": "黑底，金线从中轴向两侧对称画出阶梯塔楼，顶部扇形放射线打开，数字在金框嵌板里，五十金嵌板填金。", "fit": "奢侈品 · 金融史 · 20 年代 · 建筑", "font": "宋体（中文大字距）+ Geist 300 细数字（字距 20）", "motion": "左右路径同时从中轴往外画；扇形 0.6 秒展开；标题字距从 80 收到 40；高潮嵌板填金、字转黑。", "signature": "对称阶梯塔楼中间的金框嵌板，从「10」翻成填满金色的「50」。", "material": "SVG 金线（左右镜像路径同时画）+ 扇形放射线 + 金框嵌板（双框 outline）；标题宋体大字距。", "cannot": "用圆润或手写字体", "palette": ["#0D0C0A", "#F7E39A", "#D4AF37", "#F3E2A9"], "house": false, "local": false, "featured": false, "enhanced": false, "source_url": "https://github.com/andyhuo520/vibe-knowledge/blob/main/skills/vibe-knowledge/styles/deco/still.jpg", "style_path": "../styles/deco/STYLE.md", "badges": [{"cls": "b-exec", "text": "规格"}]}, {"key": "poster", "no": 41, "name": "国家公园海报", "en": "PARK POSTER", "cat": "印刷与纸", "fam": "印刷与纸", "tier": "基础", "one": "米色纸限定 5 色平涂，天空、远山、近山、城门、题字一版版从下往上套印，徽章写赏金，五十金太阳升起。", "fit": "地理 · 自然 · 旅行 · 城市", "font": "Geist / PingFang 900 宽字距（海报题字）", "motion": "每层 eOutQuint 从下往上压上（间隔 0.25 秒）；徽章弹出；高潮太阳从山后升起、徽章转正。", "signature": "山后升起的太阳和徽章里的「50」。", "material": "海报卡片（米色纸）+ 4 层 SVG 平涂（天空两色带 / 橙色远山 / 青色近山 / 深色城门人群）+ 底部深色题字带 + 圆形徽章 + 木牌 + 纸纹。", "cannot": "超过 5 种颜色", "palette": ["#F3E6C4", "#2B2B2B", "#D9682B", "#2F6B6B"], "house": false, "local": false, "featured": false, "enhanced": false, "source_url": "https://github.com/andyhuo520/vibe-knowledge/blob/main/skills/vibe-knowledge/styles/poster/still.jpg", "style_path": "../styles/poster/STYLE.md", "badges": [{"cls": "b-exec", "text": "规格"}]}, {"key": "lighttable", "no": 42, "name": "档案灯台", "en": "LIGHT TABLE", "cat": "剪辑与纪实", "fam": "剪辑与纪实", "tier": "基础", "one": "暗房里一张冷光灯台，竹简、胶片条、现场照片摊在上面，放大镜依次滑到关键字，红色油性笔圈住。", "fit": "考古 · 文物 · 史料细读", "font": "宋体 700 竖排（竹简），GeistMono（证据标签）", "motion": "放大镜在关键字之间 0.2 秒滑动（eInOutCubic），停住后红笔 0.4 秒画圈。", "signature": "放大镜停在竹简「五十金」三个字上，旁边红圈已经圈住「莫敢徙」和「予十金」。", "material": "灯台（冷白渐变 + 网格 + 外发光）+ 代码竹简（竖排原文）+ 胶片条 + 现场照片（复用配图，标 AI 示意）+ 证据标签；放大镜 = 竹简的 2 倍克隆放在圆形遮罩里。", "cannot": "放大内容和原件不一致", "palette": ["#0A0D14", "#F4F9FF", "#DCEBFA", "#B98A50"], "house": false, "local": false, "featured": false, "enhanced": false, "source_url": "https://github.com/andyhuo520/vibe-knowledge/blob/main/skills/vibe-knowledge/styles/lighttable/still.jpg", "style_path": "../styles/lighttable/STYLE.md", "badges": [{"cls": "b-exec", "text": "规格"}]}, {"key": "tvnews", "no": 43, "name": "电视新闻包装", "en": "TV NEWS", "cat": "剪辑与纪实", "fam": "剪辑与纪实", "tier": "基础", "one": "蓝色演播室底、虚构台标「VIBE 新闻 · 直播」、画中画现场、两层下方标题条、底部滚动字幕，五十金红色「突发」横幅。", "fit": "热点 · 时事 · 事件播报（虚构台名）", "font": "Geist / PingFang 900", "motion": "画中画从左滑入；标题条红标签横向展开、白条揭开；滚动字幕匀速；数字滚动；高潮突发横幅 0.2 秒纵向展开。", "signature": "全宽红色横幅「突发 · 赏金提至 五十金」。", "material": "蓝色渐变 + 横向光带；台标块 + 直播红点；时钟；画中画（配图，标 AI 示意）；右侧数据面板；两层下方标题条（红标签 + 白标题 + 蓝副标题）；滚动字幕；全宽红色突发横幅。", "cannot": "去掉出处（滚动字幕里写史料来源）", "palette": ["#06173A", "#FFFFFF", "#E8202A", "#0B3A7A"], "house": false, "local": false, "featured": false, "enhanced": false, "source_url": "https://github.com/andyhuo520/vibe-knowledge/blob/main/skills/vibe-knowledge/styles/tvnews/still.jpg", "style_path": "../styles/tvnews/STYLE.md", "badges": [{"cls": "b-exec", "text": "规格"}]}, {"key": "sketch", "no": 44, "name": "手绘过程", "en": "HAND-DRAWN PROCESS", "cat": "图解与设计", "fam": "图解与设计", "tier": "基础", "one": "一只捏着铅笔的手一路画给你看：铅笔起稿 → 墨线描出 → 马克笔来回涂色 → 手写字，镜头跟着手走，最后拉远看全图。", "fit": "讲原理 · 讲过程 · 一步步画给你看", "font": "楷体 700（手写字）", "motion": "铅笔稿 0.3 秒一条依次勾出 → 墨线按旁白顺序逐条描（每条 0.1–0.4 秒），手的笔尖用 getPointAtLength 跟着走；写字时手跟着 clip 边；停笔时手抬起 26px；上色按来回笔触推进；结尾手滑出画面。", "signature": "手把「10」划掉，在上面用红笔写「50」，随后马克笔把金币和屋顶一笔笔涂满。", "material": "一张比屏幕大的米白纸（2600×1460）+ 细点纸纹；同一条 SVG 路径画两遍：先浅灰铅笔稿（偏移 3px、快速勾完），再黑色针管笔墨线按 dash 描出；手写字 = 楷体 + 从左往右展开的 clipPath；马克笔 = 形状 clipPath 里一条来回扫的 46px 粗笔触（multiply 叠色）；原创 SVG 手 + 黄杆红顶铅笔，笔尖固定在当前笔画的端点。", "cannot": "去掉手和笔（就变成普通线描动画了）", "palette": ["#FBF8F2", "#23201C", "#D7392B", "#E46A4A"], "house": false, "local": false, "featured": false, "enhanced": false, "source_url": "https://github.com/andyhuo520/vibe-knowledge/blob/main/skills/vibe-knowledge/styles/sketch/still.jpg", "style_path": "../styles/sketch/STYLE.md", "badges": [{"cls": "b-exec", "text": "规格"}]}, {"key": "morph", "no": 45, "name": "形变动画", "en": "MORPH", "cat": "图解与设计", "fam": "图解与设计", "tier": "基础", "one": "一个形状连续变成下一个概念——圆变细胞、细胞变漏斗、漏斗变人形；形变本身就是论证，不靠旁白解释。", "fit": "概念解释 · 过程 · 转化 · 对比", "font": "中文 Noto Serif SC，标签 28–36px；英文 Lora / Inter 600；形变中的字用遮罩替换，不要整句淡入。", "motion": "每次形变 0.8–1.4s，easeInOutCubic；落点停 0.5–0.8s 让观众命名；同一镜头最多 3 次连续形变，再多就拆场。", "signature": "圆 → 细胞（加核）→ 漏斗（加刻度）→ 人形（加肩线）；每停一次，旁边只出现一个词。", "material": "深墨底 #0E1116；主体是扁平实色 + 一圈 1px 亮边；形变时保留 3–5 个锚点，轮廓连续，不闪断。", "cannot": "形变必须连续；落点必须停够让人命名", "palette": ["#0E1116", "#F2EFE6", "#5AD1C8", "#D95D4F"], "house": false, "local": true, "featured": false, "enhanced": false, "source_url": "", "style_path": "../styles/morph/STYLE.md", "badges": [{"cls": "b-local", "text": "新增"}]}, {"key": "render3d", "no": 46, "name": "3D 渲染", "en": "RENDER 3D", "cat": "电影感", "fam": "电影感", "tier": "增强", "one": "棚拍光下的真实材质物体慢速环绕，字落在物体旁边；观众先相信物体是真的，再听你讲原理。", "fit": "产品 · 结构 · 空间 · 技术原理", "font": "英文 Lora / Inter；参数用等宽；中文 Noto Serif SC；字不要贴在物体高光上，放在暗部一侧。", "motion": "环绕 0.6–1.2°/帧；每镜物体转 15–25°；推近/拉远 3–5%；落点停 0.6s；禁止快切和手持抖动。", "signature": "一个铜/玻璃物体缓慢转 20°，一条尺寸线从左侧吸到物体边缘，数字落下，物体停住。", "material": "深灰棚拍底 #0B0D10；主体用金属、玻璃、陶土或纸板；一束主光 + 一圈轮廓光；地面有柔和接触阴影。", "cannot": "必须有真实接触阴影；镜头必须慢；标注必须落在物体停稳之后", "palette": ["#0B0D10", "#F4EFE6", "#B87333", "#6FD3E0"], "house": false, "local": true, "featured": false, "enhanced": true, "source_url": "", "style_path": "../styles/render3d/STYLE.md", "badges": [{"cls": "b-local", "text": "新增"}, {"cls": "b-enh", "text": "增强"}]}];
+const TRENDS = [{"key": "trend-handdrawn", "label": "逐帧手绘", "en": "FRAME-BY-FRAME HANDDRAWN", "maps_to": "sketch", "base_name": "手绘过程", "base_style_path": "../styles/sketch/STYLE.md", "one": "铅笔起稿、墨线描出、马克笔铺色，手和笔一路画给你看。", "fit": "过程 · 手作 · 教学 · 原理拆解", "why": "已有「手绘过程」规格：最大的识别点是手与笔，不是滤镜。", "aliases": ["逐帧手绘", "手绘动画", "手绘"], "preview": "handdrawn", "palette": ["#FBF8F2", "#23201C", "#D7392B", "#E46A4A"], "source_url": "https://github.com/andyhuo520/vibe-knowledge/blob/main/skills/vibe-knowledge/styles/sketch/still.jpg", "font": "楷体 700（手写字）", "motion": "铅笔稿 0.3 秒一条依次勾出 → 墨线按旁白顺序逐条描（每条 0.1–0.4 秒），手的笔尖用 getPointAtLength 跟着走；写字时手跟着 clip 边；停笔时手抬起 26px；上色按来回笔触推进；结尾手滑出画面。", "signature": "手把「10」划掉，在上面用红笔写「50」，随后马克笔把金币和屋顶一笔笔涂满。", "cannot": "去掉手和笔（就变成普通线描动画了）", "badges": [{"cls": "b-trend", "text": "剪映趋势"}, {"cls": "b-local", "text": "→ 手绘过程"}], "note": "<b>为什么映射到这里</b>已有「手绘过程」规格：最大的识别点是手与笔，不是滤镜。"}, {"key": "trend-isometric", "label": "等轴 2.5D", "en": "ISOMETRIC 2.5D", "maps_to": "isometric", "base_name": "等轴测剖面", "base_style_path": "../styles/isometric/STYLE.md", "one": "浅灰纸上的等轴测小城，只高亮正在讲的部件，最后零件真的动起来。", "fit": "结构 · 剖面 · 产品 · 空间关系", "why": "已有「等轴测剖面」规格，直接对应。", "aliases": ["等轴 2.5D", "等轴2.5D", "等轴", "2.5D"], "preview": "isometric", "palette": ["#EEF1F4", "#E12D39"], "source_url": "https://github.com/andyhuo520/vibe-knowledge/blob/main/skills/vibe-knowledge/styles/isometric/still.jpg", "font": "GeistMono 读数 + NotoSC 800 标签", "motion": "场景整体落位 → 路线虚线画出 → 只给当前部件上强调色 → 小人走过去时读数同步变化。", "signature": "一个人扛起木头沿路走向北门，右下角 PROGRESS 0% → 100%，左下 TAKERS 0 → 1。", "cannot": "用透视视角（会失去等轴测的「图解」感）", "badges": [{"cls": "b-trend", "text": "剪映趋势"}, {"cls": "b-local", "text": "→ 等轴测剖面"}], "note": "<b>为什么映射到这里</b>已有「等轴测剖面」规格，直接对应。"}, {"key": "trend-flat", "label": "扁平矢量", "en": "FLAT VECTOR", "maps_to": "memphis", "base_name": "孟菲斯波普", "base_style_path": "../styles/memphis/STYLE.md", "one": "纯色块、硬边、无渐变，几何形状直接拼出主体。", "fit": "概念 · 对比 · 商业 · 轻科普", "why": "孟菲斯波普是最接近的扁平波普语法；要更冷静可换 isotype。", "aliases": ["扁平矢量", "扁平", "矢量插画"], "preview": "flat", "palette": ["#FFF4E0", "#111111", "#FF5D8F", "#2E86DE"], "source_url": "https://github.com/andyhuo520/vibe-knowledge/blob/main/skills/vibe-knowledge/styles/memphis/still.jpg", "font": "数字 Geist 900（330px，字距 -12）；中文 NotoSC 900 放黑底标签里", "motion": "碎片错开弹入后各自漂、慢转；场景积木从下往上弹进；「没人动」时城门抖；高潮四色格错开 0.09 秒弹出。", "signature": "同一个「50」排成粉黄蓝青四色格（沃霍尔）。", "cannot": "用渐变和柔和阴影", "badges": [{"cls": "b-trend", "text": "剪映趋势"}, {"cls": "b-local", "text": "→ 孟菲斯波普"}], "note": "<b>为什么映射到这里</b>孟菲斯波普是最接近的扁平波普语法；要更冷静可换 isotype。"}, {"key": "trend-line", "label": "线条动画", "en": "LINE ANIMATION", "maps_to": "darkgold", "base_name": "暗金线描", "base_style_path": "../styles/darkgold/STYLE.md", "one": "暗底上一根发光线，一笔画出机制、路径或因果关系。", "fit": "原理 · 机制 · 路径 · 抽象概念", "why": "暗金线描的「一根线贯穿全片」正是这个观感的骨。", "aliases": ["线条动画", "线条", "线稿动画"], "preview": "line", "palette": ["#0B0A08", "#F4EAD6", "#F0B44C", "#FF6A3D"], "source_url": "https://github.com/andyhuo520/vibe-knowledge/blob/main/skills/vibe-knowledge/styles/darkgold/still.jpg", "font": "NotoSC 900 关键词，数字大而粗。", "motion": "线条按笔画顺序画出（每笔 0.9 秒、相邻错开 0.18 秒），电量条增减。", "signature": "一个会变化的道具（电量条 / 4 格小黑板）贯穿全片。", "cannot": "去掉线描和发光", "badges": [{"cls": "b-trend", "text": "剪映趋势"}, {"cls": "b-local", "text": "→ 暗金线描"}], "note": "<b>为什么映射到这里</b>暗金线描的「一根线贯穿全片」正是这个观感的骨。"}, {"key": "trend-3d", "label": "3D 渲染", "en": "RENDER 3D", "maps_to": "render3d", "base_name": "3D 渲染", "base_style_path": "../styles/render3d/STYLE.md", "one": "棚拍光下的真实材质物体，慢速环绕，字落在物体旁边。", "fit": "产品 · 结构 · 空间 · 技术原理", "why": "此前 45 款里只有 clay 的黏土 3D；这次新增 render3d 规格，写实 3D 仍需预渲染或 Three.js。", "aliases": ["3D 渲染", "3D渲染", "三维渲染", "写实 3D"], "preview": "render3d", "palette": ["#0B0D10", "#F4EFE6", "#B87333", "#6FD3E0"], "source_url": "", "font": "英文 Lora / Inter；参数用等宽；中文 Noto Serif SC；字不要贴在物体高光上，放在暗部一侧。", "motion": "环绕 0.6–1.2°/帧；每镜物体转 15–25°；推近/拉远 3–5%；落点停 0.6s；禁止快切和手持抖动。", "signature": "一个铜/玻璃物体缓慢转 20°，一条尺寸线从左侧吸到物体边缘，数字落下，物体停住。", "cannot": "必须有真实接触阴影；镜头必须慢；标注必须落在物体停稳之后", "badges": [{"cls": "b-trend", "text": "剪映趋势"}, {"cls": "b-local", "text": "→ 3D 渲染"}], "note": "<b>为什么映射到这里</b>此前 45 款里只有 clay 的黏土 3D；这次新增 render3d 规格，写实 3D 仍需预渲染或 Three.js。"}, {"key": "trend-morph", "label": "形变动画", "en": "SHAPE MORPH", "maps_to": "morph", "base_name": "形变动画", "base_style_path": "../styles/morph/STYLE.md", "one": "一个形状连续变成下一个概念：圆 → 细胞 → 漏斗 → 人形，形变本身就是论证。", "fit": "概念 · 转化 · 过程 · 对比", "why": "此前 45 款没有专门的形状连续体；这次新增 morph 规格。", "aliases": ["形变动画", "形变", "形状动画", "morph"], "preview": "morph", "palette": ["#0E1116", "#F2EFE6", "#5AD1C8", "#D95D4F"], "source_url": "", "font": "中文 Noto Serif SC，标签 28–36px；英文 Lora / Inter 600；形变中的字用遮罩替换，不要整句淡入。", "motion": "每次形变 0.8–1.4s，easeInOutCubic；落点停 0.5–0.8s 让观众命名；同一镜头最多 3 次连续形变，再多就拆场。", "signature": "圆 → 细胞（加核）→ 漏斗（加刻度）→ 人形（加肩线）；每停一次，旁边只出现一个词。", "cannot": "形变必须连续；落点必须停够让人命名", "badges": [{"cls": "b-trend", "text": "剪映趋势"}, {"cls": "b-local", "text": "→ 形变动画"}], "note": "<b>为什么映射到这里</b>此前 45 款没有专门的形状连续体；这次新增 morph 规格。"}, {"key": "trend-sticker", "label": "贴纸风科普", "en": "STICKER EXPLAINER", "maps_to": "collage", "base_name": "半调拼贴", "base_style_path": "../styles/collage/STYLE.md", "one": "纸片、白边、投影、胶带，像把知识贴在手账上。", "fit": "轻科普 · 生活 · 清单 · 步骤", "why": "半调拼贴的纸片与胶带语法最接近；更碎的剪字用 ransom。", "aliases": ["贴纸风科普", "贴纸风", "贴纸"], "preview": "sticker", "palette": ["#E9A85A", "#1D1A16"], "source_url": "https://github.com/andyhuo520/vibe-knowledge/blob/main/skills/vibe-knowledge/styles/collage/still.jpg", "font": "Geist 900 半调大数字 + NotoSC 900 纸条字", "motion": "slap（1.18 → 1 + 旋转回正 0.22 秒）、slide（eOutQuint 0.3 秒）、胶带从屏外滑入；高潮整页 page-push 0.35 秒，新主体从下弹上来。", "signature": "城门纸片「啪」地拍下来、被胶带粘住；「10」是红色半调网点字。", "cannot": "字幕和数字画进生图里", "badges": [{"cls": "b-trend", "text": "剪映趋势"}, {"cls": "b-local", "text": "→ 半调拼贴"}], "note": "<b>为什么映射到这里</b>半调拼贴的纸片与胶带语法最接近；更碎的剪字用 ransom。"}, {"key": "trend-hud", "label": "赛博朋克 HUD", "en": "CYBERPUNK HUD", "maps_to": "neon", "base_name": "霓虹赛博", "base_style_path": "../styles/neon/STYLE.md", "one": "深底青紫、扫描线、环形仪表，信息像从未来界面里长出来。", "fit": "科技 · 数据 · 网络 · 未来", "why": "霓虹赛博已有灯管、故障错位与扫描线，HUD 只需加仪表语法。", "aliases": ["赛博朋克 HUD", "赛博朋克HUD", "HUD", "赛博朋克"], "preview": "hud", "palette": ["#05040B", "#FFF2FC", "#00F0FF", "#FF2BD6"], "source_url": "https://github.com/andyhuo520/vibe-knowledge/blob/main/skills/vibe-knowledge/styles/neon/still.jpg", "font": "NotoSC 800，text-shadow 四层同色发光；读数 GeistMono", "motion": "灯管按段「闪三下再亮」（0.35 秒内 30 帧/秒随机开关）；故障 24 帧/秒随机位移 + 切片 0.45 秒后归位；高潮亮度冲高 + 扫描线从上扫到下。", "signature": "「赏 10 金」招牌通电闪亮，「没人动」RGB 错位抖一下，下方闪 ERR · NO TAKERS。", "cannot": "改成亮底", "badges": [{"cls": "b-trend", "text": "剪映趋势"}, {"cls": "b-local", "text": "→ 霓虹赛博"}], "note": "<b>为什么映射到这里</b>霓虹赛博已有灯管、故障错位与扫描线，HUD 只需加仪表语法。"}, {"key": "trend-collage", "label": "拼贴剪贴", "en": "CUT-OUT COLLAGE", "maps_to": "ransom", "base_name": "剪报拼字", "base_style_path": "../styles/ransom/STYLE.md", "one": "报纸剪字、半调网点、胶带、错位，像一页被剪过的档案。", "fit": "史料 · 辟谣 · 事件 · 人文", "why": "剪报拼字直接对应；需要大块纸片时叠加 collage。", "aliases": ["拼贴剪贴", "拼贴", "剪贴"], "preview": "collage", "palette": ["#E6E2D6", "#111111", "#E2463B", "#5A7FB5"], "source_url": "https://github.com/andyhuo520/vibe-knowledge/blob/main/skills/vibe-knowledge/styles/ransom/still.jpg", "font": "NotoSC 900 / 宋体 / 楷体 / GeistMono / Geist 每字随机", "motion": "逐字拍入（间隔 0.07 秒，1.35 → 1 缩放 0.12 秒）；高潮订书钉落下、红圈一笔画。", "signature": "「50 金!!」每个字底色、字体都不同，被一道红笔圈住。", "cannot": "一次整句出现", "badges": [{"cls": "b-trend", "text": "剪映趋势"}, {"cls": "b-local", "text": "→ 剪报拼字"}], "note": "<b>为什么映射到这里</b>剪报拼字直接对应；需要大块纸片时叠加 collage。"}, {"key": "trend-glass", "label": "弥散渐变 / 玻璃拟态", "en": "GRADIENT / GLASSMORPHISM", "maps_to": "aurora", "base_name": "极光", "base_style_path": "../styles/aurora/STYLE.md", "one": "模糊光斑缓慢流动，毛玻璃卡片一层层浮上来，数值在卡上发光。", "fit": "抽象 · 数据 · 未来 · 品牌", "why": "极光已有毛玻璃卡片与光斑；要更克制可换 keynote。", "aliases": ["弥散渐变", "玻璃拟态", "毛玻璃", "渐变"], "preview": "glass", "palette": ["#070B1E", "#2EE6D6", "#7B5CFF", "#FF5EAE"], "source_url": "https://github.com/andyhuo520/vibe-knowledge/blob/main/skills/vibe-knowledge/styles/aurora/still.jpg", "font": "Geist / PingFang 600–800", "motion": "卡片 eOutQuint 上浮 0.5 秒 + 轻微漂浮；数值滚动；高潮描边变暖色并脉动发光；状态红点呼吸。", "signature": "「赏金」玻璃卡数字从 10 滚到 50，描边亮成暖金色。", "cannot": "光斑静止", "badges": [{"cls": "b-trend", "text": "剪映趋势"}, {"cls": "b-local", "text": "→ 极光"}], "note": "<b>为什么映射到这里</b>极光已有毛玻璃卡片与光斑；要更克制可换 keynote。"}, {"key": "trend-bauhaus", "label": "几何构成 / 包豪斯", "en": "BAUHAUS GEOMETRY", "maps_to": "constructivist", "base_name": "构成主义蒙太奇", "base_style_path": "../styles/constructivist/STYLE.md", "one": "红黄蓝、圆三角、网格与斜切，版式本身就是论证。", "fit": "观点 · 对比 · 设计 · 思想史", "why": "构成主义蒙太奇最接近；要更冷静可换 swiss。", "aliases": ["几何构成", "包豪斯", "几何"], "preview": "bauhaus", "palette": ["#EFE6D2", "#151311", "#D7261E"], "source_url": "https://github.com/andyhuo520/vibe-knowledge/blob/main/skills/vibe-knowledge/styles/constructivist/still.jpg", "font": "Geist / PingFang 900，大数字 420–460px 负字距", "motion": "所有元素沿斜线 eOutQuint 撞入（0.18–0.28 秒）；「没人动」竖排黑块从下顶上来；高潮红带变黑、黑圆变红。", "signature": "「10」斜着撞进画面，红色喇叭放射线从右侧黑圆射出。", "cannot": "用柔和渐变", "badges": [{"cls": "b-trend", "text": "剪映趋势"}, {"cls": "b-local", "text": "→ 构成主义蒙太奇"}], "note": "<b>为什么映射到这里</b>构成主义蒙太奇最接近；要更冷静可换 swiss。"}, {"key": "trend-synthwave", "label": "复古 Synthwave", "en": "RETRO SYNTHWAVE", "maps_to": "vapor", "base_name": "蒸汽波", "base_style_path": "../styles/vapor/STYLE.md", "one": "落日渐变、霓虹网格、铬金属字、VHS 扫描线。", "fit": "复古 · 科技史 · 游戏 · 流行文化", "why": "蒸汽波直接对应；要更冷可换 neon。", "aliases": ["复古 Synthwave", "Synthwave", "蒸汽波", "复古霓虹"], "preview": "synthwave", "palette": ["#1A0B3D", "#FFB86B", "#FF6AD5", "#FF4FD8"], "source_url": "https://github.com/andyhuo520/vibe-knowledge/blob/main/skills/vibe-knowledge/styles/vapor/still.jpg", "font": "Geist / PingFang 900 斜体，字距 4", "motion": "网格持续往前滚；太阳升起；字弹入并 skew -6°；「没人动」20 帧/秒错位 + 跟踪条扫过；高潮四芒星闪烁。", "signature": "铬金属字「50 金」压在条纹落日前，四芒星闪一下。", "cannot": "用写实照片", "badges": [{"cls": "b-trend", "text": "剪映趋势"}, {"cls": "b-local", "text": "→ 蒸汽波"}], "note": "<b>为什么映射到这里</b>蒸汽波直接对应；要更冷可换 neon。"}];
+const FAMILIES = [{"name": "东方", "count": 7}, {"name": "暗场概念", "count": 8}, {"name": "游戏", "count": 4}, {"name": "剪辑与纪实", "count": 5}, {"name": "明亮流行", "count": 5}, {"name": "图解与设计", "count": 9}, {"name": "印刷与纸", "count": 5}, {"name": "电影感", "count": 4}];
+const styleByKey = Object.fromEntries(STYLES.map(s => [s.key, s]));
+const trendByKey = Object.fromEntries(TRENDS.map(t => [t.key, t]));
+
+const cards = [...document.querySelectorAll('.card')];
+const chips = [...document.querySelectorAll('.chip')];
+const search = document.getElementById('search');
+const famSel = document.getElementById('fam');
+const countEl = document.getElementById('count');
+const trendSection = document.getElementById('trends');
+const librarySection = document.getElementById('library');
+const detail = document.getElementById('detail');
+const backdrop = document.getElementById('backdrop');
+const detailInner = detail.querySelector('.detail-inner');
+
+let filter = 'all', fam = 'all', q = '';
+let lastFocus = null;
+
+function applyFilters(){
+  let styleN = 0, trendN = 0;
+  cards.forEach(c => {
+    const isTrend = c.dataset.kind === 'trend';
+    let ok = true;
+    if(filter === 'trend') ok = isTrend;
+    else if(filter === 'featured') ok = !isTrend && c.dataset.featured === '1';
+    else if(filter === 'exec') ok = !isTrend && c.dataset.exec === '1';
+    else if(filter === 'new') ok = !isTrend && c.dataset.local === '1';
+    else if(filter === 'enh') ok = !isTrend && c.dataset.enh === '1';
+    if(fam !== 'all') ok = ok && !isTrend && c.dataset.fam === fam;
+    if(q) ok = ok && (c.dataset.search || '').includes(q);
+    c.hidden = !ok;
+    if(ok) isTrend ? trendN++ : styleN++;
+  });
+  trendSection.hidden = trendN === 0;
+  librarySection.hidden = styleN === 0;
+  countEl.textContent = styleN + ' 款风格 · ' + trendN + ' 个趋势';
+}
+
+chips.forEach(ch => ch.addEventListener('click', () => {
+  chips.forEach(x => x.classList.remove('active'));
+  ch.classList.add('active');
+  filter = ch.dataset.filter;
+  applyFilters();
+}));
+search.addEventListener('input', () => { q = search.value.trim().toLowerCase(); applyFilters(); });
+famSel.addEventListener('change', () => { fam = famSel.value; applyFilters(); });
+
+function badgeHtml(b){
+  return `<span class="badge ${b.cls}">${b.text}</span>`;
+}
+function escaped(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function openDetail(key, kind){
+  const d = kind === 'trend' ? trendByKey[key] : styleByKey[key];
+  if(!d) return;
+  lastFocus = document.activeElement;
+  const card = document.querySelector(`.card[data-kind="${kind}"][data-key="${CSS.escape(key)}"]`);
+  const preview = card ? card.querySelector('.preview').cloneNode(true) : document.createElement('div');
+  preview.className = preview.className.replace('preview','preview');
+  const badges = (d.badges || []).map(badgeHtml).join('');
+  const sw = (d.palette || []).map(c => `<span class="sw"><i style="background:${escaped(c)}"></i>${escaped(c)}</span>`).join('');
+  const rows = [
+    ['适合', d.fit],
+    ['字体', d.font],
+    ['动态', d.motion],
+    ['标志镜头', d.signature],
+  ].filter(r => r[1]).map(r => `<div class="d-row"><b>${escaped(r[0])}</b><p>${escaped(r[1])}</p></div>`).join('');
+  const warn = d.cannot ? `<div class="d-warn"><b>不能改</b>${escaped(d.cannot)}</div>` : '';
+  const note = d.note ? `<div class="d-note">${d.note}</div>` : '';
+  const mainCopy = kind === 'trend' ? d.key : d.key;
+  const styleLink = kind === 'trend' ? d.base_style_path : d.style_path;
+  const upstream = d.source_url ? `<a href="${escaped(d.source_url)}" target="_blank" rel="noopener">上游风格图（外链）</a>` : '';
+  const baseBtn = kind === 'trend' ? `<button data-goto="${escaped(d.maps_to)}">看底层风格 →</button>` : '';
+  const sourceNote = kind === 'trend'
+    ? `剪映趋势是别名层，不复制 12 套新皮；底层规格是 <b>${escaped(d.base_name)}</b>。`
+    : (d.house ? '本 skill 自带风格，带可执行主题；无上游样片。' : (d.local ? '本 skill 新增规格；暂无上游样片。' : '上游 44 套的 still.jpg / 样片是作者演示素材，不在本仓库分发，这里只给外链。'));
+
+  detailInner.innerHTML = `
+    <button class="detail-close" aria-label="关闭">✕</button>
+    <div class="d-kicker">${kind === 'trend' ? 'JIANYING TREND · 剪映热门' : 'STYLE SPEC · 风格规格'}</div>
+    <div class="preview-slot"></div>
+    <h2>${escaped(kind === 'trend' ? d.label : d.name)}</h2>
+    <div class="d-en">${escaped(kind === 'trend' ? (d.en || d.key) : d.en)}</div>
+    <div class="d-badges">${badges}</div>
+    <p class="d-one">${escaped(d.one)}</p>
+    ${sw ? `<div class="swatches">${sw}</div>` : ''}
+    ${rows}
+    ${warn}
+    ${note}
+    <div class="d-actions">
+      <button class="main" data-copy="python scripts/apply_style.py ${escaped(mainCopy)}">复制应用命令</button>
+      <a href="${escaped(styleLink)}" target="_blank" rel="noopener">读 STYLE.md</a>
+      ${baseBtn}
+    </div>
+    <div class="d-source">${sourceNote}</div>
+    <div class="d-links">
+      ${upstream}
+      <a href="${escaped(styleLink)}" target="_blank" rel="noopener">${escaped(styleLink)}</a>
+    </div>`;
+  const slot = detailInner.querySelector('.preview-slot');
+  slot.replaceWith(preview);
+  detail.classList.add('open');
+  backdrop.classList.add('open');
+  detail.scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+  detail.querySelector('.detail-close').addEventListener('click', closeDetail);
+  detail.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => copyText(b)));
+  detail.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => {
+    closeDetail();
+    const target = document.querySelector(`.card[data-kind="style"][data-key="${CSS.escape(b.dataset.goto)}"]`);
+    if(target){ target.hidden = false; target.scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(() => target.focus(), 500); }
+  }));
+  setTimeout(() => detail.querySelector('.detail-close').focus(), 50);
+}
+
+function closeDetail(){
+  detail.classList.remove('open');
+  backdrop.classList.remove('open');
+  document.body.style.overflow = '';
+  if(lastFocus) lastFocus.focus();
+}
+
+async function copyText(btn){
+  const text = btn.dataset.copy;
+  try {
+    await navigator.clipboard.writeText(text);
+    const old = btn.textContent;
+    btn.textContent = '已复制 ✓';
+    setTimeout(() => btn.textContent = old, 1600);
+  } catch(e) {
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); btn.textContent = '已复制 ✓'; } catch(_) {}
+    ta.remove();
+  }
+}
+
+cards.forEach(c => {
+  c.addEventListener('click', () => openDetail(c.dataset.key, c.dataset.kind));
+  c.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openDetail(c.dataset.key, c.dataset.kind); } });
+});
+backdrop.addEventListener('click', closeDetail);
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeDetail(); });
+applyFilters();
+</script>
+</body>
+</html>

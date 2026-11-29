@@ -1,0 +1,10 @@
+node_modules/
+.cache/
+.venv/
+__pycache__/
+*.pyc
+out/*.mp4
+analysis/bgm.wav
+.DS_Store
+assets/bgm/
+docs/_*.jpg

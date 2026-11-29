@@ -1,0 +1,289 @@
+{
+  "note": "剪映/AI 视频里常见的 12 个热门观感，作为「选风格时用户能说出口的名字」。它们不是 12 套新引擎，而是映射到本 skill 的 47 款规格（44 款上游 + house 黑金 + morph、render3d 两款补齐）；先全量保留，后续再按使用频率筛。",
+  "trends": [
+    {
+      "key": "trend-handdrawn",
+      "label": "逐帧手绘",
+      "en": "FRAME-BY-FRAME HANDDRAWN",
+      "maps_to": "sketch",
+      "one": "铅笔起稿、墨线描出、马克笔铺色，手和笔一路画给你看。",
+      "fit": "过程 · 手作 · 教学 · 原理拆解",
+      "why": "已有「手绘过程」规格：最大的识别点是手与笔，不是滤镜。",
+      "keywords": [
+        "逐帧手绘",
+        "手绘动画",
+        "手绘",
+        "铅笔",
+        "手作",
+        "过程"
+      ],
+      "preview": "handdrawn",
+      "aliases": [
+        "逐帧手绘",
+        "手绘动画",
+        "手绘"
+      ]
+    },
+    {
+      "key": "trend-isometric",
+      "label": "等轴 2.5D",
+      "en": "ISOMETRIC 2.5D",
+      "maps_to": "isometric",
+      "one": "浅灰纸上的等轴测小城，只高亮正在讲的部件，最后零件真的动起来。",
+      "fit": "结构 · 剖面 · 产品 · 空间关系",
+      "why": "已有「等轴测剖面」规格，直接对应。",
+      "keywords": [
+        "等轴",
+        "2.5D",
+        "轴测",
+        "小城",
+        "剖面",
+        "结构"
+      ],
+      "preview": "isometric",
+      "aliases": [
+        "等轴 2.5D",
+        "等轴2.5D",
+        "等轴",
+        "2.5D"
+      ]
+    },
+    {
+      "key": "trend-flat",
+      "label": "扁平矢量",
+      "en": "FLAT VECTOR",
+      "maps_to": "memphis",
+      "one": "纯色块、硬边、无渐变，几何形状直接拼出主体。",
+      "fit": "概念 · 对比 · 商业 · 轻科普",
+      "why": "孟菲斯波普是最接近的扁平波普语法；要更冷静可换 isotype。",
+      "keywords": [
+        "扁平",
+        "矢量",
+        "色块",
+        "插画",
+        "几何",
+        "波普"
+      ],
+      "preview": "flat",
+      "aliases": [
+        "扁平矢量",
+        "扁平",
+        "矢量插画"
+      ]
+    },
+    {
+      "key": "trend-line",
+      "label": "线条动画",
+      "en": "LINE ANIMATION",
+      "maps_to": "darkgold",
+      "one": "暗底上一根发光线，一笔画出机制、路径或因果关系。",
+      "fit": "原理 · 机制 · 路径 · 抽象概念",
+      "why": "暗金线描的「一根线贯穿全片」正是这个观感的骨。",
+      "keywords": [
+        "线条",
+        "线稿",
+        "发光",
+        "路径",
+        "一笔画",
+        "机制"
+      ],
+      "preview": "line",
+      "aliases": [
+        "线条动画",
+        "线条",
+        "线稿动画"
+      ]
+    },
+    {
+      "key": "trend-3d",
+      "label": "3D 渲染",
+      "en": "RENDER 3D",
+      "maps_to": "render3d",
+      "one": "棚拍光下的真实材质物体，慢速环绕，字落在物体旁边。",
+      "fit": "产品 · 结构 · 空间 · 技术原理",
+      "why": "此前 44 款上游里只有 clay 的黏土 3D；这次新增 render3d 规格，写实 3D 仍需预渲染或 Three.js。",
+      "keywords": [
+        "3D",
+        "渲染",
+        "产品",
+        "材质",
+        "棚拍",
+        "环绕",
+        "空间"
+      ],
+      "preview": "render3d",
+      "aliases": [
+        "3D 渲染",
+        "3D渲染",
+        "三维渲染",
+        "写实 3D"
+      ]
+    },
+    {
+      "key": "trend-morph",
+      "label": "形变动画",
+      "en": "SHAPE MORPH",
+      "maps_to": "morph",
+      "one": "一个形状连续变成下一个概念：圆 → 细胞 → 漏斗 → 人形，形变本身就是论证。",
+      "fit": "概念 · 转化 · 过程 · 对比",
+      "why": "此前 44 款上游没有专门的形状连续体；这次新增 morph 规格。",
+      "keywords": [
+        "形变",
+        "变形",
+        "morph",
+        "过渡",
+        "连续",
+        "转化",
+        "形状"
+      ],
+      "preview": "morph",
+      "aliases": [
+        "形变动画",
+        "形变",
+        "形状动画",
+        "morph"
+      ]
+    },
+    {
+      "key": "trend-sticker",
+      "label": "贴纸风科普",
+      "en": "STICKER EXPLAINER",
+      "maps_to": "collage",
+      "one": "纸片、白边、投影、胶带，像把知识贴在手账上。",
+      "fit": "轻科普 · 生活 · 清单 · 步骤",
+      "why": "半调拼贴的纸片与胶带语法最接近；更碎的剪字用 ransom。",
+      "keywords": [
+        "贴纸",
+        "纸片",
+        "拼贴",
+        "胶带",
+        "科普",
+        "手账"
+      ],
+      "preview": "sticker",
+      "aliases": [
+        "贴纸风科普",
+        "贴纸风",
+        "贴纸"
+      ]
+    },
+    {
+      "key": "trend-hud",
+      "label": "赛博朋克 HUD",
+      "en": "CYBERPUNK HUD",
+      "maps_to": "neon",
+      "one": "深底青紫、扫描线、环形仪表，信息像从未来界面里长出来。",
+      "fit": "科技 · 数据 · 网络 · 未来",
+      "why": "霓虹赛博已有灯管、故障错位与扫描线，HUD 只需加仪表语法。",
+      "keywords": [
+        "HUD",
+        "赛博",
+        "霓虹",
+        "界面",
+        "科技",
+        "扫描线"
+      ],
+      "preview": "hud",
+      "aliases": [
+        "赛博朋克 HUD",
+        "赛博朋克HUD",
+        "HUD",
+        "赛博朋克"
+      ]
+    },
+    {
+      "key": "trend-collage",
+      "label": "拼贴剪贴",
+      "en": "CUT-OUT COLLAGE",
+      "maps_to": "ransom",
+      "one": "报纸剪字、半调网点、胶带、错位，像一页被剪过的档案。",
+      "fit": "史料 · 辟谣 · 事件 · 人文",
+      "why": "剪报拼字直接对应；需要大块纸片时叠加 collage。",
+      "keywords": [
+        "拼贴",
+        "剪报",
+        "半调",
+        "剪贴",
+        "档案",
+        "报纸"
+      ],
+      "preview": "collage",
+      "aliases": [
+        "拼贴剪贴",
+        "拼贴",
+        "剪贴"
+      ]
+    },
+    {
+      "key": "trend-glass",
+      "label": "弥散渐变 / 玻璃拟态",
+      "en": "GRADIENT / GLASSMORPHISM",
+      "maps_to": "aurora",
+      "one": "模糊光斑缓慢流动，毛玻璃卡片一层层浮上来，数值在卡上发光。",
+      "fit": "抽象 · 数据 · 未来 · 品牌",
+      "why": "极光已有毛玻璃卡片与光斑；要更克制可换 keynote。",
+      "keywords": [
+        "弥散",
+        "渐变",
+        "玻璃",
+        "毛玻璃",
+        "光斑",
+        "glass"
+      ],
+      "preview": "glass",
+      "aliases": [
+        "弥散渐变",
+        "玻璃拟态",
+        "毛玻璃",
+        "渐变"
+      ]
+    },
+    {
+      "key": "trend-bauhaus",
+      "label": "几何构成 / 包豪斯",
+      "en": "BAUHAUS GEOMETRY",
+      "maps_to": "constructivist",
+      "one": "红黄蓝、圆三角、网格与斜切，版式本身就是论证。",
+      "fit": "观点 · 对比 · 设计 · 思想史",
+      "why": "构成主义蒙太奇最接近；要更冷静可换 swiss。",
+      "keywords": [
+        "包豪斯",
+        "几何",
+        "构成",
+        "红黄蓝",
+        "网格",
+        "斜切"
+      ],
+      "preview": "bauhaus",
+      "aliases": [
+        "几何构成",
+        "包豪斯",
+        "几何"
+      ]
+    },
+    {
+      "key": "trend-synthwave",
+      "label": "复古 Synthwave",
+      "en": "RETRO SYNTHWAVE",
+      "maps_to": "vapor",
+      "one": "落日渐变、霓虹网格、铬金属字、VHS 扫描线。",
+      "fit": "复古 · 科技史 · 游戏 · 流行文化",
+      "why": "蒸汽波直接对应；要更冷可换 neon。",
+      "keywords": [
+        "Synthwave",
+        "蒸汽波",
+        "复古",
+        "霓虹",
+        "网格",
+        "落日"
+      ],
+      "preview": "synthwave",
+      "aliases": [
+        "复古 Synthwave",
+        "Synthwave",
+        "蒸汽波",
+        "复古霓虹"
+      ]
+    }
+  ]
+}

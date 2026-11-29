@@ -1,0 +1,16 @@
+{
+  "house": "blackgold-chronicle",
+  "show": [
+    {"key": "blackgold-chronicle", "label": "黑金编年（本 skill 默认）", "why": "科学史、机制、人物决策；庄重可信，字幕承载叙事"},
+    {"key": "darkgold", "label": "暗金线描", "why": "痛点、原理、自我代入；发光线稿 + 贯穿道具"},
+    {"key": "starfield", "label": "星空光点", "why": "抽象概念、数学、宇宙；一颗光点贯穿全片"},
+    {"key": "investigation", "label": "视觉调查", "why": "史料、辟谣、事件复盘；原文 + 红圈 + 时间线"},
+    {"key": "editorial", "label": "杂志编辑", "why": "人文长文、思想史；版面本身讲故事"},
+    {"key": "swiss", "label": "瑞士网格动态字", "why": "数据、观点、对比；大字就是画面"},
+    {"key": "blueprint", "label": "蓝图专利图", "why": "技术史、结构原理；构造线 → 物体线 → 尺寸线"},
+    {"key": "chalk", "label": "粉笔黑板", "why": "公式、教学、推导；板书逐步累积"},
+    {"key": "gufeng", "label": "古风", "why": "历史事件、两难选择；剪影 + 朱印 + 金色数字"},
+    {"key": "minimal", "label": "留白极简", "why": "一个概念讲透；一屏一个字"},
+    {"key": "cards", "label": "卡牌对战", "why": "商业、博弈、力量对比；数值对撞"}
+  ]
+}

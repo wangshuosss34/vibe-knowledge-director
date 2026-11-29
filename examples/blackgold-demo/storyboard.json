@@ -1,0 +1,156 @@
+{
+  "meta": {
+    "topic": "遗忘曲线",
+    "insight": "遗忘不是失败，是记忆的默认设置；对抗它的是间隔，不是蛮力。",
+    "title": "遗忘的形状",
+    "subtitle": "艾宾浩斯与遗忘曲线",
+    "en": "The Shape of Forgetting",
+    "style": "blackgold-chronicle",
+    "sfxProfile": "standard",
+    "sfxGain": -2,
+    "autoDuck": true,
+    "bg": {
+      "center": "#0b0a09",
+      "edge": "#020202",
+      "stars": 40,
+      "grain": 0.5
+    },
+    "width": 1920,
+    "height": 1080,
+    "bgmExport": "silent"
+  },
+  "scenes": [
+    {
+      "id": "open",
+      "type": "ColdOpen",
+      "in": "fade",
+      "fadeIn": 0.8,
+      "props": {
+        "year": "1885",
+        "who": "赫尔曼·艾宾浩斯",
+        "latin": "Über das Gedächtnis",
+        "work": "论记忆",
+        "seal": "忆",
+        "kicker": "一条曲线的诞生",
+        "title": "遗忘的形状",
+        "en": "The Shape of Forgetting"
+      },
+      "subs": [
+        {
+          "zh": "1885 年，他给自己出了一道遗忘题",
+          "at": 1.0
+        }
+      ],
+      "events": [
+        {
+          "name": "draw",
+          "at": "sub0.in",
+          "sfx": {
+            "type": "scratch",
+            "gain": -8
+          }
+        }
+      ]
+    },
+    {
+      "id": "wall",
+      "type": "EvidenceWall",
+      "anchor": "title",
+      "in": "flash",
+      "props": {
+        "year": "1885",
+        "who": "艾宾浩斯的实验",
+        "work": "论记忆",
+        "seal": "忆",
+        "kicker": "保留率",
+        "title": "还记得多少",
+        "watermark": "忆",
+        "rows": [
+          {
+            "label": "20 分钟后",
+            "value": "58%",
+            "note": "刚背完的六成"
+          },
+          {
+            "label": "1 小时后",
+            "value": "44%",
+            "note": "不到一半"
+          },
+          {
+            "label": "1 天后",
+            "value": "33%",
+            "note": "只剩三分之一"
+          }
+        ]
+      },
+      "subs": [
+        {
+          "zh": "20 分钟后，他忘掉了 42%",
+          "at": 1.2
+        }
+      ],
+      "events": [
+        {
+          "name": "s1",
+          "at": "sub0.in",
+          "sfx": {
+            "type": "wood",
+            "gain": -4
+          }
+        },
+        {
+          "name": "s2",
+          "at": "s1+2b",
+          "sfx": {
+            "type": "knock",
+            "gain": -5
+          }
+        },
+        {
+          "name": "s3",
+          "at": "s2+2b",
+          "sfx": {
+            "type": "thud",
+            "gain": -6
+          }
+        }
+      ]
+    },
+    {
+      "id": "close",
+      "type": "CloseCard",
+      "anchor": "reveal",
+      "minSec": 8.5,
+      "in": "wipe",
+      "fadeOut": 1.0,
+      "props": {
+        "big": "间隔重复",
+        "small": "不是记得更久，是忘得更慢",
+        "en": "Spaced Repetition",
+        "footer": "1885 · 艾宾浩斯 · 2026",
+        "seal": "忆"
+      },
+      "subs": [
+        {
+          "zh": "对抗遗忘的不是重复，是间隔",
+          "at": 1.0
+        }
+      ],
+      "events": [
+        {
+          "name": "final",
+          "at": "sub0.in",
+          "sfx": [
+            "stamp",
+            {
+              "type": "sub",
+              "gain": -5
+            }
+          ],
+          "shake": 6,
+          "flash": 3
+        }
+      ]
+    }
+  ]
+}

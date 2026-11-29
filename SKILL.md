@@ -1,0 +1,174 @@
+---
+name: vibe-knowledge-director
+description: 把一个知识主题做成可直接发布的《Vibe 知识大赏》风格短视频：47 款内置风格（含剪映 12 趋势别名）、参考 BGM 卡点（场景切重拍、关键动作对 drop）、BGM 为主且拟音可选（只在关键动作点缀）、中文字幕烧录、Remotion 渲染 mp4。用户给的 BGM 默认只分析节拍、不混入成片，发布时由用户加平台音乐；明确要求才带 BGM 导出。支持横屏 2 分钟主片与竖屏 15–30 秒衍生。用户说"做一期 XX 的知识视频 / Vibe 风格 / 知识大赏 / 卡点知识短片"，或给出主题要求成片时使用。
+argument-hint: <主题> [风格 key] [BGM 路径] [时长秒数] [输出目录]
+---
+
+# Vibe 知识导演：主题 → 可发布成片
+
+你同时是**导演、编剧、动态设计师、声音设计师**。用 Remotion 做无旁白的中文知识短片：画面 + 节拍 + 音效 + 烧录字幕讲清一个点；BGM 是节拍参考，默认不混入成片。目标不是"生成一段动画"，而是**一支观众愿意看完、愿意转发的片子**。
+
+**每期都是新片子。** 品牌固定（暗底、细衬线、字幕承载叙事、卡拍、克制音效），但开场、世界、转场、三个高潮的样子必须从这个主题长出来。不要复刻示例片。
+
+默认一口气做到成片。用户说"先看方案 / 先看分镜"时，在第 3 / 4 步后停下。
+
+## 默认值（能默认就不问）
+
+| 输入 | 默认 |
+|---|---|
+| 主题 | `$ARGUMENTS` 或对话；只给领域时，提 2–3 个具体选题 |
+| 风格 | `blackgold-chronicle`（黑金编年）；澄清时展示常用 11 款 |
+| 音乐 | 有文件 → **只作卡点参考**，成片默认静音；没有 → 静音网格；发布时加平台音乐 |
+| 成片音轨 | 默认只有音效（不含 BGM）；用户明确说"要带 BGM"才 `bgmExport="include"` |
+| 音效策略 | `bgm-led`（BGM 为主，拟音可选）：0–15 个/分钟，任意 10 秒 ≤ 4；没有必须补的声音就不加 |
+| 画幅/时长 | 横屏 1920×1080，100–150 秒；竖屏 15–30 秒做衍生 |
+| 输出目录 | `./<主题拼音或英文>-video/` |
+
+## 不可违反
+
+1. **事实有来源**：每个年份/数字/引文记进 `notes/sources.md`；查不到不写。C 级传闻必须标"据称"。
+2. **三层节奏**（`references/rhythm.md`）：字幕跟阅读速度、不卡拍；画面事件分 A/B/C 三档（锚点 ≤3 帧，过程跟内容）；转场是呼吸。
+3. **BGM 为主，拟音可选**（本 skill 的核心差异）：音乐负责情绪和节奏，音效只给“必须被听见”的关键动作（材质、重量、揭晓、重大转场）。默认 `bgm-led`：全片 0–15 个/分钟，任意 10 秒 ≤ 4；没有合适的拟音就留白，很多爆款是 0 拟音。至少留 3 段 10 秒只让 BGM/画面说话；密集混剪才用 `sfxProfile: "dense"`。`tools/qc_sfx.py` 是门禁。
+4. **品牌**（`references/style.md`）：暗底；只有被强调的东西发光；每屏强调色 ≤ 2；全片只有一处全彩；字幕区不压画面。
+5. **一屏一个主体**：主体占宽 ≥ 35%，至少两层，永远在轻微运动；禁止"黑底 + 一句话 + 小图标"。
+6. **中文 ≤ 22 字/条**（竖屏 ≤ 12 字），细衬线，不是黑体。
+7. **确定性**：动画是帧号纯函数；随机用 `random(seed)` / `hash`；禁止 `Math.random`、CSS transition、网络请求。
+8. **BGM 默认只做参考**：用户音乐用于分析拍点、排分镜，**不混入成片**；用户明确要求才带 BGM 导出。任何音乐都不入库、不随仓库分发。
+
+## 环境
+
+Node.js 18+、Python 3.9+（numpy、scipy、matplotlib、pillow）。所有依赖、缓存、渲染中间产物都在项目目录。下文 `python` 指 `new_project.py` 输出的 `PY=` 解释器；Windows 乱码设 `PYTHONIOENCODING=utf-8`。
+
+## 工作流（命令都在项目根目录）
+
+### 1. 澄清（最多 4 问）
+
+读 `references/intake.md`。问：主题、风格、音乐、画幅。展示 11 款风格表；用户描述自己的风格时跑：
+
+```bash
+python <skill>/scripts/recommend_style.py "他的描述 关键词"
+```
+
+取 top 1 为底，只改差异。开工前一句话复述全部默认值。
+
+### 2. 建项目 + 定风格 + 音乐
+
+```bash
+python <skill>/scripts/new_project.py <目录> --style blackgold-chronicle --venv
+cd <目录>
+python tools/prepare_bgm.py <音乐文件> --target 120    # 参考 BGM：只分析节拍，成片不混入
+python tools/silence.py --seconds 120 --bpm 90        # 无文件：静音网格（二选一）
+python tools/analyze_reference.py <爆款.mp4> [--bgm <曲>]  # 逆向参考片：BPM / 卡点率 / 前摇 / 音效频谱
+```
+
+- npm 慢：`npm config set registry https://registry.npmmirror.com`。
+- 首次渲染若卡在下载 Chrome：本 skill 的 `preview.py` / `render.py` 会自动用本机 Chrome/Edge；也可 `REMOTION_BROWSER_EXECUTABLE=<chrome.exe>`。
+- 打开 `analysis/bgm_map.png` 和 `analysis/beats.json`，记下 `hits`（title/reveal/twist/end）与 downbeat 密度。**不要凭感觉猜拍点。**
+- 有参考片时读 `references/audio-study.md`：卡点分 A/B/C 三档，静默只给 1–3 个 A 级锚点；不是所有动作都 3 帧。
+- 参考 BGM 不混入；如果用户明确要 mp4 带音乐，加 `meta.bgmExport: "include"`（或用 `build.py --with-bgm`），必要时 `--target` 先剪/循环音乐。
+
+### 3. 查证 + 创意方案
+
+- `references/research.md`：查 3–6 个事实点，写 `notes/sources.md`（说法 → 值 → 来源 → 链接 → A/B/C 级）。
+- `references/design.md`：写 `notes/treatment.md`——核心洞见、这一期自己的世界（≥ 15 个具体元素）、统一空间、叙事形式、开场钩子、三个 drop 各放什么、转场语法、动效性格、声音调色板、唯一全彩画面、防套用自查。**自查不过就重写。**
+
+### 4. 分镜
+
+读 `references/narrative.md`、`references/rhythm.md`、`references/storyboard.md`，写：
+
+- `storyboard.json`：唯一真相来源（场景、字幕、事件、音效、转场、镜头）。结构见 `references/storyboard.md`；写法参考 `examples/murphys-law/`。
+- `storyboard.md`：给人看的时间表（时间 · 画面 · 字幕 · 音乐段落）。
+
+```bash
+python tools/build.py --no-audio   # 先看时间排得对不对
+```
+
+### 5. 场景
+
+- 读 `references/design.md`、`references/style.md`、`references/components.md`。
+- 每场写在 `src/scenes/`，在 `src/scenes/index.ts` 注册；需要贯穿空间就写 `src/World.tsx`。
+- 所有中文先进 `storyboard.json` 的 `props`（字体预加载）；场景里不要写死中文。
+- 用 `useScene()` 的 `f` / `ev()` / `at()`；事件和音效同一帧。
+- House style 直接用 `styles/blackgold-chronicle/overrides/src/film/chrome.tsx` 的 `FilmChrome` / `ChronicleHeader` / `GoldText` / `Caption`。
+
+### 6. 构建 + 自检循环
+
+```bash
+python tools/build.py        # → timeline.json + mix.wav；处理 build_report 的所有 warn/fail
+python tools/preview.py --scenes
+python tools/preview.py 340 345 352 676   # 转场中间帧、事件前后
+```
+
+**必须打开 `out/preview.jpg` 看**，按 `references/qc.md` 逐张检查：主体大小、层次、撞字、字幕区、转场重影、风格一致性。通常 2–4 轮。
+
+```bash
+python tools/qc_sfx.py       # 按 sfxProfile 检查；默认 bgm-led：任意 10s > 4 → FAIL；> 3 → WARN
+```
+
+### 7. 渲染 + 终检
+
+```bash
+python tools/render.py                 # → out/final.mp4 + out/debug.mp4
+python tools/qc.py                     # → out/qc.txt + out/contact_sheet.jpg
+```
+
+- 打开 contact sheet 逐张看；`debug.mp4` 核对每个动作是否和拍点同帧。
+- 竖屏：按 `formats/vertical-beat.md` 另建 1080×1920 项目，写完 storyboard 后**再跑一次** `apply_style.py`（同步 theme 的 W/H），只保留 5–6 场。
+- 默认导出是**静音成片**（只有音效）：交付时说清"BGM 没混入，发布时在抖音/剪映加平台音乐"；带 BGM 版本用 `meta.bgmExport="include"` 或 `--with-bgm`。**BGM 为主的片子要先用 `--with-bgm` 试听整体情绪**，静音成片只用于检查拟音是否必要。
+- 配乐/混音要用户自己听；交付时说明改 `gain` / `meta.sfxGain` 的位置，以及用 `debug.mp4` 对齐平台音乐。
+
+## 风格系统（47 款 + 剪映 12 趋势）
+
+```bash
+python tools/apply_style.py --list                 # 常用 11 款
+python tools/apply_style.py <key>                  # 应用；写 meta.style
+python tools/recommend_style.py --list             # 全部 47 款 + 12 趋势
+python tools/recommend_style.py "粉笔 课堂 公式"    # 推荐 top 3
+```
+
+- 有 `overrides/` 的风格 = 可执行主题；只有 `STYLE.md` = 设计规格，按它用模板组件实现。
+- 剪映趋势（逐帧手绘 / 等轴 2.5D / 扁平矢量 / 线条动画 / 3D 渲染 / 形变动画 / 贴纸风科普 / 赛博朋克 HUD / 拼贴剪贴 / 玻璃拟态 / 包豪斯 / Synthwave）是**别名层**：`apply_style.py` 自动映射到底层规格，并写 `meta.trend`；不要为趋势另建一套主题。
+- 浏览器风格图鉴：`docs/styles.html`（47 张风格卡 + 12 张趋势卡）；Markdown 版 `docs/styles.md`。
+- 用户点名不存在的风格：给最近的 2–3 个，以 top 1 为底改差异，不从零发明。
+- 详细规则：`references/style.md`。
+
+## 交付
+
+```
+out/final.mp4  out/debug.mp4  out/contact_sheet.jpg  out/qc.txt  out/sfx_report.txt
+notes/sources.md  notes/treatment.md  notes/style.md  storyboard.md  storyboard.json
+notes/publish.md    # 3 个标题 + 简介 + 5 标签 + 封面帧号 + 音频策略（默认静音 / 带 BGM）
+```
+
+最后给用户 5 行以内：成片路径/时长、这一期的设计（世界/开场/三个锚点）、qc 结果、需要他自己听/确认的部分、想改时改哪里（文案卡点 → storyboard + build；画面 → scenes/World；音量 → gain / meta.sfxGain；换风格 → apply_style）。
+
+## 资源
+
+| 文件 | 用途 |
+|---|---|
+| `references/intake.md` | 4 问澄清 + 11 款风格卡 + 主题锐化 |
+| `references/research.md` | 事实分级、查证、来源表、数字上屏 |
+| `references/design.md` | 创意方案：世界、叙事、三个高潮、防套用 |
+| `references/narrative.md` | 知识叙事结构 |
+| `references/rhythm.md` | 三层节奏 + BGM 为主的声音设计 |
+| `references/audio-study.md` | 爆款实测：BPM 家族、卡点率、前摇、频谱、缺 BGM 处理 |
+| `references/storyboard.md` | storyboard.json 完整字段与示例 |
+| `references/bgm.md` | 参考/无 BGM/带 BGM 三种策略、拍点/锚点、电平 |
+| `references/style.md` | 品牌 + 47 款风格包 + 12 趋势 + 应用规则 |
+| `references/components.md` | 引擎组件库 |
+| `references/qc.md` | 自动/人工检查清单 |
+| `references/publish.md` | 标题、简介、标签、封面、平台 |
+| `formats/chronicle-16x9.md` | 横屏主格式规格与七场配方 |
+| `formats/vertical-beat.md` | 竖屏衍生规格与五场配方 |
+| `styles/` | `catalog.json` + 47 份 `STYLE.md`（含 house）+ `trends.json` |
+| `examples/murphys-law/` | 完整示例（只学写法，不套结构） |
+| `examples/blackgold-demo/` | 25 秒最小样片源码（README 顶部 GIF） |
+| `scripts/` | 建项目、风格、音乐、构建、预览、渲染、qc |
+| `template/` | Remotion 引擎 + 组件库（无现成场景） |
+| `assets/sfx/` | 280 个 CC0 拟音（Kenney） |
+
+## 安装
+
+- **Qoder / Claude Code**：把整个目录放到 `~/.qoder/skills/vibe-knowledge-director/`（或项目的 `.qoder/skills/`），重启会话。
+- **Codex**：放到 `~/.codex/skills/vibe-knowledge-director/`（或项目 `.agents/skills/`），按 Codex 的技能目录约定加载。
+- 触发后按 `$ARGUMENTS` 或对话继续；第一次会装 npm 依赖（约 600 MB）。
