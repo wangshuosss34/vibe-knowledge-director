@@ -223,6 +223,7 @@ BGM 同一性不是靠 BPM 猜的：用 24 段对数频带（对混音/母带稳
 - 已发布到 GitHub（public，MIT）：<https://github.com/18862009583/vibe-knowledge-director>，共 439 个文件，10 个 topics；README 的 demo GIF、预览图、风格墙均为本地生成。
 - 已创建 `v1.0.0` tag 与 GitHub Release：<https://github.com/18862009583/vibe-knowledge-director/releases/tag/v1.0.0>。
 - 竖屏示例包 `examples/blackgold-vertical/` 已完成并实测：1080×1920 / 30fps / 24s / 5 场 / 4 条字幕 / 3 个拟音；`build.py` 0 警告（10 个卡点事件，偏差 >1 帧 0 个），`qc_sfx.py` PASS（8/min，最密 10 秒 3 个），`typecheck` 通过，`render.py` 出 `final.mp4`（30.3 MB）+ `debug.mp4`（7.9 MB），`qc.py` 七项全 PASS（峰值 −12.94 dBFS）。`build.py` 新增 `meta.maxZh`，竖屏字幕按 ≤12 字强制检查。
+- 补充 `references/camera.md`（12 个镜头模式、场景选镜、转场配对）与 `references/copy.md`（字幕文体、删字、数字纪律）；`SKILL.md` 第 4/5 步与 `qc.md` 已挂接。分镜后默认停一次等用户确认。
 
 **未做 / 需要你确认**：
 

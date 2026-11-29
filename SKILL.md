@@ -31,7 +31,7 @@ argument-hint: <主题> [风格 key] [BGM 路径] [时长秒数] [输出目录]
 3. **BGM 为主，拟音可选**（本 skill 的核心差异）：音乐负责情绪和节奏，音效只给“必须被听见”的关键动作（材质、重量、揭晓、重大转场）。默认 `bgm-led`：全片 0–15 个/分钟，任意 10 秒 ≤ 4；没有合适的拟音就留白，很多爆款是 0 拟音。至少留 3 段 10 秒只让 BGM/画面说话；密集混剪才用 `sfxProfile: "dense"`。`tools/qc_sfx.py` 是门禁。
 4. **品牌**（`references/style.md`）：暗底；只有被强调的东西发光；每屏强调色 ≤ 2；全片只有一处全彩；字幕区不压画面。
 5. **一屏一个主体**：主体占宽 ≥ 35%，至少两层，永远在轻微运动；禁止"黑底 + 一句话 + 小图标"。
-6. **中文 ≤ 22 字/条**（竖屏 ≤ 12 字），细衬线，不是黑体。
+6. **中文 ≤ 22 字/条**（竖屏 ≤ 12 字），细衬线，不是黑体；文体规则见 `references/copy.md`。
 7. **确定性**：动画是帧号纯函数；随机用 `random(seed)` / `hash`；禁止 `Math.random`、CSS transition、网络请求。
 8. **BGM 默认只做参考**：用户音乐用于分析拍点、排分镜，**不混入成片**；用户明确要求才带 BGM 导出。任何音乐都不入库、不随仓库分发。
 
@@ -74,7 +74,7 @@ python tools/analyze_reference.py <爆款.mp4> [--bgm <曲>]  # 逆向参考片�
 
 ### 4. 分镜
 
-读 `references/narrative.md`、`references/rhythm.md`、`references/storyboard.md`，写：
+读 `references/narrative.md`、`references/rhythm.md`、`references/copy.md`、`references/storyboard.md`，写：
 
 - `storyboard.json`：唯一真相来源（场景、字幕、事件、音效、转场、镜头）。结构见 `references/storyboard.md`；写法参考 `examples/murphys-law/`。
 - `storyboard.md`：给人看的时间表（时间 · 画面 · 字幕 · 音乐段落）。
@@ -95,7 +95,8 @@ python tools/build.py --no-audio   # 先看时间排得对不对
 
 ### 5. 场景
 
-- 读 `references/design.md`、`references/style.md`、`references/components.md`。
+- 读 `references/design.md`、`references/style.md`、`references/camera.md`、`references/components.md`。
+- 每场先按 `camera.md` 选一个镜头（微距证据 / 桌面俯拍 / 剖面推进 / 拉远揭晓…），再写组件；不要默认"大字 + 淡入"。
 - 每场写在 `src/scenes/`，在 `src/scenes/index.ts` 注册；需要贯穿空间就写 `src/World.tsx`。
 - 所有中文先进 `storyboard.json` 的 `props`（字体预加载）；场景里不要写死中文。
 - 用 `useScene()` 的 `f` / `ev()` / `at()`；事件和音效同一帧。
@@ -163,6 +164,8 @@ notes/publish.md    # 3 个标题 + 简介 + 5 标签 + 封面帧号 + 音频策
 | `references/rhythm.md` | 三层节奏 + BGM 为主的声音设计 |
 | `references/audio-study.md` | 爆款实测：BPM 家族、卡点率、前摇、频谱、缺 BGM 处理 |
 | `references/storyboard.md` | storyboard.json 完整字段与示例 |
+| `references/copy.md` | 字幕文体：五种句式、删字、数字纪律、改写例子 |
+| `references/camera.md` | 镜头语法：12 个镜头模式、场景选镜、转场配对、参考图用法 |
 | `references/bgm.md` | 参考/无 BGM/带 BGM 三种策略、拍点/锚点、电平 |
 | `references/style.md` | 品牌 + 47 款风格包 + 12 趋势 + 应用规则 |
 | `references/components.md` | 引擎组件库 |

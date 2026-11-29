@@ -190,7 +190,7 @@ git clone https://github.com/18862009583/vibe-knowledge-director.git ~/.qoder/sk
 ```
 vibe-knowledge-director/
 ├── SKILL.md                 Agent 的操作手册（入口）
-├── references/              查证、方案、叙事、节奏、分镜、风格、qc、发布
+├── references/              查证、方案、叙事、节奏、分镜、镜头、字幕文体、风格、qc、发布
 ├── formats/                 横屏主格式 / 竖屏衍生规格
 ├── styles/                  47 份 STYLE.md + 12 趋势别名 + catalog + house 主题
 ├── scripts/                 建项目、风格、音乐、构建、预览、渲染、qc
