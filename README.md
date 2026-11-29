@@ -166,7 +166,7 @@ Remotion 对个人和 3 人及以下公司免费；更大规模商用先读 [Rem
 
 你不需要自己敲 `new_project.py`、`prepare_bgm.py` 或 build / render。字幕、卡点、拟音和静音导出的默认规则都写在 [`SKILL.md`](SKILL.md)，不用每次重复。缺风格、时长、画幅或主题时，Agent 会按默认值或最多 4 个澄清问题补齐；缺 BGM 不追问，直接用静音网格。
 
-BGM 只影响拍点分析，默认不混入成片；要成片里带 BGM，就在需求里明确说「成片里要带这首歌」。
+BGM 只影响拍点分析，默认不混入成片；要成片里带 BGM，就在需求里明确说「成片里要带这首歌」。三种模式的对照见下面的「BGM 怎么处理」。
 
 触发词：「做一期 XX 的知识视频」「Vibe 知识大赏」「卡点知识短片」「知识科普视频」。
 
@@ -260,6 +260,24 @@ python tools/qc_sfx.py             # 音效密度检查
 3. **呼吸**：转场与留白；drop 前收紧，drop 上硬切。
 
 每场先按 [`references/camera.md`](references/camera.md) 选镜头（微距证据 / 桌面俯拍 / 剖面推进 / 拉远揭晓…），再写组件；字幕按 [`references/copy.md`](references/copy.md) 删字。
+
+## BGM 怎么处理
+
+参考 BGM 是节拍器，不是背景音乐。三种模式只改变成片音轨，分镜时间线都来自同一份 `analysis/beats.json`：
+
+| 模式 | 适合 | 怎么做 | 成片音轨 |
+|---|---|---|---|
+| 无 BGM 网格 | 没有音乐文件 | `python tools/silence.py --seconds 150 --bpm 90` | 只有音效 |
+| 参考 BGM（默认） | 有音乐，只想用它卡点 | `python tools/prepare_bgm.py my-track.mp3 --target 150` | 只有音效；**BGM 不混入** |
+| 带 BGM 导出 | 明确要 mp4 里就有这首歌 | 先 `prepare_bgm.py ... --target 150`，再 `build.py --with-bgm` 或 `meta.bgmExport="include"` | BGM + 音效 |
+
+**默认是“参考 BGM”，不是“带 BGM 导出”。** 只跑 `prepare_bgm.py` 不会把歌混进 mp4；要让成片自带音乐，必须再加 `--with-bgm` 或 `"bgmExport": "include"`。`build.py --no-bgm` 可以反过来临时强制静音。
+
+**BGM 会按实际片长裁剪或循环。** `--target` 就是成片长度（例如 150 秒）：歌更长就在小节线上剪掉多余部分，歌更短就在小节线上循环接上，让音乐继续对齐拍点。分镜改长或改短后，用新的 `--target` 重跑 `prepare_bgm.py` 再 build，不要沿用旧拍点；没有 BGM 时，`silence.py --seconds` 同样按实际片长写。`--target` 和音乐差太远时脚本会警告并保持原长，这时优先改内容，或先在剪辑软件里把音乐裁到片长。
+
+**发布时加平台音乐**：默认静音导出只留音效，并自动 +4 dB，给平台音乐留掩蔽余量。在抖音/剪映的曲库里选一首，再把第一句 drop 对到 `out/debug.mp4` 的拍点；若平台音乐盖住音效，把 `meta.sfxGain` 调到 +2~+4 重导。
+
+**带 BGM 导出时**：BGM 归一到 −19.5 dBFS，重击处自动压低 3 dB（`meta.autoDuck`）；混音要自己听一遍，模型听不到声音。参考曲只在本机使用，不随仓库分发。
 
 ## 它产出什么
 
@@ -381,7 +399,7 @@ vibe-knowledge-director/
 ## 常见问题
 
 **为什么不直接带 BGM？**  
-用户给的 BGM 通常只适合做卡点参考，而且平台发布时本来就要加音乐。默认导出只有画面 + 可选拟音，避免版权和二次混音问题；需要带 BGM 的版本时用 `--with-bgm`，脚本只分析拍点，不会把参考曲偷偷打进仓库。
+见上面的「BGM 怎么处理」。用户给的 BGM 通常只适合做卡点参考，而且平台发布时本来就要加音乐。默认导出只有画面 + 可选拟音，避免版权和二次混音问题；需要带 BGM 的版本时用 `--with-bgm`，参考曲不会被打进仓库。
 
 **真的可以一个拟音都不加吗？**  
 可以。BGM 已经承担情绪和重音时，0 拟音是合法成片，`qc_sfx.py` 会 PASS。需要加时，只加在材质、重量、揭晓、重大转场上，不铺满。

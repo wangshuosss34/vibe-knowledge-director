@@ -141,7 +141,7 @@ The agent then does the rest:
 
 You do not need to run `new_project.py`, `prepare_bgm.py`, build or render yourself. Subtitle length, beat anchors, Foley and silent-export rules live in [`SKILL.md`](SKILL.md) and do not need repeating. If style, duration, aspect or topic is missing, the agent uses defaults or asks at most 4 questions; a missing BGM is not a question, it just uses the silent grid.
 
-BGM only affects beat analysis and is not mixed into the final cut by default. If you want the track in the final video, say "include this song in the final video".
+BGM only affects beat analysis and is not mixed into the final cut by default. If you want the track in the final video, say "include this song in the final video". See "BGM handling" below for the three modes.
 
 Trigger phrases: "make a knowledge video about X", "Vibe Knowledge Awards", "beat-synced knowledge short".
 
@@ -217,6 +217,24 @@ Where to change things:
 - Visuals → `src/scenes/`
 - Levels → `gain` / `meta.sfxGain`
 - Style → `python tools/apply_style.py --list`, then e.g. `python tools/apply_style.py 玻璃拟态`
+
+## BGM handling
+
+A reference BGM is a metronome, not background music. The three modes change only the final audio track; the storyboard timeline always comes from the same `analysis/beats.json`:
+
+| Mode | Use when | How | Final audio |
+|---|---|---|---|
+| Silent grid | No music file | `python tools/silence.py --seconds 150 --bpm 90` | SFX only |
+| Reference BGM (default) | You have a track and only want its beats | `python tools/prepare_bgm.py my-track.mp3 --target 150` | SFX only; **BGM not mixed in** |
+| Export with BGM | The mp4 itself must contain the track | Run `prepare_bgm.py ... --target 150`, then `build.py --with-bgm` or set `meta.bgmExport="include"` | BGM + SFX |
+
+**The default is "reference BGM", not "export with BGM".** Running `prepare_bgm.py` alone does not put the track into the mp4; to include it you must also pass `--with-bgm` or set `"bgmExport": "include"`. `build.py --no-bgm` forces a silent export.
+
+**The BGM is trimmed or looped to the actual duration.** `--target` is the final length (for example 150 seconds): a longer track is cut on bar lines, a shorter one is looped on bar lines so the beat grid stays aligned. If the storyboard gets longer or shorter, rerun `prepare_bgm.py` with the new `--target` before building; do not reuse the old anchors. Without BGM, pass the same actual length to `silence.py --seconds`. If the target is too far from the track, the script warns and keeps the original length; change the content or trim the track in an editor instead.
+
+**Add platform music when publishing:** the silent export keeps SFX only and raises them by 4 dB to leave masking room. Pick a track from the Douyin/Jianying library and align its first drop to the beat marks in `out/debug.mp4`; if the platform music buries the SFX, raise `meta.sfxGain` by 2–4 and re-export.
+
+**When exporting with BGM:** the BGM is normalized to −19.5 dBFS and ducked by 3 dB on heavy hits (`meta.autoDuck`); listen to the mix yourself, the model cannot hear it. Reference tracks stay local and are never distributed with the repo.
 
 ## What you get
 
