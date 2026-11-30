@@ -51,7 +51,7 @@
 | 角落标签跟着镜头飘走、出画 | 用 `<Meta>` 或 `<Hud>` 包起来 |
 | pan 期间画面变黑 | World 的可见度要按"份额"算（pan 线性交接），不要用场景内容的不透明度 |
 | 渲染报 Chrome out of memory | `python tools/render.py --concurrency 2`；减少大面积 blur / drop-shadow、上千个 DOM 元素（改用 canvas） |
-| 首次渲染卡在下载 Chrome | 优先复用 Remotion 的 Headless Shell 缓存。可用 `VKV_BROWSER_FROM=<另一个 Remotion 项目>` 重跑 new_project，或用 `REMOTION_BROWSER_EXECUTABLE` 显式指定已有浏览器 |
+| 首次渲染卡在下载 Chrome | 脚本会优先用已装的 Remotion Headless Shell，缺失时自动回退本机 Chrome/Edge。也可用 `VKV_BROWSER_FROM=<另一个 Remotion 项目>` 重跑 new_project，或用 `REMOTION_BROWSER_EXECUTABLE` 显式指定已有浏览器 |
 | 并发升高后反而更慢 | 固定同一短样，优先用 Headless Shell，再分别测 `--concurrency 1` 和 `4`，结合实测决定整片并发 |
 | 卡点"感觉"不对，但报告全过 | 事件挂错了拍：加 `--debug` 生成调试片，找到那一帧，改 `at` / `snap` |
 | 音效太响 / 太轻 / 听不见 | 单个改 `gain`，整体改 `meta.sfxGain`；静音成片加平台音乐后听不见，先把 `sfxGain` +2~+4 重导。鼓很密的段落用短促的真实拟音（knock / click / stamp），柔和的合成音会被盖住 |

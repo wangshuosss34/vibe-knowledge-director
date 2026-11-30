@@ -16,8 +16,8 @@ argument-hint: <主题> [风格 key] [BGM 路径] [时长秒数] [输出目录]
 
 | 输入 | 默认 / 交互 |
 |---|---|
-| 主题 | `$ARGUMENTS` 或对话；只给领域时，用选择题给 2–4 个具体选题 |
-| 风格 | `blackgold-chronicle`（黑金编年）作为推荐项；澄清时给黑金和按主题推荐的候选 |
+| 主题 | `$ARGUMENTS` 或对话；只给领域时，用选择题给 4 个具体选题 + 工具自带「其他」（共 5 个） |
+| 风格 | `blackgold-chronicle`（黑金编年）作为推荐项；澄清时给 4 个候选（黑金 + 3 个按主题推荐）+ 工具自带「其他」 |
 | 画幅 | 默认横屏 1920×1080；用户说竖屏才做 9:16 1080×1920，不单独问 |
 | 时长 | 默认 150 秒（2 分 30 秒）；用户说了就按用户的，不单独问 |
 | 音乐 | 有文件 → **只作卡点参考**，成片默认静音；没有 → 静音网格；发布时加平台音乐。不单独问 |
@@ -25,7 +25,7 @@ argument-hint: <主题> [风格 key] [BGM 路径] [时长秒数] [输出目录]
 | 音效策略 | `bgm-led`（BGM 为主，拟音可选）：0–15 个/分钟，任意 10 秒 ≤ 4；没有必须补的声音就不加 |
 | 输出目录 | `./<主题拼音或英文>-video/` |
 
-**只澄清主题和风格。** 开工前按 `references/intake.md` 问缺的主题和风格；画幅、时长、BGM 不单独问，按上表默认，用户主动说了就以用户为准。只有用户明确说“你定 / 直接做 / 别问”才连主题和风格也用默认，不要因为用户没秒回就替他选。
+**只澄清主题和风格。** 开工前按 `references/intake.md` 用 `AskUserQuestion` 问缺的主题和风格；画幅、时长、BGM 不单独问，按上表默认，用户主动说了就以用户为准。只有用户明确说“你定 / 直接做 / 别问”才连主题和风格也用默认，不要因为用户没秒回就替他选。
 
 ## 不可违反
 
@@ -49,14 +49,14 @@ Node.js 18+、Python 3.10+（numpy、scipy、matplotlib、pillow）。所有依�
 
 ### 1. 澄清（只问主题和风格，最多 2 问）
 
-读 `references/intake.md`。只问缺的主题和风格。交互工具可用时按它支持的选项数给 2–4 个具体选项，用工具自带的「其他」；工具不可用时在对话里一次问清。画幅、时长、BGM 不单独问：默认横屏 1920×1080、150 秒、无 BGM 静音网格；用户主动指定了就按用户。用户已经明确给的项不要重复问；只有用户说“你定 / 直接做 / 别问”才用默认值。
+读 `references/intake.md`。开工前用 `AskUserQuestion` 只问缺的主题和风格；每问给 4 个具体选项（Qoder 单题上限），最后一项用工具自带的「其他」，合计 5 个，不要手写第二个“其他”。画幅、时长、BGM 不单独问：默认横屏 1920×1080、150 秒、无 BGM 静音网格；用户主动指定了就按用户。用户已经明确给的项不要重复问；只有用户说“你定 / 直接做 / 别问”才用默认值。
 
 | 问 | 给什么选项 |
 |---|---|
-| 主题 | 只给领域时：2–4 个能拍的具体选题 |
-| 风格 | 推荐黑金编年，再用 `recommend_style.py` 选 1–3 个候选 |
+| 主题 | 只给领域时：4 个能拍的具体选题 + 「其他」 |
+| 风格 | 推荐黑金编年 + 3 个按主题用 `recommend_style.py` 选出的候选 + 「其他」 |
 
-给风格候选时先放黑金编年，再给少量题材匹配项。用户描述自己的风格时跑：
+**风格必须用选择题**：第 1 项放推荐的黑金编年，另 3 项按主题推荐；不要把 11 款或 47 款整张表丢给用户，也不要手写第二个“其他”。用户描述自己的风格时跑：
 
 ```bash
 python <skill>/scripts/recommend_style.py "他的描述 关键词"
@@ -69,16 +69,16 @@ python <skill>/scripts/recommend_style.py "他的描述 关键词"
 ```bash
 python <skill>/scripts/new_project.py <目录> --style blackgold-chronicle --venv
 cd <目录>
-python tools/prepare_bgm.py <音乐文件> --target 120    # 参考 BGM：只分析节拍，成片不混入
-python tools/silence.py --seconds 120 --bpm 90        # 无文件：静音网格（二选一）
+python tools/prepare_bgm.py <音乐文件> --target 150    # 参考 BGM：只分析节拍，成片不混入
+python tools/silence.py --seconds 150 --bpm 90        # 无文件：静音网格（二选一）
 python tools/analyze_reference.py <爆款.mp4> [--bgm <曲>]  # 逆向参考片：BPM / 卡点率 / 前摇 / 音效频谱
 ```
 
 - npm 慢：`npm config set registry https://registry.npmmirror.com`。
-- `preview.py` 和 `render.py` 默认用 Remotion 管理的 Chrome Headless Shell。首次下载受阻时，可用 `REMOTION_BROWSER_EXECUTABLE` 选一个已安装的浏览器。
+- `preview.py` / `render.py` 优先用 Remotion 管理的 Chrome Headless Shell；没有时自动回退本机 Chrome/Edge，不会卡在下载。也可用 `REMOTION_BROWSER_EXECUTABLE` 指定浏览器。
 - 打开 `analysis/bgm_map.png` 和 `analysis/beats.json`，记下 `hits`（title/reveal/twist/end）与 downbeat 密度。**不要凭感觉猜拍点。**
 - 有参考片时读 `references/audio-study.md`：卡点分 A/B/C 三档，静默只给 1–3 个 A 级锚点；不是所有动作都 3 帧。
-- 参考 BGM 默认取连续段，计划发布时在平台添加的音乐要对齐同一版本的起点和两个锚点。用户明确要内嵌音乐时用 `meta.bgmExport: "include"` 或 `build.py --with-bgm`。确需剪接时按 `references/bgm.md` 使用 `--mode splice`。
+- 参考 BGM 默认取连续段，计划发布时在平台添加的音乐要对齐同一版本的起点和两个锚点；从 0 秒截断且明显短于原曲时，脚本会提示改用 `--start`，平台音乐也要裁掉同样的开头。用户明确要内嵌音乐时用 `meta.bgmExport: "include"` 或 `build.py --with-bgm`。确需剪接时按 `references/bgm.md` 使用 `--mode splice`。
 
 ### 3. 查证 + 创意方案
 
@@ -87,7 +87,7 @@ python tools/analyze_reference.py <爆款.mp4> [--bgm <曲>]  # 逆向参考片�
 
 ### 4. 分镜
 
-读 `references/narrative.md`、`references/rhythm.md`、`references/copy.md`、`references/storyboard.md`，写。涉及推理、机制或数据对比时，用 `references/visual-explanation.md` 设计最难讲清的一镜，为它写出观众能追踪的证据。
+读 `references/narrative.md`、`references/rhythm.md`、`references/copy.md`、`references/storyboard.md`，写分镜。涉及推理、机制或数据对比时，用 `references/visual-explanation.md` 设计最难讲清的一镜，为它写出观众能追踪的证据。
 
 - `storyboard.json`：唯一真相来源（场景、字幕、事件、音效、转场、镜头）。结构见 `references/storyboard.md`；写法参考 `examples/murphys-law/`。
 - `storyboard.md`：给人看的时间表（时间 · 画面 · 字幕 · 音乐段落）。
@@ -111,7 +111,7 @@ python tools/build.py --no-audio   # 先看时间排得对不对
 - 读 `references/design.md`、`references/style.md`、`references/camera.md`、`references/components.md`。
 - 复杂 Remotion 场景（复杂转场、字幕动画、3D、Lottie、多轨音频）写代码前，可以先读可用的 Remotion 参考技能（如 `remotion-best-practices`）；它只是写法手册，不是运行依赖。普通镜头按本模板写，不要为它引入额外依赖；没有这个技能也能正常出片。
 - 每场先按 `camera.md` 选一个镜头（微距证据 / 桌面俯拍 / 剖面推进 / 拉远揭晓…），再写组件；不要默认"大字 + 淡入"。
-- **先试最难讲清的一镜**，有机制演示的题材优先试机制。遮住叙事字幕检查证据是否可读，再补开场、揭晓和反转；有条件时用短样检查连续动作。
+- **先写开场、揭晓、反转 3 个关键场**，build + preview 锁定视觉语言，再写其余场；不要十几场全写完才第一次看图。有机制、推理或数据对比时，先把最难讲清的一镜做成短样，遮住叙事字幕检查证据是否可读。
 - 每场写在 `src/scenes/`，在 `src/scenes/index.ts` 注册；需要贯穿空间就写 `src/World.tsx`。
 - 所有中文先进 `storyboard.json` 的 `props`（字体预加载）；场景里不要写死中文。
 - 用 `useScene()` 的 `f` / `ev()` / `at()`；事件和音效同一帧。
@@ -126,7 +126,7 @@ python tools/preview.py --anchors         # 锚点前后与事件帧 → out/anc
 python tools/preview.py 340 345 352 676    # 转场中间帧、事件前后
 ```
 
-**必须打开 `out/preview.jpg` 看**，按 `references/qc.md` 逐张检查：主体大小、层次、撞字、字幕区、转场重影、风格一致性。先看全局，再复查改动镜头与相邻转场；修完明显影响理解、可读性或卡点的问题再导出。
+**必须打开 `out/preview.jpg` 看**，按 `references/qc.md` 逐张检查：主体大小、层次、撞字、字幕区、转场重影、风格一致性。**2 轮为限**：第 1 轮看全片和 `out/anchors.jpg`，第 2 轮只复查改动帧与相邻转场；不要每轮全片重看，也不要把小修攒成第 3、4 轮。
 
 ```bash
 python tools/qc_sfx.py       # 按 sfxProfile 检查；默认 bgm-led：任意 10s > 4 → FAIL；> 3 → WARN
@@ -157,7 +157,7 @@ python tools/recommend_style.py "粉笔 课堂 公式"    # 推荐 top 3
 - 有 `overrides/` 的风格 = 可执行主题；只有 `STYLE.md` = 设计规格，按它用模板组件实现。
 - 剪映趋势（逐帧手绘 / 等轴 2.5D / 扁平矢量 / 线条动画 / 3D 渲染 / 形变动画 / 贴纸风科普 / 赛博朋克 HUD / 拼贴剪贴 / 玻璃拟态 / 包豪斯 / Synthwave）是**别名层**：`apply_style.py` 自动映射到底层规格，并写 `meta.trend`；不要为趋势另建一套主题。
 - 浏览器风格图鉴：`docs/styles.html`（47 张风格卡 + 12 张趋势卡）；Markdown 版 `docs/styles.md`。
-- 用户点名不存在的风格：给 2–4 个最接近的备选，以 top 1 为底改差异，不从零发明。
+- 用户点名不存在的风格：给最近的 4 个（加工具自带「其他」共 5 个），以 top 1 为底改差异，不从零发明。
 - 详细规则：`references/style.md`。
 
 ## 交付

@@ -5,6 +5,7 @@ import os
 import shutil
 import subprocess
 import sys
+from pathlib import Path
 
 from common import ROOT, die, utf8_stdout
 
@@ -17,6 +18,27 @@ def env():
         e[k] = str(tmp)
     e.setdefault("npm_config_cache", str(ROOT / ".cache" / "npm"))
     return e
+
+
+def browser_executable():
+    """Prefer an installed Remotion shell; else a local Chrome/Edge so the first run does not download."""
+    be = os.environ.get("REMOTION_BROWSER_EXECUTABLE")
+    if be:
+        return be
+    shell = ROOT / "node_modules" / ".remotion" / "chrome-headless-shell" / "chrome-headless-shell-win64" / "chrome-headless-shell.exe"
+    if shell.exists():
+        return None
+    for c in ("C:/Program Files/Google/Chrome/Application/chrome.exe",
+              "C:/Program Files (x86)/Google/Chrome/Application/chrome.exe",
+              "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+              "C:/Program Files/Microsoft/Edge/Application/msedge.exe",
+              "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+              "/usr/bin/google-chrome",
+              "/usr/bin/chromium",
+              "/usr/bin/chromium-browser"):
+        if Path(c).exists():
+            return c
+    return None
 
 
 def main():
@@ -46,7 +68,7 @@ def main():
     if a.frames:
         jobs = [(comp, "out/sample.mp4" if comp == "Main" else "out/debug-sample.mp4", extra)
                 for comp, _, extra in jobs]
-    browser = os.environ.get("REMOTION_BROWSER_EXECUTABLE")
+    browser = browser_executable()
     print(f"browser: {browser or 'Remotion-managed Chrome Headless Shell'}", flush=True)
     for comp, out, extra in jobs:
         cmd = [npx, "remotion", "render", comp, out, "--log=info", *extra]

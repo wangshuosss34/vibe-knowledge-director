@@ -124,7 +124,7 @@ def main():
     else:
         print("选风格：python tools/apply_style.py --list（默认 11 款）或 tools/recommend_style.py \"主题\"")
     print(f"项目已建好：{dest}\nPY={py}\n"
-          f"下一步：python tools/prepare_bgm.py <你的音乐文件> [--target 120]（只卡点，成片默认不混入）  或  python tools/silence.py（无文件）\n"
+          f"下一步：python tools/prepare_bgm.py <你的音乐文件> [--start 0 --target 150]（只卡点，成片默认不混入）  或  python tools/silence.py（无文件）\n"
           f"要 mp4 里带 BGM：python tools/build.py --with-bgm（或 meta.bgmExport=\"include\"）")
 
 

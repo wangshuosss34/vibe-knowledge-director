@@ -85,7 +85,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("src", nargs="?", help="音乐文件；也可把音乐放到 assets/bgm/default.mp3")
     ap.add_argument("--target", type=float, help="目标片长（秒）；默认选取连续片段")
-    ap.add_argument("--start", type=float, default=0.0, help="连续片段在参考文件中的起点（秒）")
+    ap.add_argument("--start", type=float, default=0.0, help="连续片段在参考文件中的起点（秒）；非零时发布也要裁掉同样开头")
     ap.add_argument("--mode", choices=("continuous", "splice"), default="continuous",
                     help="连续选段，或显式允许在小节线上剪接/循环")
     a = ap.parse_args()
@@ -108,6 +108,7 @@ def main():
         decoded = Path(work) / "decoded.wav"
         to_wav(a.src, decoded)
         sr, st = read_wav(decoded)
+        source_total = len(st) / sr
         info = None
         if a.mode == "continuous":
             try:
@@ -115,6 +116,10 @@ def main():
             except ValueError as error:
                 die(str(error))
             print(f"连续选段：参考文件 {source_segment['start']:.3f}–{source_segment['end']:.3f}s")
+            if source_total - source_segment["end"] > 0.2 * source_total:
+                print(f"[warn] 只用到原曲 {source_segment['end']:.1f}/{source_total:.1f}s，结尾可能被截掉；可用 --start 选更完整的段落，或改用 --mode splice。")
+            if source_segment["start"] > 0:
+                print(f"[warn] 片内 0s 对应参考文件 {source_segment['start']:.3f}s；发布时平台音乐也要先裁掉这段开头。")
             b = analyze(st, sr)
         else:
             source_segment = {"mode": "splice"}

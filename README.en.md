@@ -107,7 +107,7 @@ Qoder and Codex also support `.agents/skills/`; if those two should share one co
 | Node.js | 18+ (20+ recommended) | Remotion and npm dependencies |
 | Python | 3.10+ | Project setup, BGM analysis, timeline build |
 | ffmpeg | Any recent version | MP4 encoding; if missing, install ffmpeg or `pip install imageio-ffmpeg` |
-| Chrome Headless Shell | Managed by Remotion | Default for previews and renders. An installed browser can be selected explicitly |
+| Chrome / Edge | Any recent version | Fallback for previews and renders; an installed Remotion Headless Shell is preferred, so no extra Chromium download is required |
 
 Remotion is free for individuals and companies of up to 3 people; read the [Remotion license](https://www.remotion.dev/license) for larger commercial use.
 
@@ -230,7 +230,7 @@ A reference BGM is a metronome, not background music. The three modes change onl
 
 **The default is "reference BGM", not "export with BGM".** Running `prepare_bgm.py` alone does not put the track into the mp4; to include it you must also pass `--with-bgm` or set `"bgmExport": "include"`. `build.py --no-bgm` forces a silent export.
 
-**The default BGM excerpt is continuous.** Use `--start` to select the source offset and `--target` to set the length. If the source is too short, adjust the offset, choose a shorter duration, or use another track. Opt in to `--mode splice` when you intend to keep the edited soundtrack. If you add the platform track later, use the same version and verify two separated cues.
+**The default BGM excerpt is continuous.** Use `--start` to select the source offset and `--target` to set the length. If the source is too short, adjust the offset, choose a shorter duration, or use another track. When truncating from 0 cuts off a large part of the track, the script suggests `--start`; if the excerpt does not start at 0, trim the same lead-in from the platform track before aligning. Opt in to `--mode splice` when you intend to keep the edited soundtrack. If you add the platform track later, use the same version and verify two separated cues.
 
 **Add platform music when publishing:** the silent export keeps SFX only and raises them by 4 dB to leave masking room. Pick a track from the Douyin/Jianying library and align its first drop to the anchor times in `notes/publish.md` (add `--debug` only if you need frame-level alignment); if the platform music buries the SFX, raise `meta.sfxGain` by 2–4 and re-export.
 
