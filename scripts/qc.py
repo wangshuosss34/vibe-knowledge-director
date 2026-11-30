@@ -89,7 +89,8 @@ def main():
     wav.unlink()
     sc = load_json(ROOT / "out" / "sync_checks.json")["checks"]
     bad = [c for c in sc if c["snap"] not in ("none", "frame") and abs(c["dev"]) > 1]
-    check(not bad, f"卡点：{len(sc)} 个事件，偏离拍点 >1 帧 {len(bad)} 个" + "".join(f"\n       {c['cue']} f{c['f']} {c['dev']:+.2f}" for c in bad))
+    check(not bad, f"时间线：{len(sc)} 个计划事件，吸附后目标与取整帧差 >1 帧 {len(bad)} 个" + "".join(f"\n       {c['cue']} f{c['f']} {c['dev']:+.2f}" for c in bad))
+    res.append("实际动作卡点由画面复核：python tools/preview.py --anchors，必要时看短样。")
     short = [s for s in tl["subs"] if (s["to"] - s["from"]) / fps < hold_of(s) - 0.05]
     check(not short, f"字幕：{len(tl['subs'])} 条，停留不足公式 {len(short)} 条" + "".join(f"\n       「{s['zh']}」" for s in short))
     res.append(sheet(v, tl, a.every, ROOT / "out" / "contact_sheet.jpg"))

@@ -17,9 +17,11 @@
 
 预览：`python tools/preview.py --scenes`（每场一帧），然后**专门抽这些帧**：
 - 每个转场的中间（pan / zoom / wipe 一半的位置）：两个场景叠在一起时有没有错位、重影、露出黑底
-- 每个主事件前后 2–3 帧（盖章、闪白、落地）
+- `python tools/preview.py --anchors` 输出每个音乐锚点前约 0.35 秒、前一帧、锚点帧、后一帧和后约 0.35 秒。中央 `*` 标的是计划锚点，检查实际动作首次可见的位置。自定义事件用帧号抽查。
 - 每个场景的第一帧和最后一帧
 - 字幕出现的帧（和画面元素撞没撞）
+
+分镜构建只验证计划。如果静帧难以判断连贯动作，使用 `python tools/render.py --frames 340-450` 导出 `out/sample.mp4`。先看最难讲清的一镜，遮住叙事字幕也应能追踪变化与证据。
 
 逐张检查：
 
@@ -49,7 +51,8 @@
 | 角落标签跟着镜头飘走、出画 | 用 `<Meta>` 或 `<Hud>` 包起来 |
 | pan 期间画面变黑 | World 的可见度要按"份额"算（pan 线性交接），不要用场景内容的不透明度 |
 | 渲染报 Chrome out of memory | `python tools/render.py --concurrency 2`；减少大面积 blur / drop-shadow、上千个 DOM 元素（改用 canvas） |
-| 首次渲染卡在下载 Chrome | 网络问题；设 `VKV_BROWSER_FROM=<另一个 Remotion 项目>` 后重跑 new_project |
+| 首次渲染卡在下载 Chrome | 脚本会优先用已装的 Remotion Headless Shell，缺失时自动回退本机 Chrome/Edge。也可用 `VKV_BROWSER_FROM=<另一个 Remotion 项目>` 重跑 new_project，或用 `REMOTION_BROWSER_EXECUTABLE` 显式指定已有浏览器 |
+| 并发升高后反而更慢 | 固定同一短样，优先用 Headless Shell，再分别测 `--concurrency 1` 和 `4`，结合实测决定整片并发 |
 | 卡点"感觉"不对，但报告全过 | 事件挂错了拍：加 `--debug` 生成调试片，找到那一帧，改 `at` / `snap` |
 | 音效太响 / 太轻 / 听不见 | 单个改 `gain`，整体改 `meta.sfxGain`；静音成片加平台音乐后听不见，先把 `sfxGain` +2~+4 重导。鼓很密的段落用短促的真实拟音（knock / click / stamp），柔和的合成音会被盖住 |
 | 成片里意外有原曲 / 没有 BGM | 检查 `meta.bgmExport`：默认 `silent`；要带音乐用 `include` 或 `build.py --with-bgm` |

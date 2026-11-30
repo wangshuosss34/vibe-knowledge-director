@@ -1,16 +1,18 @@
 """Analyse a reference BGM: beats, downbeats, sections, hits, key. The track is reference-only by default —
 build.py syncs the film to it but exports SFX only, so the user can add platform music on Douyin/剪映.
-usage: python tools/prepare_bgm.py <music file> [--target SECONDS]
+usage: python tools/prepare_bgm.py <music file> [--start SECONDS] [--target SECONDS] [--mode continuous|splice]
 No BGM? run tools/silence.py instead. Writes analysis/bgm.wav (48 kHz stereo), analysis/beats.json, analysis/bgm_map.png.
-To hear the track inside the mp4, set meta.bgmExport="include" (or build.py --with-bgm) after fitting with --target."""
+To hear the track inside the mp4, set meta.bgmExport="include" (or build.py --with-bgm) after selecting the excerpt."""
 import argparse
+import math
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import numpy as np
 from scipy import signal
 
 from analyze import analyze, plot_map, summary
-from common import ROOT, read_wav, save_json, to_wav, utf8_stdout, write_wav
+from common import ROOT, die, read_wav, save_json, to_wav, utf8_stdout, write_wav
 
 
 def bar_feats(x, sr, downs):
@@ -68,42 +70,83 @@ def fit(st, sr, b, target):
     return out, info
 
 
+def continuous_excerpt(audio, sample_rate, start, target):
+    """Select one interval without moving any beat relative to the source."""
+    first = round(start * sample_rate)
+    last = len(audio) if target is None else first + round(target * sample_rate)
+    if first >= len(audio) or last > len(audio) or last <= first:
+        available = max(0, len(audio) - first) / sample_rate
+        raise ValueError(f"从 {start:.3f}s 起只剩 {available:.3f}s，无法取所需片段。调整 --start、--target 或换曲。")
+    return audio[first:last], {"mode": "continuous", "start": first / sample_rate, "end": last / sample_rate}
+
+
 def main():
     utf8_stdout()
     ap = argparse.ArgumentParser()
     ap.add_argument("src", nargs="?", help="音乐文件；也可把音乐放到 assets/bgm/default.mp3")
-    ap.add_argument("--target", type=float, help="目标时长（秒）；与原长相差 3%% 以内不改")
+    ap.add_argument("--target", type=float, help="目标片长（秒）；默认选取连续片段")
+    ap.add_argument("--start", type=float, default=0.0, help="连续片段在参考文件中的起点（秒）；非零时发布也要裁掉同样开头")
+    ap.add_argument("--mode", choices=("continuous", "splice"), default="continuous",
+                    help="连续选段，或显式允许在小节线上剪接/循环")
     a = ap.parse_args()
+    if not math.isfinite(a.start) or a.start < 0:
+        ap.error("--start 必须是非负有限秒数")
+    if a.target is not None and (not math.isfinite(a.target) or a.target <= 0):
+        ap.error("--target 必须是正的有限秒数")
+    if a.mode == "splice" and (a.target is None or a.start):
+        ap.error("--mode splice 需要 --target，且不能同时用非零 --start")
     if not a.src:
         cands = [ROOT / "assets" / "bgm" / "default.mp3", Path(__file__).resolve().parent.parent / "assets" / "bgm" / "default.mp3"]
         a.src = next((str(c) for c in cands if c.exists()), None)
         if not a.src:
-            raise SystemExit(
-                "[error] 没有默认 BGM（本 skill 不附带受版权保护的音乐）。二选一：\n"
-                "  python tools/prepare_bgm.py <你的音乐.mp3|wav> [--target 120]\n"
-                "  python tools/silence.py --seconds 120 --bpm 90   # 无 BGM，发布时在剪映/抖音里加平台音乐"
-            )
+            die("没有默认 BGM。传入本地音乐文件，或用 python tools/silence.py --seconds 120 --bpm 90。")
         print(f"使用默认 BGM：{a.src}")
+
     wav = ROOT / "analysis" / "bgm.wav"
-    to_wav(a.src, wav)
-    sr, st = read_wav(wav)
-    b = analyze(st, sr)
-    info = None
-    if a.target and abs(b["duration"] - a.target) > 0.03 * a.target:
-        st, info = fit(st, sr, b, a.target)
-        if info:
-            write_wav(wav, sr, st)
+    wav.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(prefix="bgm-", dir=wav.parent) as work:
+        decoded = Path(work) / "decoded.wav"
+        to_wav(a.src, decoded)
+        sr, st = read_wav(decoded)
+        source_total = len(st) / sr
+        info = None
+        if a.mode == "continuous":
+            try:
+                st, source_segment = continuous_excerpt(st, sr, a.start, a.target)
+            except ValueError as error:
+                die(str(error))
+            print(f"连续选段：参考文件 {source_segment['start']:.3f}–{source_segment['end']:.3f}s")
+            if source_total - source_segment["end"] > 0.2 * source_total:
+                print(f"[warn] 只用到原曲 {source_segment['end']:.1f}/{source_total:.1f}s，结尾可能被截掉；可用 --start 选更完整的段落，或改用 --mode splice。")
+            if source_segment["start"] > 0:
+                print(f"[warn] 片内 0s 对应参考文件 {source_segment['start']:.3f}s；发布时平台音乐也要先裁掉这段开头。")
             b = analyze(st, sr)
-    plot_map(b, ROOT / "analysis" / "bgm_map.png")
-    b.pop("_plot")
-    b["file"] = "analysis/bgm.wav"
-    b["src"] = str(a.src)
-    if info:
-        b["fit"] = info
-    save_json(ROOT / "analysis" / "beats.json", b)
+        else:
+            source_segment = {"mode": "splice"}
+            b = analyze(st, sr)
+            if abs(b["duration"] - a.target) > 0.03 * a.target:
+                st, info = fit(st, sr, b, a.target)
+                if info:
+                    b = analyze(st, sr)
+            if not info:
+                source_segment = {"mode": "continuous", "start": 0.0, "end": len(st) / sr}
+        write_wav(decoded, sr, st)
+        plot_map(b, ROOT / "analysis" / "bgm_map.png")
+        b.pop("_plot")
+        b["file"] = "analysis/bgm.wav"
+        b["src"] = str(a.src)
+        b["source_segment"] = source_segment
+        if info:
+            b["fit"] = info
+        staged_beats = Path(work) / "beats.json"
+        save_json(staged_beats, b)
+        decoded.replace(wav)
+        staged_beats.replace(wav.parent / "beats.json")
     print(summary(b))
-    print("→ analysis/beats.json, analysis/bgm_map.png, analysis/bgm.wav")
-    print("参考 BGM：默认只用于卡点/对齐，build 不混入成片；要带 BGM 导出，设 meta.bgmExport=\"include\" 或 build.py --with-bgm。")
+    print("→ analysis/beats.json, analysis/bgm.wav（安装 matplotlib 时另出 bgm_map.png）")
+    print("参考 BGM 默认不混入成片；需要带音乐时用 build.py --with-bgm。")
+    if info:
+        print("[warn] 配乐已剪接。试听或发布时使用同一条剪接后的音轨。")
 
 
 if __name__ == "__main__":

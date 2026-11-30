@@ -69,16 +69,16 @@ python <skill>/scripts/recommend_style.py "他的描述 关键词"
 ```bash
 python <skill>/scripts/new_project.py <目录> --style blackgold-chronicle --venv
 cd <目录>
-python tools/prepare_bgm.py <音乐文件> --target 120    # 参考 BGM：只分析节拍，成片不混入
-python tools/silence.py --seconds 120 --bpm 90        # 无文件：静音网格（二选一）
+python tools/prepare_bgm.py <音乐文件> --target 150    # 参考 BGM：只分析节拍，成片不混入
+python tools/silence.py --seconds 150 --bpm 90        # 无文件：静音网格（二选一）
 python tools/analyze_reference.py <爆款.mp4> [--bgm <曲>]  # 逆向参考片：BPM / 卡点率 / 前摇 / 音效频谱
 ```
 
 - npm 慢：`npm config set registry https://registry.npmmirror.com`。
-- 首次渲染若卡在下载 Chrome：本 skill 的 `preview.py` / `render.py` 会自动用本机 Chrome/Edge；也可 `REMOTION_BROWSER_EXECUTABLE=<chrome.exe>`。
+- `preview.py` / `render.py` 优先用 Remotion 管理的 Chrome Headless Shell；没有时自动回退本机 Chrome/Edge，不会卡在下载。也可用 `REMOTION_BROWSER_EXECUTABLE` 指定浏览器。
 - 打开 `analysis/bgm_map.png` 和 `analysis/beats.json`，记下 `hits`（title/reveal/twist/end）与 downbeat 密度。**不要凭感觉猜拍点。**
 - 有参考片时读 `references/audio-study.md`：卡点分 A/B/C 三档，静默只给 1–3 个 A 级锚点；不是所有动作都 3 帧。
-- 参考 BGM 不混入；如果用户明确要 mp4 带音乐，加 `meta.bgmExport: "include"`（或用 `build.py --with-bgm`），必要时 `--target` 先剪/循环音乐。
+- 参考 BGM 默认取连续段，计划发布时在平台添加的音乐要对齐同一版本的起点和两个锚点；从 0 秒截断且明显短于原曲时，脚本会提示改用 `--start`，平台音乐也要裁掉同样的开头。用户明确要内嵌音乐时用 `meta.bgmExport: "include"` 或 `build.py --with-bgm`。确需剪接时按 `references/bgm.md` 使用 `--mode splice`。
 
 ### 3. 查证 + 创意方案
 
@@ -87,7 +87,7 @@ python tools/analyze_reference.py <爆款.mp4> [--bgm <曲>]  # 逆向参考片�
 
 ### 4. 分镜
 
-读 `references/narrative.md`、`references/rhythm.md`、`references/copy.md`、`references/storyboard.md`，写：
+读 `references/narrative.md`、`references/rhythm.md`、`references/copy.md`、`references/storyboard.md`，写分镜。涉及推理、机制或数据对比时，用 `references/visual-explanation.md` 设计最难讲清的一镜，为它写出观众能追踪的证据。
 
 - `storyboard.json`：唯一真相来源（场景、字幕、事件、音效、转场、镜头）。结构见 `references/storyboard.md`；写法参考 `examples/murphys-law/`。
 - `storyboard.md`：给人看的时间表（时间 · 画面 · 字幕 · 音乐段落）。
@@ -111,7 +111,7 @@ python tools/build.py --no-audio   # 先看时间排得对不对
 - 读 `references/design.md`、`references/style.md`、`references/camera.md`、`references/components.md`。
 - 复杂 Remotion 场景（复杂转场、字幕动画、3D、Lottie、多轨音频）写代码前，可以先读可用的 Remotion 参考技能（如 `remotion-best-practices`）；它只是写法手册，不是运行依赖。普通镜头按本模板写，不要为它引入额外依赖；没有这个技能也能正常出片。
 - 每场先按 `camera.md` 选一个镜头（微距证据 / 桌面俯拍 / 剖面推进 / 拉远揭晓…），再写组件；不要默认"大字 + 淡入"。
-- **先写开场、揭晓、反转 3 个关键场**，build + preview 锁定视觉语言，再写其余场；不要十几场全写完才第一次看图。
+- **先写开场、揭晓、反转 3 个关键场**，build + preview 锁定视觉语言，再写其余场；不要十几场全写完才第一次看图。有机制、推理或数据对比时，先把最难讲清的一镜做成短样，遮住叙事字幕检查证据是否可读。
 - 每场写在 `src/scenes/`，在 `src/scenes/index.ts` 注册；需要贯穿空间就写 `src/World.tsx`。
 - 所有中文先进 `storyboard.json` 的 `props`（字体预加载）；场景里不要写死中文。
 - 用 `useScene()` 的 `f` / `ev()` / `at()`；事件和音效同一帧。
@@ -122,10 +122,11 @@ python tools/build.py --no-audio   # 先看时间排得对不对
 ```bash
 python tools/build.py        # → timeline.json + mix.wav；处理 build_report 的所有 warn/fail
 python tools/preview.py --scenes
-python tools/preview.py 340 345 352 676   # 转场中间帧、事件前后
+python tools/preview.py --anchors         # 锚点前后与事件帧 → out/anchors.jpg
+python tools/preview.py 340 345 352 676    # 转场中间帧、事件前后
 ```
 
-**必须打开 `out/preview.jpg` 看**，按 `references/qc.md` 逐张检查：主体大小、层次、撞字、字幕区、转场重影、风格一致性。**2 轮为限**：第 1 轮看全片，第 2 轮只复查改动帧；不要每轮全片重看，也不要把小修攒成第 3、4 轮。
+**必须打开 `out/preview.jpg` 看**，按 `references/qc.md` 逐张检查：主体大小、层次、撞字、字幕区、转场重影、风格一致性。**2 轮为限**：第 1 轮看全片和 `out/anchors.jpg`，第 2 轮只复查改动帧与相邻转场；不要每轮全片重看，也不要把小修攒成第 3、4 轮。
 
 ```bash
 python tools/qc_sfx.py       # 按 sfxProfile 检查；默认 bgm-led：任意 10s > 4 → FAIL；> 3 → WARN
@@ -139,7 +140,7 @@ python tools/qc.py                     # → out/qc.txt + out/contact_sheet.jpg
 ```
 
 - **默认只渲染 `out/final.mp4`，不渲染调试片。** 需要核对每个动作是否和拍点同帧时，才加 `--debug` 重渲一版半尺寸 `out/debug.mp4`；不要为交付默认多渲一条。
-- 打开 contact sheet 逐张看；`out/qc.txt` 和 `out/sync_checks.json` 已能查卡点偏差。
+- 打开 contact sheet 逐张看。`out/qc.txt` 和 `out/sync_checks.json` 验证的是时间线计划；同时用锚点静帧或短样确认主体动作确实落在那一帧。
 - 竖屏：按 `formats/vertical-beat.md` 另建 1080×1920 项目，写完 storyboard 后**再跑一次** `apply_style.py`（同步 theme 的 W/H），只保留 5–6 场；可从 `examples/blackgold-vertical/` 复制五场骨架，但中文、数字和锚点必须按新主题重写。
 - 默认导出是**静音成片**（只有音效）：交付时说清"BGM 没混入，发布时在抖音/剪映加平台音乐"；带 BGM 版本用 `meta.bgmExport="include"` 或 `--with-bgm`。**BGM 为主的片子要先用 `--with-bgm` 试听整体情绪**，静音成片只用于检查拟音是否必要。
 - 配乐/混音要用户自己听；交付时说明改 `gain` / `meta.sfxGain` 的位置，以及用成片时间码 + `notes/publish.md` 里的锚点对齐平台音乐（需要逐帧对拍才加 `--debug`）。
@@ -181,6 +182,7 @@ notes/publish.md    # 3 个标题 + 简介 + 5 标签 + 封面帧号 + 音频策
 | `references/audio-study.md` | 爆款实测：BPM 家族、卡点率、前摇、频谱、缺 BGM 处理 |
 | `references/storyboard.md` | storyboard.json 完整字段与示例 |
 | `references/copy.md` | 字幕文体：五种句式、删字、数字纪律、改写例子 |
+| `references/visual-explanation.md` | 机制证据、隐藏字幕测试、短样验收 |
 | `references/camera.md` | 镜头语法：12 个镜头模式、场景选镜、转场配对、参考图用法 |
 | `references/bgm.md` | 参考/无 BGM/带 BGM 三种策略、拍点/锚点、电平 |
 | `references/style.md` | 品牌 + 47 款风格包 + 12 趋势 + 应用规则 |

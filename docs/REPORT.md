@@ -29,7 +29,7 @@
 |---|---|---|
 | Remotion 引擎、世界镜头、13 种转场、HUD、震屏、组件库 | `template/` | 保留引擎；场景全部由每期重新写，不提供现成场景 |
 | storyboard → 帧级时间线、事件吸附、转场、混音 | `scripts/build.py` `events.py` `mix.py` `layout.py` `transitions.py` | 本地做了修改：静音底轨、`silence` 硬切、BGM 可选混入 |
-| BGM 分析、时长适配、预览、渲染、自检 | `scripts/analyze.py` `prepare_bgm.py` `preview.py` `render.py` `qc.py` `stills.mjs` | 本地改为可用本机 Chrome/Edge，去掉默认 BGM 依赖 |
+| BGM 分析、时长适配、预览、渲染、自检 | `scripts/analyze.py` `prepare_bgm.py` `preview.py` `render.py` `qc.py` `stills.mjs` | 本地改为去掉默认 BGM 依赖；浏览器优先 Remotion Headless Shell，缺失时回退本机 Chrome/Edge |
 | Kenney CC0 拟音 277 条 + 3 份许可 | `assets/sfx/` | 原许可 CC0，保留 License |
 | 创作方法论文档 | `references/design.md` `narrative.md` `rhythm.md` `storyboard.md` `components.md` `qc.md` | 有改写，不是逐字复制 |
 | 完整示例《墨菲定律》 | `examples/murphys-law/` | 只学写法，不套结构 |

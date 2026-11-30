@@ -1,7 +1,6 @@
 // Bundle once, render many stills. Called by tools/preview.py (which sets TMP to .cache/).
 // usage: node tools/stills.mjs <outDir> <scale> <frame> [frame...]
-// Browser: REMOTION_BROWSER_EXECUTABLE wins; else a local Chrome/Edge when Remotion's own browser is missing
-// (saves the ~150 MB download on slow networks); else Remotion downloads its pinned headless shell.
+// Browser policy: env override > installed Remotion shell > local Chrome/Edge (avoids the first-run download).
 import { bundle } from "@remotion/bundler";
 import { openBrowser, renderStill, selectComposition } from "@remotion/renderer";
 import fs from "node:fs";
@@ -22,9 +21,12 @@ const local = [
   "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
   "C:/Program Files/Microsoft/Edge/Application/msedge.exe",
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "/usr/bin/google-chrome",
+  "/usr/bin/chromium",
+  "/usr/bin/chromium-browser",
 ].find((p) => fs.existsSync(p));
 const browserExecutable = process.env.REMOTION_BROWSER_EXECUTABLE || (fs.existsSync(bundled) ? null : local || null);
-if (browserExecutable) console.log(`browser: ${browserExecutable}`);
+console.log(`browser: ${browserExecutable || "Remotion-managed Chrome Headless Shell"}`);
 
 const serveUrl = await bundle({ entryPoint: path.resolve("src/index.ts"), onProgress: () => undefined });
 const browser = await openBrowser("chrome", { browserExecutable });
