@@ -38,10 +38,10 @@ Give it a knowledge topic; it returns a Chinese knowledge short ready to publish
 |---|---|
 | **Topic + one-line brief** | Researches 3–6 facts into `notes/sources.md`, graded A/B/C |
 | **Style** (or "you decide") | Picks one of 47 specs and rebuilds the world, props and three drops for the topic |
-| **Duration + aspect ratio** | Recommended 2–3 min (120–180s) horizontal primary; 15–30s vertical derivative; any duration can be specified |
+| **Duration + aspect ratio** (optional) | Defaults to 150s 16:9 horizontal; specify any duration, or a 15–30s vertical derivative |
 | **BGM** (optional) | Analyzes BPM / beats / drops for storyboard timing; never mixed into the default export |
 
-**Minimum input:** topic, style, duration and aspect ratio. BGM is optional; without it the tool uses a silent beat grid.
+**Minimum input:** topic and style. Aspect defaults to 16:9 horizontal (1920×1080), duration to 150s, and BGM to a silent beat grid; anything you specify overrides the default.
 
 **Recommended durations are not hard limits.** You can specify 120s horizontal or 24s vertical; outside the recommended ranges, scene count and subtitle density must be re-planned.
 
@@ -139,7 +139,7 @@ The agent then does the rest:
 5. **Pauses and asks you to approve the treatment and timeline.**
 6. After approval: scenes, build, preview, render, QC.
 
-You do not need to run `new_project.py`, `prepare_bgm.py`, build or render yourself. Subtitle length, beat anchors, Foley and silent-export rules live in [`SKILL.md`](SKILL.md) and do not need repeating. If style, duration, aspect or topic is missing, the agent uses defaults or asks at most 4 questions; a missing BGM is not a question, it just uses the silent grid.
+You do not need to run `new_project.py`, `prepare_bgm.py`, build or render yourself. Subtitle length, beat anchors, Foley and silent-export rules live in [`SKILL.md`](SKILL.md) and do not need repeating. It only asks about topic and style, and only when they are missing: each question gives four concrete choices (the tool's per-question maximum) plus the built-in "Other" — five in total — with no duplicate custom option. Aspect, duration and BGM are not asked separately — the defaults are 16:9 horizontal, 150s and a silent grid, and your explicit choice overrides them. Topic and style defaults are used only when you say "you decide", "just do it" or "don't ask". For style it offers four choices — black-gold recommended plus three for the topic — and never dumps the 47-style table. The agent restates your choices before starting and pauses once after the storyboard.
 
 BGM only affects beat analysis and is not mixed into the final cut by default. If you want the track in the final video, say "include this song in the final video". See "BGM handling" below for the three modes.
 

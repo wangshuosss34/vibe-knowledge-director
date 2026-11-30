@@ -18,7 +18,7 @@
 ```
 styles/
 ├── catalog.json          46 条目录（44 上游 + morph / render3d）：key / 名称 / 分类 / 家族 / 适用 / 关键词 / 档位
-├── curated.json          默认风格 + 澄清时展示的 11 款
+├── curated.json          默认风格 + 11 款澄清候选池
 ├── trends.json           剪映 12 趋势别名：中文名 / 映射 / 关键词 / 预览
 ├── <key>/STYLE.md        完整规格：配色、字体、版式、动效、转场、场景配方、例外
 └── <key>/overrides/      可执行主题（目前只有 blackgold-chronicle）：直接覆盖 src/lib/theme.ts 等
@@ -26,7 +26,7 @@ styles/
 
 44 款来自 [andyhuo520/vibe-knowledge](https://github.com/andyhuo520/vibe-knowledge) 的风格库（MIT），逐条整理为本地规格；`blackgold-chronicle` 是本 skill 的 house style，带可执行主题与 chrome 组件；`morph` 与 `render3d` 为补齐剪映趋势新增。**最终 47 款 = 46 条目录 + house**。
 
-### 常用 11 款（澄清时展示这些）
+### 常用 11 款（澄清候选池，不整张展示）
 
 | key | 名称 | 适合 |
 |---|---|---|
@@ -65,9 +65,9 @@ styles/
 
 ## 怎么选
 
-1. **用户点名**：直接用该 key；不存在时给最接近的 2–3 个（`recommend_style.py` 会算）。
+1. **用户点名**：直接用该 key；不存在时给最接近的 4 个（加工具自带「其他」共 5 个，`recommend_style.py` 会算）。
 2. **用户描述了一种风格**（“像老式学术期刊”“像粉笔课堂”“想要暗金质感”）：先 `python tools/recommend_style.py "描述 关键词"`，取 top 1 为底，读它的 `STYLE.md`；只把用户描述与规格不同的部分改掉，不要从零发明。
-3. **用户没意见**：用 `curated.json` 的 house（`blackgold-chronicle`），并在澄清卡里展示 11 款让他一句话确认或换。
+3. **用户没意见**：用 `curated.json` 的 house（`blackgold-chronicle`）；澄清卡给黑金 + 3 个按主题推荐的候选 + 工具自带「其他」，不要直接丢 11 款整张表。
 
 推荐器按名称、英文名、key、关键词、fit、tone、分类加权打分；它只负责“缩小到 3 个”，最终由人或内容决定。
 

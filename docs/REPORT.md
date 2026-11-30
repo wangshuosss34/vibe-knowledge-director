@@ -51,7 +51,7 @@
 
 - `blackgold-chronicle` house style：唯一带 `overrides/` 的可执行主题（`theme.ts` + `chrome.tsx`）。
 - `morph`、`render3d` 两款补齐规格。
-- `styles/curated.json`：澄清时先展示的 11 款常用风格。
+- `styles/curated.json`：默认风格 + 11 款澄清候选池（不整张展示）。
 - `styles/trends.json`：剪映 12 个热门说法作为**别名层**，映射到已有规格，不复制 12 套新皮。
 - `scripts/build_style_gallery.py` + `gallery_content.py`：生成 `docs/styles.html` / `styles.md` / `style-wall.jpg` 风格图鉴。
 - 最终 47 款 = 46 条 catalog + 1 款 house。
@@ -115,7 +115,7 @@ vibe-knowledge-director/
 ├── NOTICE.md                 第三方来源、许可与边界
 ├── LICENSE                   MIT
 ├── references/               12 篇创作规范
-│   ├── intake.md             4 问澄清 + 11 款风格卡
+│   ├── intake.md             2 问澄清 + 风格卡 + 画幅时长默认
 │   ├── research.md           事实分级、来源表、数字上屏
 │   ├── design.md             世界、叙事、三个高潮、防套用
 │   ├── narrative.md          知识叙事结构
@@ -132,7 +132,7 @@ vibe-knowledge-director/
 │   └── vertical-beat.md      竖屏衍生与五场配方
 ├── styles/
 │   ├── catalog.json          46 条风格元数据
-│   ├── curated.json          11 款常用（澄清时展示）
+│   ├── curated.json          11 款澄清候选池
 │   ├── trends.json           剪映 12 趋势别名
 │   ├── blackgold-chronicle/  house style（唯一带 overrides）
 │   └── <44+2 款>/STYLE.md    风格规格
