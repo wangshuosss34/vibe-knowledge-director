@@ -9,7 +9,7 @@
 | 画幅 | 1920×1080（16:9） |
 | 帧率 | 30 |
 | 时长 | 2–3 分钟（120–180 秒）；参考 BGM 用 `--target 120` 定长度，静音网格直接给秒数 |
-| 字幕 | 中文 1 行，≤ 22 字；英文可选；底部居中 |
+| 字幕 | 中文 1 行，≤ 22 字；关键词可换色；底部居中 |
 | 音轨 | 默认静音底 + 音效（BGM 只作参考）；用户明确要求才 BGM + 音效；无人声 |
 | 编码 | h264 + aac，CRF 18，yuv420p |
 
@@ -22,8 +22,7 @@ y=108   │ 年份 92px        ……        作品名 + 朱印    │
 y=432   │            主句 80px（一屏一句）             │
         │                                          │
 y=810   │ ─────── 画面内容到此为止 ───────            │
-y=918   │            中文字幕 44px                    │
-y=978   │            英文字幕 26px（可选）             │
+y=918   │            中文字幕 52px                    │
 y=1058  │ 回纹 / 底部细线                            │
         └──────────────────────────────────────────┘
 ```
@@ -47,6 +46,7 @@ y=1058  │ 回纹 / 底部细线                            │
 ## 字幕
 
 - 一条一个意思，≤ 22 字；两条之间 0.8–1.0s（同场）/ 1.5–3s（跨场）。
+- 只出一行中文，不写英文行。关键词放进 `hl`（1–2 个），`hlColor` 默认金，可红 / 青；不整句换色。
 - 停留由 build 自动算：`max(3.5, 字数 × 0.22 + 1.0)`。
 - 全片 20–35 条；`build_report` 会检查 5–11 条/分钟。
 - 字幕不卡拍；卡拍的是画面事件。
@@ -63,7 +63,7 @@ y=1058  │ 回纹 / 底部细线                            │
 ```bash
 python tools/build.py            # → src/data/timeline.json + public/audio/mix.wav
 python tools/preview.py --scenes # → out/preview.jpg，逐帧看
-python tools/render.py           # → out/final.mp4 + out/debug.mp4
+python tools/render.py           # → out/final.mp4（需要调试片才加 --debug）
 python tools/qc.py               # → out/qc.txt + out/contact_sheet.jpg
 python tools/qc_sfx.py           # 音效密度
 ```

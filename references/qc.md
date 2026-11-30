@@ -36,9 +36,9 @@
 - [ ] 世界里的线 / 箭头有没有横穿卡片或文字
 - [ ] 静态缩略图和场景动态版本交接时，有没有两份叠在一起
 
-## debug.mp4
+## debug.mp4（可选）
 
-右上角：帧号、最近拍点（±几帧）、当前场景、最近的 cue（刚触发时变黄）；拍点处闪圆点，downbeat 是大红点。拖着看：每个视觉动作都应该和圆点同时出现。
+默认不渲染调试片。需要逐帧核对拍点时，加 `--debug` 重渲一版半尺寸 `out/debug.mp4`：右上角是帧号、最近拍点（±几帧）、当前场景、最近的 cue（刚触发时变黄）；拍点处闪圆点，downbeat 是大红点。拖着看：每个视觉动作都应该和圆点同时出现。
 
 ## 常见问题
 
@@ -50,7 +50,7 @@
 | pan 期间画面变黑 | World 的可见度要按"份额"算（pan 线性交接），不要用场景内容的不透明度 |
 | 渲染报 Chrome out of memory | `python tools/render.py --concurrency 2`；减少大面积 blur / drop-shadow、上千个 DOM 元素（改用 canvas） |
 | 首次渲染卡在下载 Chrome | 网络问题；设 `VKV_BROWSER_FROM=<另一个 Remotion 项目>` 后重跑 new_project |
-| 卡点"感觉"不对，但报告全过 | 事件挂错了拍：用 debug.mp4 找到那一帧，改 `at` / `snap` |
+| 卡点"感觉"不对，但报告全过 | 事件挂错了拍：加 `--debug` 生成调试片，找到那一帧，改 `at` / `snap` |
 | 音效太响 / 太轻 / 听不见 | 单个改 `gain`，整体改 `meta.sfxGain`；静音成片加平台音乐后听不见，先把 `sfxGain` +2~+4 重导。鼓很密的段落用短促的真实拟音（knock / click / stamp），柔和的合成音会被盖住 |
 | 成片里意外有原曲 / 没有 BGM | 检查 `meta.bgmExport`：默认 `silent`；要带音乐用 `include` 或 `build.py --with-bgm` |
 | 改了 skill 的引擎，项目里没生效 | `python <skill>/scripts/new_project.py <项目>` 刷新 tools 和 lib / components / Video.tsx（不动你的场景） |

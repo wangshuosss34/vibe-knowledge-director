@@ -116,7 +116,7 @@ def mix(bgm_path, n_frames, fps, events, ducks, key, out_path, sfx_gain_db=0.0, 
     elif silent_bed:
         rep = [(f"混音：无配乐模式（参考音轨本来静音），音效 {len(events)} 个 / {len(cache)} 种（+{SILENT_SFX_LIFT_DB:.0f} dB 余量），"
                 f"峰值 {db(np.abs(master).max()):.2f} dBFS，成品有效 RMS {db(active_rms(m, SR)):.1f} dBFS"),
-               "发布时在抖音/剪映里加平台音乐（选 BPM/段落接近的曲子，用 debug.mp4 对齐）。"]
+               "发布时在抖音/剪映里加平台音乐（选 BPM/段落接近的曲子，用成片时间码对齐）。"]
     else:
         rep = [(f"混音：参考 BGM 已分析（原曲 {db(ref):.1f} dBFS）但不混入成片；音效 {len(events)} 个 / {len(cache)} 种（+{SILENT_SFX_LIFT_DB:.0f} dB 余量），"
                 f"峰值 {db(np.abs(master).max()):.2f} dBFS，成品有效 RMS {db(active_rms(m, SR)):.1f} dBFS"),

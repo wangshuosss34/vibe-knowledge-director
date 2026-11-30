@@ -41,8 +41,7 @@ export const LATIN = FONT.en;
 export const SIZE = {
   main: 80,
   title: 112,
-  subZh: 44,
-  subEn: 26,
+  subZh: 52,
   meta: 28,
   label: 24,
 };

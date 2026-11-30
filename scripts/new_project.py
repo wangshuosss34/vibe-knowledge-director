@@ -1,7 +1,7 @@
 """Create a video project from the skill template and install it. Everything (node_modules, caches, temp files,
 renders) stays inside the project folder.
 usage: python <skill>/scripts/new_project.py <project dir> [--style KEY] [--no-install] [--venv] [--force]
-env:   VKV_CACHE=<dir>  share one npm/pip cache between projects (default <project>/.cache)"""
+env:   VKV_CACHE=<dir>  optional shared pip/npm cache (default: npm's global cache, so later projects reuse it)"""
 import argparse
 import importlib.util
 import json
@@ -82,9 +82,12 @@ def main():
     for d in ("analysis", "out", "notes", "public/audio", ".cache"):
         (dest / d).mkdir(parents=True, exist_ok=True)
     (dest / ".gitignore").write_text("node_modules/\n.cache/\n.venv/\nout/*.mp4\n__pycache__/\n", encoding="utf-8")
-    cache = Path(os.environ.get("VKV_CACHE") or dest / ".cache")
-    env = dict(os.environ, npm_config_cache=str(cache / "npm"), PIP_CACHE_DIR=str(cache / "pip"),
+    # npm 默认用全局缓存（第二期起直接命中，实测 npm ci 约 10 秒）；只有显式设 VKV_CACHE 才改共享缓存目录
+    cache = Path(os.environ["VKV_CACHE"]) if os.environ.get("VKV_CACHE") else None
+    env = dict(os.environ, PIP_CACHE_DIR=str((cache or dest / ".cache") / "pip"),
                TMP=str(dest / ".cache"), TEMP=str(dest / ".cache"), TMPDIR=str(dest / ".cache"))
+    if cache:
+        env["npm_config_cache"] = str(cache / "npm")
 
     py = sys.executable
     missing = [m for m in ("numpy", "scipy", "matplotlib", "PIL") if importlib.util.find_spec(m) is None]
@@ -100,10 +103,14 @@ def main():
         npm = shutil.which("npm") or shutil.which("npm.cmd")
         if not npm:
             sys.exit("[error] 找不到 npm（需要 Node.js 18+）")
-        print("npm install …（国内网络慢可先 npm config set registry https://registry.npmmirror.com）", flush=True)
-        r = subprocess.run([npm, "install", "--no-audit", "--no-fund", "--loglevel=error"], cwd=dest, env=env)
+        # 模板带 package-lock.json：npm ci 版本确定，且优先走本机 npm 缓存，通常 10–30 秒
+        lock = dest / "package-lock.json"
+        # 新项目用 ci 保证和 lock 一致；已有项目刷新用 install，避免清掉它自己的 node_modules
+        sub = "ci" if lock.exists() and not existing else "install"
+        print(f"npm {sub} …（用本机 npm 缓存；国内网络慢可先 npm config set registry https://registry.npmmirror.com）", flush=True)
+        r = subprocess.run([npm, sub, "--prefer-offline", "--no-audit", "--no-fund", "--loglevel=error"], cwd=dest, env=env)
         if r.returncode:
-            sys.exit("[error] npm install 失败")
+            sys.exit(f"[error] npm {sub} 失败")
         reuse_browser(dest)
     style = a.style
     if not style:

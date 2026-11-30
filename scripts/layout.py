@@ -140,8 +140,11 @@ def place_subs(sc, t0, t1, warn):
         h = holds[i]
         if nxt is not None and t + h > nxt - GAP_IN:  # a stretched hold must not crowd the next pinned subtitle
             h = max(min(h, nxt - GAP_IN - t), s.get("hold", hold_of(s)))
-        out.append({"zh": s["zh"], "en": s.get("en", ""), "t0": t, "t1": t + h, "scene": sc["id"], "i": i,
-                    "need": hold_of(s)})
+        row = {"zh": s["zh"], "t0": t, "t1": t + h, "scene": sc["id"], "i": i, "need": hold_of(s)}
+        for k in ("hl", "hlColor"):
+            if s.get(k):
+                row[k] = s[k]
+        out.append(row)
         t += h
     if out[-1]["t1"] > t1 + 0.01:
         warn(f"{sc['id']}: 最后一条字幕超出场景 {out[-1]['t1'] - t1:.2f}s（检查 sub 的 at，或给场景加 minSec）")

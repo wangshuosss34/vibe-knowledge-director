@@ -32,12 +32,10 @@
       "subs": [
         {
           "zh": "你一定也有过这样的时刻",
-          "en": "You've been here before.",
           "at": 0.4
         },
         {
           "zh": "越怕什么，越来什么",
-          "en": "Whatever you dread is exactly what arrives.",
           "at": 5.2
         }
       ],
@@ -178,7 +176,6 @@
       "subs": [
         {
           "zh": "是全世界都在跟你作对吗？",
-          "en": "Is the whole world against you?",
           "at": 2.2,
           "hold": 3.6
         }
@@ -302,12 +299,10 @@
       },
       "subs": [
         {
-          "zh": "三条队，最快的那条只有一条",
-          "en": "Three lines. Only one of them is the fastest."
+          "zh": "三条队，最快的那条只有一条"
         },
         {
-          "zh": "你站进它的机会，只有三分之一",
-          "en": "Your odds of picking it: one in three."
+          "zh": "你站进它的机会，只有三分之一"
         }
       ],
       "events": [
@@ -393,12 +388,10 @@
       },
       "subs": [
         {
-          "zh": "从餐桌掉下，吐司只来得及转半圈",
-          "en": "Off a table, toast only has time for half a turn."
+          "zh": "从餐桌掉下，吐司只来得及转半圈"
         },
         {
-          "zh": "黄油面朝下，是桌子高度决定的",
-          "en": "Butter-side down is decided by the table's height."
+          "zh": "黄油面朝下，是桌子高度决定的"
         }
       ],
       "events": [
@@ -470,8 +463,7 @@
       },
       "subs": [
         {
-          "zh": "线够长、晃够久，一半会自己打结",
-          "en": "Long enough, shaken long enough: half of them knot themselves."
+          "zh": "线够长、晃够久，一半会自己打结"
         }
       ],
       "events": [
@@ -541,12 +533,10 @@
       },
       "subs": [
         {
-          "zh": "一个月里，大多数日子平安无事",
-          "en": "In a month, most days pass without incident."
+          "zh": "一个月里，大多数日子平安无事"
         },
         {
-          "zh": "可坏事比好事更容易被记住",
-          "en": "But the bad ones stick in memory far longer."
+          "zh": "可坏事比好事更容易被记住"
         }
       ],
       "events": [
@@ -641,16 +631,13 @@
       "subs": [
         {
           "zh": "每天，你要做上千件小事",
-          "en": "Every day you do a thousand small things.",
           "at": 0.3
         },
         {
-          "zh": "就算每件只有 1% 会出错",
-          "en": "Even if each has only a 1% chance of going wrong…"
+          "zh": "就算每件只有 1% 会出错"
         },
         {
-          "zh": "做满 100 次，至少错一次的机会是 63%",
-          "en": "…do it 100 times and the odds of at least one failure are 63%."
+          "zh": "做满 100 次，至少错一次的机会是 63%"
         }
       ],
       "events": [
@@ -753,12 +740,10 @@
       },
       "subs": [
         {
-          "zh": "放到一座千万人的城市里",
-          "en": "Now scale it up to a city of ten million."
+          "zh": "放到一座千万人的城市里"
         },
         {
-          "zh": "每一秒，都有人正在倒霉",
-          "en": "Every second, someone, somewhere, is having that bad luck."
+          "zh": "每一秒，都有人正在倒霉"
         }
       ],
       "events": [
@@ -810,12 +795,10 @@
       },
       "subs": [
         {
-          "zh": "宇宙没有针对你，只是人太多了",
-          "en": "The universe isn't out to get you. There are just a lot of us."
+          "zh": "宇宙没有针对你，只是人太多了"
         },
         {
-          "zh": "那么，墨菲到底是谁？",
-          "en": "So who, exactly, was Murphy?"
+          "zh": "那么，墨菲到底是谁？"
         }
       ],
       "events": [
@@ -868,16 +851,13 @@
       },
       "subs": [
         {
-          "zh": "1949 年，穆罗克陆军机场",
-          "en": "1949. Muroc Army Air Field, California."
+          "zh": "1949 年，穆罗克陆军机场"
         },
         {
-          "zh": "火箭滑车实验，传感器读数一直是 0",
-          "en": "A rocket-sled test. The sensors kept reading zero."
+          "zh": "火箭滑车实验，传感器读数一直是 0"
         },
         {
-          "zh": "有人把传感器接反了",
-          "en": "Someone had wired them backwards."
+          "zh": "有人把传感器接反了"
         }
       ],
       "events": [
@@ -977,16 +957,13 @@
       "subs": [
         {
           "zh": "他们把每一种出错的可能，都提前想了一遍",
-          "en": "Before every run, they went through every way it could go wrong.",
           "at": 1.6
         },
         {
-          "zh": "1954 年，斯塔普亲自以时速 1017 公里冲刺",
-          "en": "In 1954, Stapp rode it himself, at 1,017 km/h."
+          "zh": "1954 年，斯塔普亲自以时速 1017 公里冲刺"
         },
         {
-          "zh": "墨菲定律，本来是一条安全守则",
-          "en": "Murphy's law began as a safety rule."
+          "zh": "墨菲定律，本来是一条安全守则"
         }
       ],
       "events": [
@@ -1078,12 +1055,10 @@
       },
       "subs": [
         {
-          "zh": "墨菲定律不是诅咒，是一份检查清单",
-          "en": "Murphy's law isn't a curse. It's a checklist."
+          "zh": "墨菲定律不是诅咒，是一份检查清单"
         },
         {
-          "zh": "把会出错的地方，提前堵上",
-          "en": "Find what can fail, and fix it first."
+          "zh": "把会出错的地方，提前堵上"
         }
       ],
       "events": [

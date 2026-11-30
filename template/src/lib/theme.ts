@@ -22,8 +22,7 @@ export const FONT = {
 export const SIZE = {
   main: 80, // main sentence (72–90), letter-spacing 0.3em, at ~40 % height
   title: 112,
-  subZh: 44,
-  subEn: 26,
+  subZh: 52,
   meta: 28,
   label: 24,
 };

@@ -132,7 +132,7 @@ BGM: [file path or track name; write "none" if absent]
 
 The agent then does the rest:
 
-1. Creates this episode's project directory: copies the Remotion template, 47 styles and tools, and runs `npm install` (about 600 MB the first time, 5–10 minutes).
+1. Creates this episode's project directory: copies the Remotion template, 47 styles and tools, and runs `npm ci` from the bundled lockfile (about 350 MB once; later projects hit the local npm cache and usually finish in 10–30 seconds).
 2. Sets the beat grid: analyzes BPM / beats / drops if you provided a track, otherwise writes a silent grid.
 3. Researches 3–6 facts into `notes/sources.md` and writes the treatment to `notes/treatment.md`.
 4. Writes `storyboard.json` + `storyboard.md`.
@@ -176,7 +176,7 @@ This is not a second install; it copies a separate working directory for this ep
 - copies the Remotion template, all 47 styles and the tools into `./my-film`;
 - applies the theme from `--style` (black-gold chronicle here);
 - creates a `.venv` if Python packages are missing;
-- runs `npm install` (about 600 MB the first time, a few minutes; the same project does not need it again, but a new project installs again).
+- runs `npm ci` from the bundled lockfile (about 350 MB once; later projects reuse the local npm cache and usually take 10–30 seconds).
 
 `./my-film` is your film project. Run the remaining commands inside it.
 
@@ -206,7 +206,7 @@ python tools/silence.py --seconds 150 --bpm 90
 python tools/build.py              # storyboard.json → frame timeline + mix.wav
 python tools/preview.py --scenes   # preview sheets
 python tools/preview.py 340 352 676  # specific frames
-python tools/render.py             # → out/final.mp4 + out/debug.mp4
+python tools/render.py             # → out/final.mp4 (add --debug only if needed)
 python tools/qc.py                 # → out/qc.txt + out/contact_sheet.jpg
 python tools/qc_sfx.py             # Foley density check
 ```
@@ -232,7 +232,7 @@ A reference BGM is a metronome, not background music. The three modes change onl
 
 **The BGM is trimmed or looped to the actual duration.** `--target` is the final length (for example 150 seconds): a longer track is cut on bar lines, a shorter one is looped on bar lines so the beat grid stays aligned. If the storyboard gets longer or shorter, rerun `prepare_bgm.py` with the new `--target` before building; do not reuse the old anchors. Without BGM, pass the same actual length to `silence.py --seconds`. If the target is too far from the track, the script warns and keeps the original length; change the content or trim the track in an editor instead.
 
-**Add platform music when publishing:** the silent export keeps SFX only and raises them by 4 dB to leave masking room. Pick a track from the Douyin/Jianying library and align its first drop to the beat marks in `out/debug.mp4`; if the platform music buries the SFX, raise `meta.sfxGain` by 2–4 and re-export.
+**Add platform music when publishing:** the silent export keeps SFX only and raises them by 4 dB to leave masking room. Pick a track from the Douyin/Jianying library and align its first drop to the anchor times in `notes/publish.md` (add `--debug` only if you need frame-level alignment); if the platform music buries the SFX, raise `meta.sfxGain` by 2–4 and re-export.
 
 **When exporting with BGM:** the BGM is normalized to −19.5 dBFS and ducked by 3 dB on heavy hits (`meta.autoDuck`); listen to the mix yourself, the model cannot hear it. Reference tracks stay local and are never distributed with the repo.
 
@@ -242,7 +242,6 @@ All paths are inside this episode's project directory:
 
 ```
 out/final.mp4            final cut (h264 + aac; SFX only by default)
-out/debug.mp4            half-size debug cut with frame numbers and beats
 out/contact_sheet.jpg    contact sheet
 out/qc.txt               automated checks
 out/sfx_report.txt       Foley density report

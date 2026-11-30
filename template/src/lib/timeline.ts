@@ -41,7 +41,7 @@ export type Timeline = {
   downbeats: number[];
   hits: Record<string, number>;
   scenes: SceneData[];
-  subs: { zh: string; en: string; from: number; to: number }[];
+  subs: { zh: string; hl?: string[]; hlColor?: string; from: number; to: number }[];
   flashes: { f: number; n: number }[];
   shakes: { f: number; amp: number; n: number }[];
   cues: { f: number; name: string }[];

@@ -1,5 +1,5 @@
-"""Render out/final.mp4 and out/debug.mp4 (half size, frame/beat/cue overlay). All temp files stay in .cache/.
-usage: python tools/render.py [--only main|debug] [--frames 0-299] [--concurrency N]"""
+"""Render out/final.mp4 only. The debug cut is opt-in (--debug): half size, frame/beat/cue overlay.
+usage: python tools/render.py [--debug] [--only main|debug] [--frames 0-299] [--concurrency N]"""
 import argparse
 import os
 import shutil
@@ -41,6 +41,7 @@ def browser_executable():
 def main():
     utf8_stdout()
     ap = argparse.ArgumentParser()
+    ap.add_argument("--debug", action="store_true", help="同时渲染半尺寸调试片（带帧号/拍点）；默认不渲染，省时间")
     ap.add_argument("--only", choices=["main", "debug"])
     ap.add_argument("--frames", help="例如 0-299，只渲染一段做测试")
     ap.add_argument("--concurrency", type=int)
@@ -53,9 +54,14 @@ def main():
     npx = shutil.which("npx") or shutil.which("npx.cmd")
     if not npx:
         die("找不到 npx（需要 Node.js 18+）")
-    jobs = [("Main", "out/final.mp4", []), ("Debug", "out/debug.mp4", ["--scale=0.5"])]
+    jobs = [("Main", "out/final.mp4", [])]
+    if a.debug:
+        jobs.append(("Debug", "out/debug.mp4", ["--scale=0.5"]))
     if a.only:
-        jobs = [j for j in jobs if j[0].lower() == a.only]
+        if a.only == "debug" and not a.debug:
+            jobs = [("Debug", "out/debug.mp4", ["--scale=0.5"])]
+        else:
+            jobs = [j for j in jobs if j[0].lower() == a.only]
     for comp, out, extra in jobs:
         cmd = [npx, "remotion", "render", comp, out, "--log=info", *extra]
         be = browser_executable()

@@ -17,7 +17,7 @@ argument-hint: <主题> [风格 key] [BGM 路径] [时长秒数] [输出目录]
 | 输入 | 默认 |
 |---|---|
 | 主题 | `$ARGUMENTS` 或对话；只给领域时，提 2–3 个具体选题 |
-| 风格 | `blackgold-chronicle`（黑金编年）；澄清时展示常用 11 款 |
+| 风格 | `blackgold-chronicle`（黑金编年）；澄清时给 3 个候选 + 工具自带「其他」 |
 | 音乐 | 有文件 → **只作卡点参考**，成片默认静音；没有 → 静音网格；发布时加平台音乐 |
 | 成片音轨 | 默认只有音效（不含 BGM）；用户明确说"要带 BGM"才 `bgmExport="include"` |
 | 音效策略 | `bgm-led`（BGM 为主，拟音可选）：0–15 个/分钟，任意 10 秒 ≤ 4；没有必须补的声音就不加 |
@@ -31,7 +31,7 @@ argument-hint: <主题> [风格 key] [BGM 路径] [时长秒数] [输出目录]
 3. **BGM 为主，拟音可选**（本 skill 的核心差异）：音乐负责情绪和节奏，音效只给“必须被听见”的关键动作（材质、重量、揭晓、重大转场）。默认 `bgm-led`：全片 0–15 个/分钟，任意 10 秒 ≤ 4；没有合适的拟音就留白，很多爆款是 0 拟音。至少留 3 段 10 秒只让 BGM/画面说话；密集混剪才用 `sfxProfile: "dense"`。`tools/qc_sfx.py` 是门禁。
 4. **品牌**（`references/style.md`）：暗底；只有被强调的东西发光；每屏强调色 ≤ 2；全片只有一处全彩；字幕区不压画面。
 5. **一屏一个主体**：主体占宽 ≥ 35%，至少两层，永远在轻微运动；禁止"黑底 + 一句话 + 小图标"。
-6. **中文 ≤ 22 字/条**（竖屏 ≤ 12 字），细衬线，不是黑体；文体规则见 `references/copy.md`。
+6. **字幕只出一行中文**：≤ 22 字/条（竖屏 ≤ 12 字），细衬线，不是黑体，不写英文行；关键词放进 `hl`，`hlColor` 默认 `gold`，可 `red` / `cyan`，每屏强调色仍 ≤2。文体规则见 `references/copy.md`。
 7. **确定性**：动画是帧号纯函数；随机用 `random(seed)` / `hash`；禁止 `Math.random`、CSS transition、网络请求。
 8. **BGM 默认只做参考**：用户音乐用于分析拍点、排分镜，**不混入成片**；用户明确要求才带 BGM 导出。任何音乐都不入库、不随仓库分发。
 
@@ -41,9 +41,13 @@ Node.js 18+、Python 3.10+（numpy、scipy、matplotlib、pillow）。所有依�
 
 ## 工作流（除建项目外，命令都在项目根目录）
 
+> 对外只讲六步：**立题 → 剧本 → 分镜 → 确认 → 制作 → 交付**。下面按可执行操作拆成 7 小节：1–3 是立题（澄清、建项目、查证与创意），4 是分镜，4.5 是确认，5–6 是制作与自检，7 是渲染交付。
+
 ### 1. 澄清（最多 4 问）
 
-读 `references/intake.md`。问：主题、风格、画幅+时长、音乐。用户最少给 4 项（主题+说明、风格、时长、画幅）；BGM 可选，没有就静音网格。展示 11 款风格表；用户描述自己的风格时跑：
+读 `references/intake.md`。一次问完：主题、风格、画幅+时长、音乐。用户最少给 4 项（主题+说明、风格、时长、画幅）；BGM 可选，没有就静音网格。
+
+**风格必须用选择题**（`AskUserQuestion`；没有就退化成编号列表）：第 1 项固定默认黑金编年，另 2 项按主题用 `recommend_style.py` 选出，最后留工具自带的「其他」让用户描述；不要把 11 款整张表丢给用户，也不要手写第二个“其他”。用户描述自己的风格时跑：
 
 ```bash
 python <skill>/scripts/recommend_style.py "他的描述 关键词"
@@ -97,6 +101,7 @@ python tools/build.py --no-audio   # 先看时间排得对不对
 
 - 读 `references/design.md`、`references/style.md`、`references/camera.md`、`references/components.md`。
 - 每场先按 `camera.md` 选一个镜头（微距证据 / 桌面俯拍 / 剖面推进 / 拉远揭晓…），再写组件；不要默认"大字 + 淡入"。
+- **先写开场、揭晓、反转 3 个关键场**，build + preview 锁定视觉语言，再写其余场；不要十几场全写完才第一次看图。
 - 每场写在 `src/scenes/`，在 `src/scenes/index.ts` 注册；需要贯穿空间就写 `src/World.tsx`。
 - 所有中文先进 `storyboard.json` 的 `props`（字体预加载）；场景里不要写死中文。
 - 用 `useScene()` 的 `f` / `ev()` / `at()`；事件和音效同一帧。
@@ -110,7 +115,7 @@ python tools/preview.py --scenes
 python tools/preview.py 340 345 352 676   # 转场中间帧、事件前后
 ```
 
-**必须打开 `out/preview.jpg` 看**，按 `references/qc.md` 逐张检查：主体大小、层次、撞字、字幕区、转场重影、风格一致性。通常 2–4 轮。
+**必须打开 `out/preview.jpg` 看**，按 `references/qc.md` 逐张检查：主体大小、层次、撞字、字幕区、转场重影、风格一致性。**2 轮为限**：第 1 轮看全片，第 2 轮只复查改动帧；不要每轮全片重看，也不要把小修攒成第 3、4 轮。
 
 ```bash
 python tools/qc_sfx.py       # 按 sfxProfile 检查；默认 bgm-led：任意 10s > 4 → FAIL；> 3 → WARN
@@ -119,14 +124,15 @@ python tools/qc_sfx.py       # 按 sfxProfile 检查；默认 bgm-led：任意 1
 ### 7. 渲染 + 终检
 
 ```bash
-python tools/render.py                 # → out/final.mp4 + out/debug.mp4
+python tools/render.py                 # → out/final.mp4（默认只出一条成片）
 python tools/qc.py                     # → out/qc.txt + out/contact_sheet.jpg
 ```
 
-- 打开 contact sheet 逐张看；`debug.mp4` 核对每个动作是否和拍点同帧。
+- **默认只渲染 `out/final.mp4`，不渲染调试片。** 需要核对每个动作是否和拍点同帧时，才加 `--debug` 重渲一版半尺寸 `out/debug.mp4`；不要为交付默认多渲一条。
+- 打开 contact sheet 逐张看；`out/qc.txt` 和 `out/sync_checks.json` 已能查卡点偏差。
 - 竖屏：按 `formats/vertical-beat.md` 另建 1080×1920 项目，写完 storyboard 后**再跑一次** `apply_style.py`（同步 theme 的 W/H），只保留 5–6 场；可从 `examples/blackgold-vertical/` 复制五场骨架，但中文、数字和锚点必须按新主题重写。
 - 默认导出是**静音成片**（只有音效）：交付时说清"BGM 没混入，发布时在抖音/剪映加平台音乐"；带 BGM 版本用 `meta.bgmExport="include"` 或 `--with-bgm`。**BGM 为主的片子要先用 `--with-bgm` 试听整体情绪**，静音成片只用于检查拟音是否必要。
-- 配乐/混音要用户自己听；交付时说明改 `gain` / `meta.sfxGain` 的位置，以及用 `debug.mp4` 对齐平台音乐。
+- 配乐/混音要用户自己听；交付时说明改 `gain` / `meta.sfxGain` 的位置，以及用成片时间码 + `notes/publish.md` 里的锚点对齐平台音乐（需要逐帧对拍才加 `--debug`）。
 
 ## 风格系统（47 款 + 剪映 12 趋势）
 
@@ -146,7 +152,7 @@ python tools/recommend_style.py "粉笔 课堂 公式"    # 推荐 top 3
 ## 交付
 
 ```
-out/final.mp4  out/debug.mp4  out/contact_sheet.jpg  out/qc.txt  out/sfx_report.txt
+out/final.mp4  out/contact_sheet.jpg  out/qc.txt  out/sfx_report.txt
 notes/sources.md  notes/treatment.md  notes/style.md  storyboard.md  storyboard.json
 notes/publish.md    # 3 个标题 + 简介 + 5 标签 + 封面帧号 + 音频策略（默认静音 / 带 BGM）
 ```
@@ -186,4 +192,4 @@ notes/publish.md    # 3 个标题 + 简介 + 5 标签 + 封面帧号 + 音频策
 - **Qoder**：把整个目录放到 `~/.qoder/skills/vibe-knowledge-director/`（或项目的 `.qoder/skills/`），重启会话。
 - **Claude Code**：放到 `~/.claude/skills/vibe-knowledge-director/`（或项目的 `.claude/skills/`），重启会话。
 - **Codex**：放到 `~/.codex/skills/vibe-knowledge-director/`（或项目 `.agents/skills/`），按 Codex 的技能目录约定加载。
-- 触发后按 `$ARGUMENTS` 或对话继续；第一次会装 npm 依赖（约 600 MB）。
+- 触发后按 `$ARGUMENTS` 或对话继续；第一次会装 npm 依赖（约 350 MB，不含浏览器缓存）。模板自带 `package-lock.json`，新项目走 `npm ci` 并命中本机 npm 缓存，通常 10–30 秒；只有冷机器首次才需要几分钟。

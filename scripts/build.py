@@ -101,7 +101,9 @@ def main():
           "bgm": {"bpm": b["bpm"], "key": b["key"], "source": b.get("source")},
           "beats": [frame_of(t, fps) for t in b["beats"]], "downbeats": [frame_of(t, fps) for t in b["downbeats"]],
           "hits": {k: frame_of(v, fps) for k, v in b.get("hits", {}).items()}, "scenes": tl_scenes,
-          "subs": [{"zh": s["zh"], "en": s["en"], "from": round(s["t0"] * fps), "to": round(s["t1"] * fps)} for s in subs_all],
+          "subs": [{"zh": s["zh"], "from": round(s["t0"] * fps), "to": round(s["t1"] * fps),
+                    **({"hl": s["hl"]} if s.get("hl") else {}),
+                    **({"hlColor": s["hlColor"]} if s.get("hlColor") else {})} for s in subs_all],
           "flashes": out["flashes"], "shakes": out["shakes"], "silences": out["silences"],
           "cues": sorted(out["cues"], key=lambda c: c["f"])}
     save_json(ROOT / "src" / "data" / "timeline.json", tl, indent=None)
