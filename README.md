@@ -104,7 +104,7 @@ git clone https://github.com/wangshuosss34/vibe-knowledge-director.git \
 | Node.js | 18+（建议 20+） | 渲染 |
 | Python | 3.10+ | 建项目、分析拍点、合成 |
 | ffmpeg | 任意较新版本 | 合成 mp4；没有就装系统 ffmpeg 或 `pip install imageio-ffmpeg` |
-| Chrome / Edge | 任意较新版本 | 渲染截图，不用另下 Chromium |
+| Chrome Headless Shell | 由 Remotion 管理 | 预览和渲染使用的浏览器。也可显式指定已安装的浏览器 |
 
 Remotion 对个人和 3 人及以下公司免费；更大规模商用先读 [Remotion 许可](https://www.remotion.dev/license)。
 
@@ -182,9 +182,9 @@ notes/publish.md         标题 / 简介 / 标签 / 封面帧
 
 **默认是“参考 BGM”，不是“带 BGM 导出”。** 只放一首歌进去，不会把歌混进 mp4；要让成片自带音乐，必须明确说「成片里要带这首歌」，Agent 才会用 `--with-bgm` 或 `meta.bgmExport="include"`。
 
-**BGM 会按实际片长裁剪或循环。** 歌更长就在小节线上剪掉多余部分，歌更短就在小节线上循环接上，让音乐继续对齐拍点。分镜改长或改短后，要按新的片长重新分析，不要沿用旧拍点。
+**BGM 默认按片长取连续段。** 用 `--start` 指定参考文件起点，用 `--target` 指定片长。剩余时长不够时，调整起点、缩短片长或换曲。愿意使用剪接后的音轨时，可显式传 `--mode splice` 尝试按小节剪接或循环。
 
-**发布时加平台音乐。** 默认静音导出只留音效，并自动 +4 dB 给平台音乐留掩蔽余量。在抖音/剪映曲库里选一首，把第一句 drop 对到成片时间码（`notes/publish.md` 里列了标题、揭晓、反转、片尾四个锚点）；需要逐帧对拍再加 `--debug` 生成调试片。若平台音乐盖住音效，把 `meta.sfxGain` 调到 +2~+4 重导。
+**发布时加平台音乐。** 默认静音导出只留音效，并自动 +4 dB 给平台音乐留掩蔽余量。在抖音/剪映曲库里选同版参考曲，用两处相距较远的锚点复核齐拍（参考选段起止见 `analysis/beats.json`）；需要逐帧对拍再加 `--debug` 生成调试片。若平台音乐盖住音效，把 `meta.sfxGain` 调到 +2~+4 重导。
 
 ## 📦 它产出什么
 

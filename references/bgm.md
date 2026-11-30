@@ -23,7 +23,7 @@
 - `bpm` / `beats[]` / `downbeats[]`：拍与小节线（帧号）。场景切换自动吸到 downbeat。
 - `hits`：四个叙事锚点 `title` `reveal` `twist` `end`。有 BGM 时按能量/段落找；静音模式按比例放在 6%（封顶 7 秒）/ 45% / 72% / 95%。
 - `sections`：intro / build / flow / drop / break / outro；用来决定哪里收紧、哪里铺开。
-- `source`：`analyzed` 或 `silence`。`build_report.txt` 会显示它。
+- `source`：`analyzed` 或 `silence`。`source_segment` 记录本地文件连续段的起止时间或剪接模式。发生剪接时，`fit` 记录接点。
 
 先打开 `analysis/bgm_map.png`：波形、频谱、拍点、段落、drop 一眼看清。**不要**凭文件名猜结构。
 
@@ -50,9 +50,9 @@ python tools/analyze_reference.py 参考.mp4 [--bgm 参考曲] --json out/ref.js
 
 - 横屏知识片：**2–3 分钟（120–180 秒）**最稳；短于 90 秒三个锚点会挤。
 - 竖屏衍生：**15–30 秒**，只保留一个锚点（通常是 reveal）+ 收束。做法见 `formats/vertical-beat.md`。
-- 参考 BGM：`--target` 决定**片子长度**；不传就跟随整首歌的长度。
+- 参考 BGM 默认取连续段。`--start 12 --target 120` 取参考文件第 12–132 秒，片内 0 秒对应参考文件 12 秒。`--start` 省略则从零起，`--target` 省略则取到末尾。剩余时长不足时会报错，可调整起点、缩短片长或换曲。
 - 用户只给了参考片、没给原始曲：先用 `analyze_reference.py` 量出它自己的 BPM 与拍网格，按这个网格写分镜；成片静音导出，发布时选 BPM/情绪接近的平台曲。**不要**把另一支片子的 BGM 硬套上去。
-- 带 BGM 导出：`--target` 会在小节线上剪掉/循环中间一段，让音乐适配动画，并打印相似度。差太远时会警告并保持原长——这时改内容，不要硬剪；也可以先把成片按参考网格做好，再用剪辑软件把音乐裁到片长。
+- 允许剪接时用 `--mode splice --target 120`。脚本沿小节线尝试剪接或循环。找到的接点可能让成片时长接近目标，构建前以报告给出的实际时长为准。选择此模式后发布也要使用同一条适配过的音轨。
 
 ## 找不到原始 BGM 时
 

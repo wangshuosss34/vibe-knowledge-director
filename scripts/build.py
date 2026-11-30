@@ -111,7 +111,12 @@ def main():
 
     rep = [f"时长 {dur:.2f}s = {n_frames} 帧 @ {fps}fps · 参考 BGM {b.get('source')} {b['bpm']} BPM {b['key']} · 导出音轨 {'BGM + 音效' if policy == 'include' else '仅音效（静音底）'}",
            "叙事锚点：" + ", ".join(f"{k} {v:.2f}s" for k, v in b.get("hits", {}).items()), "场景：", *rows,
-           f"字幕 {len(subs_all)} 条（{per_min:.1f} 条/分钟）· 卡点事件 {len(out['checks'])} 个，偏差 >1 帧 {len(bad)} 个"]
+           f"字幕 {len(subs_all)} 条（{per_min:.1f} 条/分钟）· 计划事件 {len(out['checks'])} 个，目标与取整帧差 >1 帧 {len(bad)} 个"]
+    segment = b.get("source_segment", {})
+    if segment.get("mode") == "continuous":
+        rep.insert(1, f"参考文件连续选段：{segment['start']:.3f}–{segment['end']:.3f}s；片内从 0s 起")
+    elif segment.get("mode") == "splice":
+        rep.insert(1, "参考音轨有剪接；发布时使用同一条剪接后的音轨。")
     if not a.no_audio:
         rep += M.mix(ROOT / b.get("file", "analysis/bgm.wav"), n_frames, fps, out["sfx"], out["ducks"], b["key"],
                      ROOT / "public" / "audio" / "mix.wav", meta.get("sfxGain", 0.0), a.stems, meta.get("autoDuck", True),
