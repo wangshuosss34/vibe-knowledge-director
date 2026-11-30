@@ -109,6 +109,7 @@ python tools/build.py --no-audio   # 先看时间排得对不对
 ### 5. 场景
 
 - 读 `references/design.md`、`references/style.md`、`references/camera.md`、`references/components.md`。
+- 复杂 Remotion 场景（复杂转场、字幕动画、3D、Lottie、多轨音频）写代码前，可以读 agent 自带的 Remotion 参考技能（常见名 `remotion-best-practices`）；它只是写法手册，不是运行依赖，agent 自己会发现，不用写安装路径。普通镜头按本模板写，不要为它引入额外依赖；没有这个技能也能正常出片。
 - 每场先按 `camera.md` 选一个镜头（微距证据 / 桌面俯拍 / 剖面推进 / 拉远揭晓…），再写组件；不要默认"大字 + 淡入"。
 - **先写开场、揭晓、反转 3 个关键场**，build + preview 锁定视觉语言，再写其余场；不要十几场全写完才第一次看图。
 - 每场写在 `src/scenes/`，在 `src/scenes/index.ts` 注册；需要贯穿空间就写 `src/World.tsx`。
