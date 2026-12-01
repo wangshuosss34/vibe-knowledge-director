@@ -145,7 +145,10 @@ out/final.mp4            成片
 out/contact_sheet.jpg    全片缩略图
 out/qc.txt               自检结果
 notes/publish.md         标题 / 简介 / 标签 / 封面帧
+storyboard.md            分镜审阅表（画面动作、字幕、时间和音效）
 ```
+
+已有脚本或分镜时可以直接提供。按指定镜序和字幕执行，补上未指定的动作和声音。构建会刷新审阅表，已有手写 `storyboard.md` 时另存为 `out/storyboard.timeline.md`。
 
 想改的时候直接说「第 3 场数字再大一点」「字幕太密」「换成玻璃拟态」，Agent 会改分镜或画面后重跑。分镜确认是唯一强制停点；想跳过就说「直接做」。
 

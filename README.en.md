@@ -135,7 +135,7 @@ The agent then does the rest:
 1. Creates this episode's project directory: copies the Remotion template, 47 styles and tools, and runs `npm ci` from the bundled lockfile (about 350 MB once; later projects hit the local npm cache and usually finish in 10–30 seconds).
 2. Sets the beat grid: analyzes BPM / beats / drops if you provided a track, otherwise writes a silent grid.
 3. Researches 3–6 facts into `notes/sources.md` and writes the treatment to `notes/treatment.md`.
-4. Writes `storyboard.json` + `storyboard.md`.
+4. Writes `storyboard.json` and builds the reviewable `storyboard.md` from its compiled timeline.
 5. **Pauses and asks you to approve the treatment and timeline.**
 6. After approval: scenes, build, preview, render, QC.
 
@@ -147,12 +147,15 @@ Trigger phrases: "make a knowledge video about X", "Vibe Knowledge Awards", "bea
 
 ### 4. Approve the storyboard, get the film
 
+You can supply a script or storyboard and keep your specified shot order, captions and timing. The agent fills in open production details. If a handwritten `storyboard.md` already exists, the compiled review is saved as `out/storyboard.timeline.md`.
+
 The agent pauses once after the storyboard and shows you the treatment, timeline and preview frames. After you approve, it renders and delivers:
 
 ```text
 <episode project>/out/final.mp4          final cut
 <episode project>/out/contact_sheet.jpg  contact sheet
 <episode project>/out/qc.txt             automated checks
+<episode project>/storyboard.md          scene direction, captions, timing and sound cues
 ```
 
 To revise, just say "make the number in scene 3 bigger", "subtitles are too dense" or "switch to glassmorphism"; the agent edits `storyboard.json` or `src/scenes/` and rebuilds. The storyboard approval is the only mandatory stop; say "just do it" to skip it.

@@ -1,4 +1,4 @@
-"""storyboard.json + analysis/beats.json -> src/data/timeline.json, public/audio/mix.wav, out/build_report.txt
+"""storyboard.json + analysis/beats.json -> src/data/timeline.json, public/audio/mix.wav, out/build_report.txt, storyboard.md
 usage: python tools/build.py [--no-audio] [--stems] [--with-bgm|--no-bgm]
        (run from the project root; re-run after every storyboard edit)
        BGM is a reference for beats by default; the mp4 is silent except SFX. Add --with-bgm (or
@@ -10,6 +10,7 @@ import transitions as T
 from common import FPS, ROOT, die, load_json, save_json, utf8_stdout
 from events import frame_of, resolve_events
 from layout import MAX_ZH, Grid, layout_scenes, place_subs, zh_len
+from storyboard_md import write_storyboard
 
 
 def glyphs(o, acc):
@@ -35,7 +36,7 @@ def main():
     if not (ROOT / "storyboard.json").exists():
         die("没有 storyboard.json（要在项目根目录运行）")
     if not (ROOT / "analysis" / "beats.json").exists():
-        die("没有 analysis/beats.json：先跑 tools/prepare_bgm.py 或 tools/gen_bgm.py")
+        die("没有 analysis/beats.json：先跑 tools/prepare_bgm.py 或 tools/silence.py")
     sb, b = load_json(ROOT / "storyboard.json"), load_json(ROOT / "analysis" / "beats.json")
     meta, scenes = sb.get("meta", {}), sb["scenes"]
     max_zh = int(meta.get("maxZh", MAX_ZH))
@@ -96,8 +97,10 @@ def main():
     if not 5 <= per_min <= 11:
         warns.append(f"字幕密度 {per_min:.1f} 条/分钟（建议 8–10 条/分钟）")
 
+    render_storyboard = {**sb, "scenes": [{key: value for key, value in scene.items() if key != "direction"}
+                                          for scene in scenes]}
     tl = {"fps": fps, "width": meta.get("width", 1920), "height": meta.get("height", 1080), "frames": n_frames,
-          "duration": dur, "meta": meta, "glyphs": "".join(sorted(glyphs(sb, set()))),
+          "duration": dur, "meta": meta, "glyphs": "".join(sorted(glyphs(render_storyboard, set()))),
           "bgm": {"bpm": b["bpm"], "key": b["key"], "source": b.get("source")},
           "beats": [frame_of(t, fps) for t in b["beats"]], "downbeats": [frame_of(t, fps) for t in b["downbeats"]],
           "hits": {k: frame_of(v, fps) for k, v in b.get("hits", {}).items()}, "scenes": tl_scenes,
@@ -126,6 +129,8 @@ def main():
     rep.append(f"→ src/data/timeline.json{'' if a.no_audio else ', public/audio/mix.wav'}；警告 {len(warns)} 条，失败 {len(bad)} 条")
     if policy == "silent":
         rep.append("导出策略：参考 BGM 不混入；成片只有音效，发布时在抖音/剪映里加平台音乐（要带 BGM 用 --with-bgm）。")
+    review_path = write_storyboard(ROOT, sb, tl, subs_all, out["sfx"])
+    rep.append(f"→ {review_path.relative_to(ROOT).as_posix()}（分镜审阅表）")
     text = "\n".join(rep)
     (ROOT / "out").mkdir(exist_ok=True)
     (ROOT / "out" / "build_report.txt").write_text(text, encoding="utf-8")

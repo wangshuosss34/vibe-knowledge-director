@@ -1,6 +1,6 @@
 # storyboard.json
 
-全片唯一的真相来源。`tools/build.py` 把它和 `analysis/beats.json` 编译成帧级时间线 `src/data/timeline.json` 和混音 `public/audio/mix.wav`。**不要手写帧号或时间表**，只写"相对什么、卡什么"。完整示例：`<skill>/examples/murphys-law/storyboard.json`（结构只属于墨菲定律，看写法即可）。
+全片唯一的真相来源。`tools/build.py` 把它和 `analysis/beats.json` 编译成帧级时间线 `src/data/timeline.json` 和混音 `public/audio/mix.wav`。构建也会输出 `storyboard.md`，审阅表使用编译后的帧号和字幕时间。已有手写 `storyboard.md` 时另写到 `out/storyboard.timeline.md`。需要保留成片上的指定秒数时，用场景 `anchor` 或事件 `at` 明确时间。完整示例：`<skill>/examples/murphys-law/storyboard.json`（结构只属于墨菲定律，看写法即可）。
 
 ```jsonc
 {
@@ -36,6 +36,7 @@
 | `cam` / `camTo` | 世界镜头 `{x, y, z}`（见 components.md 的 World）。不写就继承上一场的 `cam`。`camTo` = 场景结束时的镜头 |
 | `drift` | 没写 `camTo` 时镜头慢推的比例，默认 0.02；0 = 不动 |
 | `fadeIn` / `fadeOut` | 额外淡入淡出（秒），默认 0；最后一场默认 fadeOut 1.2 |
+| `direction` | 可选导演说明，出现在审阅表。填写 `purpose` 本镜作用、`visual` 主体、`action` 动作、`evidence` 画面证据、`handoff` 镜头衔接、`sound` 声音意图。关键镜头按需填写。 |
 | `props` | 原样传给组件（`useScene().props`）。**场景里显示的所有中文都放这里**（字体预加载要用） |
 | `subs` | `[{ "zh", "hl"?, "hlColor"?, "at"?, "hold"?, "gap"? }]`。`hl` = 要换色的关键词数组（必须是 `zh` 的子串），`hlColor` = `gold`（默认）/ `red` / `cyan`；`at` = 相对场景开始的秒数 |
 
@@ -46,6 +47,26 @@
 ```
 
 **时间怎么算**：字幕停留 = max(3.5, 中文字数 × 0.22 + 1.0) 秒；场景需要 = lead + 停留 + 间隔 + tail（或 minSec）。anchor 是固定点，其余场景按需要的时长分配，切点吸到 downbeat。
+
+## 分镜怎么写进代码
+
+例子用一个累积镜头。字幕先提出问题，观众跟着读数看完一轮，再在重拍停住读到结果。
+
+```json
+{
+  "direction": {
+    "purpose": "让观众看出进度来自同一规则反复执行",
+    "visual": "主曲线、次数大字、固定横纵轴",
+    "action": "同一个次数变量驱动光标、曲线末端和读数，最后停在第 100 次",
+    "evidence": "累积轨迹与起点同屏，百分比和次数同步",
+    "handoff": "曲线末端的亮点接成下一镜的圆点",
+    "sound": "中间只留音乐，最终读数落定时响一次短钟声"
+  },
+  "events": [{"name": "finish", "at": "@reveal", "snap": "none", "sfx": "chime"}]
+}
+```
+
+`direction` 写镜头意图。场景组件用 `props` 和 `ev()` 实现动作。`out/sync_checks.json` 里有可核对的事件记录，成片动作通过短样或锚点预览复核。
 
 ## 转场 `in`
 

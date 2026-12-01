@@ -25,6 +25,8 @@ argument-hint: <主题> [风格 key] [BGM 路径] [时长秒数] [输出目录]
 | 音效策略 | `bgm-led`（BGM 为主，拟音可选）：0–15 个/分钟，任意 10 秒 ≤ 4；没有必须补的声音就不加 |
 | 输出目录 | `./<主题拼音或英文>-video/` |
 
+**承接用户给的提示词、脚本或分镜。** 明确写出的文案、镜序、时长和视听要求按用户指定执行。已给的内容直接承接，缺的镜头细节用本 skill 补齐。若指定时间、曲长或阅读量有冲突，先指出具体镜头和改法。
+
 **只澄清主题和风格。** 开工前按 `references/intake.md` 用 `AskUserQuestion` 问缺的主题和风格；画幅、时长、BGM 不单独问，按上表默认，用户主动说了就以用户为准。只有用户明确说“你定 / 直接做 / 别问”才连主题和风格也用默认，不要因为用户没秒回就替他选。
 
 ## 不可违反
@@ -90,7 +92,7 @@ python tools/analyze_reference.py <爆款.mp4> [--bgm <曲>]  # 逆向参考片�
 读 `references/narrative.md`、`references/rhythm.md`、`references/copy.md`、`references/storyboard.md`，写分镜。涉及推理、机制或数据对比时，用 `references/visual-explanation.md` 设计最难讲清的一镜，为它写出观众能追踪的证据。
 
 - `storyboard.json`：唯一真相来源（场景、字幕、事件、音效、转场、镜头）。结构见 `references/storyboard.md`；写法参考 `examples/murphys-law/`。
-- `storyboard.md`：给人看的时间表（时间 · 画面 · 字幕 · 音乐段落）。
+- 关键场在 `direction` 里写本镜作用、主体动作、可见证据、衔接和声音意图，按 `references/visual-explanation.md` 组织内容。构建后用生成的 `storyboard.md` 审阅。用户给了同名手写稿时保留原文件，编译表输出到 `out/storyboard.timeline.md`。
 
 ```bash
 python tools/build.py --no-audio   # 先看时间排得对不对
@@ -101,7 +103,7 @@ python tools/build.py --no-audio   # 先看时间排得对不对
 **不要直接进第 5 步。** 把下面三样一次摆给用户，等明确确认：
 
 1. **创意方案摘要**（3–5 句）：核心洞见、这一期的世界、开场钩子、三个 drop 各放什么。
-2. **分镜表**：`storyboard.md` 的场景表——时间、画面一句话、字幕原文、卡在哪个锚点。
+2. **分镜表**：提供构建生成的审阅表，核对时间、主体动作、字幕和卡点。
 3. **取舍说明**：这一版最想让观众记住什么；哪一版式是唯一全彩画面。
 
 问一句"按这个拍？"并给出可改项：换选题 / 换风格 / 调节奏（更慢或更快）/ 改某一场。用户说"继续 / 按这个拍"后再进第 5 步；不要替用户默认通过，也不要贴整份 JSON。
@@ -168,7 +170,7 @@ notes/sources.md  notes/treatment.md  notes/style.md  storyboard.md  storyboard.
 notes/publish.md    # 3 个标题 + 简介 + 5 标签 + 封面帧号 + 音频策略（默认静音 / 带 BGM）
 ```
 
-最后给用户 5 行以内：成片路径/时长、这一期的设计（世界/开场/三个锚点）、qc 结果、需要他自己听/确认的部分、想改时改哪里（文案卡点 → storyboard + build；画面 → scenes/World；音量 → gain / meta.sfxGain；换风格 → apply_style）。
+最后给用户 5 行以内：成片和分镜审阅表的路径、时长、这一期的设计（世界/开场/三个锚点）、qc 结果、需要他自己听/确认的部分、想改时改哪里（文案卡点 → storyboard + build；画面 → scenes/World；音量 → gain / meta.sfxGain；换风格 → apply_style）。
 
 ## 资源
 
