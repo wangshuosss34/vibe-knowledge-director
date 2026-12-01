@@ -1,5 +1,5 @@
 """Sound-effect restraint check. Reads out/sync_checks.json (written by build.py) and audits density:
-BGM leads; Foley is optional punctuation, not wallpaper.
+BGM leads and key accents remain clear.
 profiles: bgm-led (default) / standard / dense. storyboard meta.sfxProfile can set it.
 usage: python tools/qc_sfx.py [--profile bgm-led|standard|dense] [--max10 N] [--max-min N]
 exit: 0 = PASS/WARN, 1 = FAIL (a 10 s stretch is too dense, or > 2 sounds at one instant)"""
@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 PROFILES = {
     "bgm-led": {"max10": 4, "warn10": 3, "max_min": 15, "quiet": 1.5,
-                "name": "BGM 为主（拟音可选）", "range": "0–15 个/分钟，任意 10s ≤ 4"},
+                "name": "BGM 为主（突出关键拟音）", "range": "0–15 个/分钟，任意 10s ≤ 4"},
     "standard": {"max10": 8, "warn10": 6, "max_min": 30, "quiet": 0.75,
                  "name": "标准", "range": "8–30 个/分钟，任意 10s ≤ 8"},
     "dense": {"max10": 12, "warn10": 8, "max_min": 45, "quiet": 0,
@@ -61,7 +61,7 @@ def main():
 
     if not sfx:
         verdict = "PASS"
-        msg = "没有音效（纯画面 + BGM）。BGM 为主时这是合法选择；确认关键动作没有必须补的材质声即可。"
+        msg = "没有音效事件。若本片计划用拟音，检查关键动作有没有漏配。"
         print(f"{verdict}  {msg}")
         (ROOT / "out" / "sfx_report.txt").write_text(
             "\n".join([verdict, f"模式 {profile}", msg]) + "\n", encoding="utf-8")

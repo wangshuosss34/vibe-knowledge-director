@@ -26,6 +26,13 @@ def norm(spec, anchored, first):
     return t
 
 
+def add_transition_sound(sound, scene_id, out):
+    out["sfx"].append({"t": round(sound["t"] + sound.get("offset", 0), 4), "type": sound["type"],
+                       "note": sound.get("note", 0), "dur": sound.get("dur"), "gain": sound.get("gain", 0.0),
+                       "pan": sound.get("pan", 0), "variant": sound.get("variant"), "cue": f"{scene_id}.in",
+                       **({"audioFocus": True} if sound.get("audioFocus") else {})})
+
+
 def resolve(i, sc, f0, prev, nxt_f, fps, warn, out):
     """Transition + cameras for scene i (prev = previous scene's timeline entry). Returns (trans, cam0, cam1)."""
     anchored = sc.get("anchor") is not None
@@ -37,6 +44,10 @@ def resolve(i, sc, f0, prev, nxt_f, fps, warn, out):
     if not t or t["type"] in ("cut", "flash"):
         if t and t["type"] == "flash":
             out["flashes"].append({"f": f0, "n": 3})
+        explicit_sfx = t.get("sfx") if t else None
+        if explicit_sfx and explicit_sfx != "auto":
+            spec = {"type": explicit_sfx} if isinstance(explicit_sfx, str) else explicit_sfx
+            add_transition_sound({"t": f0 / fps, **spec}, sc["id"], out)
         return ({"type": t["type"], "f0": f0, "f1": f0, "dir": 1, "axis": "x", "at": [960, 540], "bow": 0} if t else None), c0, c1
     n = max(2, round(t.get("dur", DUR[t["type"]]) * fps))
     al = t.get("align", ALIGN.get(t["type"], "end"))
@@ -65,11 +76,10 @@ def resolve(i, sc, f0, prev, nxt_f, fps, warn, out):
             auto = {"type": "glitch", "t": a / fps}
         else:
             auto = None
-        if auto and sfx != "auto":
-            auto = {**auto, **({"type": sfx} if isinstance(sfx, str) else sfx)}
+        if sfx != "auto":
+            spec = {"type": sfx} if isinstance(sfx, str) else sfx
+            auto = {**(auto or {"t": f0 / fps}), **spec}
         if auto:
-            out["sfx"].append({"t": round(auto["t"] + auto.get("offset", 0), 4), "type": auto["type"], "note": auto.get("note", 0),
-                               "dur": auto.get("dur"), "gain": auto.get("gain", 0.0), "pan": auto.get("pan", 0),
-                               "variant": auto.get("variant"), "cue": f"{sc['id']}.in"})
+            add_transition_sound(auto, sc["id"], out)
     out["cues"].append({"f": a, "name": f"{sc['id']}.in:{t['type']}"})
     return tr, c0, c1

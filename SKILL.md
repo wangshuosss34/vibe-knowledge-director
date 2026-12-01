@@ -1,7 +1,8 @@
 ---
 name: vibe-knowledge-director
-description: 把一个知识主题做成可直接发布的《Vibe 知识大赏》风格短视频：47 款内置风格（含剪映 12 趋势别名）、参考 BGM 卡点（场景切重拍、关键动作对 drop）、BGM 为主且拟音可选（只在关键动作点缀）、中文字幕烧录、Remotion 渲染 mp4。用户给的 BGM 默认只分析节拍、不混入成片，发布时由用户加平台音乐；明确要求才带 BGM 导出。支持横屏 2–3 分钟主片与竖屏 15–30 秒衍生。用户说"做一期 XX 的知识视频 / Vibe 风格 / 知识大赏 / 卡点知识短片"，或给出主题要求成片时使用。
-argument-hint: <主题> [风格 key] [BGM 路径] [时长秒数] [输出目录]
+description: 把一个知识主题做成可直接发布的《Vibe 知识大赏》风格短视频：47 款内置风格（含剪映 12 趋势别名）、参考 BGM 卡点（场景切重拍、关键动作对 drop）、与 BGM 一起检查关键拟音可闻度、具有弹性和节奏的知识动效、中文字幕烧录、Remotion 渲染 mp4。用户给的 BGM 默认只分析节拍、不混入成片，发布时由用户加平台音乐；明确要求才带 BGM 导出。支持横屏 2–3 分钟主片与竖屏 15–30 秒衍生。用户说"做一期 XX 的知识视频 / Vibe 风格 / 知识大赏 / 卡点知识短片"，或给出主题要求成片时使用。
+metadata:
+  argument-hint: 主题 [风格 key] [BGM 路径] [时长秒数] [输出目录]
 ---
 
 # Vibe 知识导演：主题 → 可发布成片
@@ -20,9 +21,9 @@ argument-hint: <主题> [风格 key] [BGM 路径] [时长秒数] [输出目录]
 | 风格 | `blackgold-chronicle`（黑金编年）作为推荐项；澄清时给 4 个候选（黑金 + 3 个按主题推荐）+ 工具自带「其他」 |
 | 画幅 | 默认横屏 1920×1080；用户说竖屏才做 9:16 1080×1920，不单独问 |
 | 时长 | 默认 150 秒（2 分 30 秒）；用户说了就按用户的，不单独问 |
-| 音乐 | 有文件 → **只作卡点参考**，成片默认静音；没有 → 静音网格；发布时加平台音乐。不单独问 |
+| 音乐 | 有文件 → **用于卡点和本地混听**，音乐默认不混入成片；没有 → 静音网格；发布时加平台音乐。不单独问 |
 | 成片音轨 | 默认只有音效（不含 BGM）；用户明确说“成片带 BGM”才 `bgmExport="include"` |
-| 音效策略 | `bgm-led`（BGM 为主，拟音可选）：0–15 个/分钟，任意 10 秒 ≤ 4；没有必须补的声音就不加 |
+| 音效策略 | `bgm-led`（BGM 为主、突出关键拟音）。自动为关键动作配声，普通字幕和陪衬按需要处理。 |
 | 输出目录 | `./<主题拼音或英文>-video/` |
 
 **承接用户给的提示词、脚本或分镜。** 明确写出的文案、镜序、时长和视听要求按用户指定执行。已给的内容直接承接，缺的镜头细节用本 skill 补齐。若指定时间、曲长或阅读量有冲突，先指出具体镜头和改法。
@@ -33,12 +34,12 @@ argument-hint: <主题> [风格 key] [BGM 路径] [时长秒数] [输出目录]
 
 1. **事实有来源**：每个年份/数字/引文记进 `notes/sources.md`；查不到不写。C 级传闻必须标"据称"。
 2. **三层节奏**（`references/rhythm.md`）：字幕跟阅读速度、不卡拍；画面事件分 A/B/C 三档（锚点 ≤3 帧，过程跟内容）；转场是呼吸。
-3. **BGM 为主，拟音可选**（本 skill 的核心差异）：音乐负责情绪和节奏，音效只给“必须被听见”的关键动作（材质、重量、揭晓、重大转场）。默认 `bgm-led`：全片 0–15 个/分钟，任意 10 秒 ≤ 4；没有合适的拟音就留白，很多爆款是 0 拟音。至少留 3 段 10 秒只让 BGM/画面说话；密集混剪才用 `sfxProfile: "dense"`。`tools/qc_sfx.py` 是门禁。
+3. **BGM 为主，关键拟音要听得见**（本 skill 的核心差异）：音乐维持情绪与节奏。制作时自动为每个关键动作匹配拟音。根据材质、速度和重要程度选声，将砸落、关键描线、转场、标题或关键词弹出以及揭晓的声音对齐各自的可见触点。音色短而清脆，重点动作更突出。构建后把拟音与 BGM 一起检查，按 `sfxProfile` 控制密度，用 `tools/qc_audibility.py` 排查掩蔽。配声与混听方法见 `references/rhythm.md`。用户指定纯音乐时按要求制作。
 4. **品牌**（`references/style.md`）：暗底；只有被强调的东西发光；每屏强调色 ≤ 2；全片只有一处全彩；字幕区不压画面。
-5. **一屏一个主体**：主体占宽 ≥ 35%，至少两层，永远在轻微运动；禁止"黑底 + 一句话 + 小图标"。
+5. **一屏一个主体**：主体占宽 ≥ 35%，至少两层。重点动作有加减速和收势，文字、线条和陪衬按视线顺序错开，有方向的图形逐段生长，停留镜头有轻微背景呼吸。用状态变化演出知识关系，按题材选择手法。参见 `references/motion.md`。
 6. **字幕只出一行中文**：≤ 22 字/条（竖屏 ≤ 12 字），细衬线，不是黑体，不写英文行；关键词放进 `hl`，`hlColor` 默认 `gold`，可 `red` / `cyan`，每屏强调色仍 ≤2。文体规则见 `references/copy.md`。
 7. **确定性**：动画是帧号纯函数；随机用 `random(seed)` / `hash`；禁止 `Math.random`、CSS transition、网络请求。
-8. **BGM 默认只做参考**：用户音乐用于分析拍点、排分镜，**不混入成片**；用户明确要求才带 BGM 导出。任何音乐都不入库、不随仓库分发。
+8. **BGM 默认只做参考**：用户音乐用于分析拍点、排分镜和本地混听，**不混入成片**；用户明确要求才带 BGM 导出。任何音乐都不入库、不随仓库分发。
 9. **只问主题和风格**：缺主题或风格时用选择题问，最后一项是工具自带「其他」；画幅默认横屏、时长默认 150 秒、BGM 默认静音网格，不单独问，用户说了就按用户。
 
 ## 环境
@@ -92,7 +93,7 @@ python tools/analyze_reference.py <爆款.mp4> [--bgm <曲>]  # 逆向参考片�
 读 `references/narrative.md`、`references/rhythm.md`、`references/copy.md`、`references/storyboard.md`，写分镜。涉及推理、机制或数据对比时，用 `references/visual-explanation.md` 设计最难讲清的一镜，为它写出观众能追踪的证据。
 
 - `storyboard.json`：唯一真相来源（场景、字幕、事件、音效、转场、镜头）。结构见 `references/storyboard.md`；写法参考 `examples/murphys-law/`。
-- 关键场在 `direction` 里写本镜作用、主体动作、可见证据、衔接和声音意图，按 `references/visual-explanation.md` 组织内容。构建后用生成的 `storyboard.md` 审阅。用户给了同名手写稿时保留原文件，编译表输出到 `out/storyboard.timeline.md`。
+- 分镜表固定用「位置｜字幕｜画面设计｜动效与转场感觉｜关键音效」。按可感知的变化拆行，分别写清看见什么、先后做什么、落点听到什么。连续变化可用 `direction.beats`，停顿也可单独写一行。用生成的 `storyboard.md` 审阅。手写同名稿保留，编译表输出到 `out/storyboard.timeline.md`。
 
 ```bash
 python tools/build.py --no-audio   # 先看时间排得对不对
@@ -110,10 +111,10 @@ python tools/build.py --no-audio   # 先看时间排得对不对
 
 ### 5. 场景
 
-- 读 `references/design.md`、`references/style.md`、`references/camera.md`、`references/components.md`。
+- 读 `references/design.md`、`references/style.md`、`references/camera.md`、`references/motion.md`、`references/components.md`。
 - 复杂 Remotion 场景（复杂转场、字幕动画、3D、Lottie、多轨音频）写代码前，可以先读可用的 Remotion 参考技能（如 `remotion-best-practices`）；它只是写法手册，不是运行依赖。普通镜头按本模板写，不要为它引入额外依赖；没有这个技能也能正常出片。
 - 每场先按 `camera.md` 选一个镜头（微距证据 / 桌面俯拍 / 剖面推进 / 拉远揭晓…），再写组件；不要默认"大字 + 淡入"。
-- **先写开场、揭晓、反转 3 个关键场**，build + preview 锁定视觉语言，再写其余场；不要十几场全写完才第一次看图。有机制、推理或数据对比时，先把最难讲清的一镜做成短样，遮住叙事字幕检查证据是否可读。
+- **先写开场、揭晓、反转 3 个关键场**，用实际速度的短样锁定视觉语言，检查动作力度、错落顺序、停留时的呼吸和字幕可读性，再写其余场；不要十几场全写完才第一次看图。有机制、推理或数据对比时，先把最难讲清的一镜做成短样，遮住叙事字幕检查证据是否可读。
 - 每场写在 `src/scenes/`，在 `src/scenes/index.ts` 注册；需要贯穿空间就写 `src/World.tsx`。
 - 所有中文先进 `storyboard.json` 的 `props`（字体预加载）；场景里不要写死中文。
 - 用 `useScene()` 的 `f` / `ev()` / `at()`；事件和音效同一帧。
@@ -131,7 +132,8 @@ python tools/preview.py 340 345 352 676    # 转场中间帧、事件前后
 **必须打开 `out/preview.jpg` 看**，按 `references/qc.md` 逐张检查：主体大小、层次、撞字、字幕区、转场重影、风格一致性。**2 轮为限**：第 1 轮看全片和 `out/anchors.jpg`，第 2 轮只复查改动帧与相邻转场；不要每轮全片重看，也不要把小修攒成第 3、4 轮。
 
 ```bash
-python tools/qc_sfx.py       # 按 sfxProfile 检查；默认 bgm-led：任意 10s > 4 → FAIL；> 3 → WARN
+python tools/qc_sfx.py        # 按 sfxProfile 检查密度
+python tools/qc_audibility.py # 检查关键拟音与 BGM 的瞬时掩蔽风险。内嵌 BGM 时构建加 --stems
 ```
 
 ### 7. 渲染 + 终检
@@ -144,8 +146,8 @@ python tools/qc.py                     # → out/qc.txt + out/contact_sheet.jpg
 - **默认只渲染 `out/final.mp4`，不渲染调试片。** 需要核对每个动作是否和拍点同帧时，才加 `--debug` 重渲一版半尺寸 `out/debug.mp4`；不要为交付默认多渲一条。
 - 打开 contact sheet 逐张看。`out/qc.txt` 和 `out/sync_checks.json` 验证的是时间线计划；同时用锚点静帧或短样确认主体动作确实落在那一帧。
 - 竖屏：按 `formats/vertical-beat.md` 另建 1080×1920 项目，写完 storyboard 后**再跑一次** `apply_style.py`（同步 theme 的 W/H），只保留 5–6 场；可从 `examples/blackgold-vertical/` 复制五场骨架，但中文、数字和锚点必须按新主题重写。
-- 默认导出是**静音成片**（只有音效）：交付时说清"BGM 没混入，发布时在抖音/剪映加平台音乐"；带 BGM 版本用 `meta.bgmExport="include"` 或 `--with-bgm`。**BGM 为主的片子要先用 `--with-bgm` 试听整体情绪**，静音成片只用于检查拟音是否必要。
-- 配乐/混音要用户自己听；交付时说明改 `gain` / `meta.sfxGain` 的位置，以及用成片时间码 + `notes/publish.md` 里的锚点对齐平台音乐（需要逐帧对拍才加 `--debug`）。
+- 默认导出保留拟音，交付时说清发布加音乐的办法。内嵌版用 `meta.bgmExport="include"` 或 `--with-bgm`。参考模式的混听文件只写入 `.cache/sfx_bgm_review.wav`，所以检查可闻度后可以直接渲染原导出策略。
+- 听得到回放时，用普通音量试听混音的几个主落点。若只能测量，说明只做了电平检查。修完被盖住的关键拟音再复测。发布说明记录试听所用的音乐版本和对齐点。
 
 ## 风格系统（47 款 + 剪映 12 趋势）
 
@@ -185,6 +187,7 @@ notes/publish.md    # 3 个标题 + 简介 + 5 标签 + 封面帧号 + 音频策
 | `references/storyboard.md` | storyboard.json 完整字段与示例 |
 | `references/copy.md` | 字幕文体：五种句式、删字、数字纪律、改写例子 |
 | `references/visual-explanation.md` | 机制证据、隐藏字幕测试、短样验收 |
+| `references/motion.md` | 动效验收与短样检查 |
 | `references/camera.md` | 镜头语法：12 个镜头模式、场景选镜、转场配对、参考图用法 |
 | `references/bgm.md` | 参考/无 BGM/带 BGM 三种策略、拍点/锚点、电平 |
 | `references/style.md` | 品牌 + 47 款风格包 + 12 趋势 + 应用规则 |

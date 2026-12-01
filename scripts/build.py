@@ -100,7 +100,7 @@ def main():
     render_storyboard = {**sb, "scenes": [{key: value for key, value in scene.items() if key != "direction"}
                                           for scene in scenes]}
     tl = {"fps": fps, "width": meta.get("width", 1920), "height": meta.get("height", 1080), "frames": n_frames,
-          "duration": dur, "meta": meta, "glyphs": "".join(sorted(glyphs(render_storyboard, set()))),
+          "duration": dur, "meta": {**meta, "bgmExport": policy}, "glyphs": "".join(sorted(glyphs(render_storyboard, set()))),
           "bgm": {"bpm": b["bpm"], "key": b["key"], "source": b.get("source")},
           "beats": [frame_of(t, fps) for t in b["beats"]], "downbeats": [frame_of(t, fps) for t in b["downbeats"]],
           "hits": {k: frame_of(v, fps) for k, v in b.get("hits", {}).items()}, "scenes": tl_scenes,

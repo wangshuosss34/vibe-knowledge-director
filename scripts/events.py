@@ -96,7 +96,8 @@ def resolve_events(sc, t0, t1, subs, grid, fps, warn, out):
                         note = spec.get("base", 0) + NOTE_DIR.get(note, 0) * n
                     out["sfx"].append({"t": round(t + spec.get("offset", 0.0), 4), "type": spec["type"], "note": note,
                                        "dur": spec.get("dur"), "gain": spec.get("gain", 0.0), "pan": spec.get("pan", 0),
-                                       "variant": spec.get("variant"), "cue": where})
+                                       "variant": spec.get("variant"), "cue": where,
+                                       **({"audioFocus": True} if (k == 0 and ev.get("audioFocus")) or spec.get("audioFocus") else {})})
         if ev.get("shake"):
             sh = ev["shake"] if isinstance(ev["shake"], dict) else {"amp": ev["shake"] if ev["shake"] is not True else 14}
             out["shakes"].append({"f": frames[0], "amp": sh.get("amp", 14), "n": sh.get("n", 12)})

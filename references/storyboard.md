@@ -1,6 +1,6 @@
 # storyboard.json
 
-全片唯一的真相来源。`tools/build.py` 把它和 `analysis/beats.json` 编译成帧级时间线 `src/data/timeline.json` 和混音 `public/audio/mix.wav`。构建也会输出 `storyboard.md`，审阅表使用编译后的帧号和字幕时间。已有手写 `storyboard.md` 时另写到 `out/storyboard.timeline.md`。需要保留成片上的指定秒数时，用场景 `anchor` 或事件 `at` 明确时间。完整示例：`<skill>/examples/murphys-law/storyboard.json`（结构只属于墨菲定律，看写法即可）。
+全片唯一的真相来源。`tools/build.py` 把它和 `analysis/beats.json` 编译成帧级时间线 `src/data/timeline.json` 和混音 `public/audio/mix.wav`。构建也会输出 `storyboard.md`，固定五列为「位置｜字幕｜画面设计｜动效与转场感觉｜关键音效」。画面写物体、构图和可见证据，动效写先后、力度和镜头衔接，音效写材料和触点。表内每格用纯 Markdown 单行。已有手写 `storyboard.md` 时另写到 `out/storyboard.timeline.md`。需要保留成片上的指定秒数时，用场景 `anchor` 或事件 `at` 明确时间。完整示例：`<skill>/examples/murphys-law/storyboard.json`（结构只属于墨菲定律，看写法即可）。
 
 ```jsonc
 {
@@ -22,7 +22,7 @@
 
 **`style` / `trend`**：`style` 是实际执行的底层规格，由 `tools/apply_style.py` 写入；`trend` 只是用户说过的剪映趋势（如 `trend-glass`），用于备注与回看，渲染不看它。不要手写趋势名代替 `style`。
 
-**`sfxProfile`**：音效密度档位，`bgm-led`（默认，BGM 为主、拟音可选：0–15 个/分钟，任意 10 秒 ≤4）、`standard`（8–30/分钟，≤8/10s）、`dense`（真正的混剪，≤45/分钟，≤12/10s）。`tools/qc_sfx.py` 读取它；命令行 `--profile` 可临时覆盖。没有必须补的声音就 0 个，不必为了“有动作”硬加。
+**`sfxProfile`**：音效密度档位，`bgm-led`（默认，BGM 为主、突出关键拟音：0–15 个/分钟，任意 10 秒 ≤4）、`standard`（8–30/分钟，≤8/10s）、`dense`（真正的混剪，≤45/分钟，≤12/10s）。`tools/qc_sfx.py` 读取它；命令行 `--profile` 可临时覆盖。有声版优先覆盖主动作，普通字幕和陪衬可留白。
 
 ## scene
 
@@ -86,7 +86,9 @@
 | `rise` | 旧的上移淡出、新的从下面升起 | 0.6 | — |
 | `glitch` | 抖动 + 色差，中点硬切 | 0.35，居中 | glitch |
 
-"落在拍上" = 转场在场景开始那一帧（downbeat）完成。`"sfx": false` 关掉自动音效，`"sfx": "whoosh"` 或 `{type, gain, pan}` 换掉。build 会提醒：pan 但两个镜头一样、转场比相邻场景的一半还长。
+"落在拍上" = 转场在场景开始那一帧（downbeat）完成。`"sfx": false` 关掉自动音效，`"sfx": "whoosh"` 或 `{type, gain, pan}` 换掉。硬切等无默认拟音的转场也支持显式 `in.sfx`，默认对齐切点。build 会提醒：pan 但两个镜头一样、转场比相邻场景的一半还长。
+
+`direction.beats` 可选。用 `[{"at": 0, "visual": "…", "action": "…", "handoff": "…", "sound": "…"}]` 按本场相对秒数标记同一场的画面变化。它只影响审阅表。未写细分时，表格从第二条字幕起逐条拆分，同一画面可沿用。若要让回忆或阅读停顿单独成行，为该段补一个拍点和视听描述。
 
 ## event
 
@@ -94,6 +96,7 @@
 
 | 字段 | 说明 |
 |---|---|
+| `audioFocus` | `true` 表示这是必须听清的主动作。`qc_audibility.py` 优先检查这些事件。标在有拟音的事件上；转场拟音可在 `in.sfx` 对象上标 `audioFocus: true`。 |
 | `at` | 数字 = 相对场景开始的秒数；或 `"start"` `"end"` `"sub1.in"` `"sub1.out"` `"@reveal"`（音乐锚点）/ 前面某个事件名；可接 `"+0.5"`（秒）或 `"-2b"`（拍）。例：`"end-2b"` `"steps+14b"` |
 | `snap` | `beat`（默认）/ `half` / `quarter` / `downbeat` / `accent` / `none` |
 | `repeat` | `{ "count": 10, "every": 0.5 }`：每 0.5 拍一次 → `ev().fs`，音效每次都响 |
