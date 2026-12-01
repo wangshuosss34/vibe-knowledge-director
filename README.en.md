@@ -139,7 +139,7 @@ The agent then does the rest:
 5. **Pauses and asks you to approve the treatment and timeline.**
 6. After approval: scenes, build, preview, render, QC.
 
-You do not need to run `new_project.py`, `prepare_bgm.py`, build or render yourself. Subtitle length, beat anchors, Foley and silent-export rules live in [`SKILL.md`](SKILL.md) and do not need repeating. It only asks about topic and style, and only when they are missing: each question gives four concrete choices (the tool's per-question maximum) plus the built-in "Other" — five in total — with no duplicate custom option. Aspect, duration and BGM are not asked separately — the defaults are 16:9 horizontal, 150s and a silent grid, and your explicit choice overrides them. Topic and style defaults are used only when you say "you decide", "just do it" or "don't ask". For style it offers four choices — black-gold recommended plus three for the topic — and never dumps the 47-style table. The agent restates your choices before starting and pauses once after the storyboard.
+The agent handles project setup, beat analysis, and rendering. If the topic or style is missing, it offers choices. Say “you decide” to let the agent choose. Aspect ratio, duration, and BGM can use the defaults above. [Full workflow](SKILL.md)
 
 BGM only affects beat analysis and is not mixed into the final cut by default. If you want the track in the final video, say "include this song in the final video". See "BGM handling" below for the three modes.
 
@@ -257,15 +257,15 @@ notes/publish.md         titles / description / tags / cover frame
 
 ## Styles
 
-47 style specs: 44 upstream + the `blackgold-chronicle` house style + `morph` / `render3d`. The 12 Jianying trends are aliases over existing specs, not 12 new skins.
+Choose from 47 style specifications. The 12 Jianying trend aliases map to styles in the catalog.
 
 Only `blackgold-chronicle` ships an executable `overrides/` theme today. The other 46 are design specs to implement with the template components. This is not "47 one-click templates".
 
 Browse all styles: [docs/styles.html](docs/styles.html) · [Markdown version](docs/styles.md).
 
-## License and upstream
+## License
 
-Code and docs are MIT. Foley is CC0 (Kenney). Fonts are OFL (Noto Serif SC / Lora). No commercial music is included; user-provided BGM is analyzed locally and is not mixed into the default export. Upstream attribution and asset boundaries are in [`NOTICE.md`](NOTICE.md) and [`docs/SOURCE_AUDIT.md`](docs/SOURCE_AUDIT.md).
+Code and docs are MIT. Foley is CC0 (Kenney). Fonts are OFL (Noto Serif SC / Lora). No commercial music is included; user-provided BGM is analyzed locally and is not mixed into the default export. [Third-party sources and licenses](NOTICE.md) · [Asset source record](docs/SOURCE_AUDIT.md)
 
 ---
 
